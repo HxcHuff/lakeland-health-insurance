@@ -17,6 +17,11 @@ const {
   collectSanitizedClickIds,
   hubSpotClickAttribution
 } = require('./campaign-attribution');
+const {
+  SITE_LEAD_FORMS,
+  deliverSiteLeadToHopper,
+  hopperConfigured
+} = require('./site-lead-hopper');
 
 const PRIMARY_SITE_ORIGIN = 'https://lakelandhealthinsurance.com';
 const PRODUCTION_SITE_ID = 'b6ad2d8f-d771-44f4-89b5-7ab30350950e';
@@ -31,6 +36,8 @@ const OUTBOX = Object.freeze({
   keyPrefix: 'submission/',
   maximumAttempts: 12,
   maximumBatchSize: 10,
+  maximumMaintenancePerRun: 25,
+  maximumListPages: 5,
   retryBaseMilliseconds: 15 * 60 * 1000,
   retryMaximumMilliseconds: 6 * 60 * 60 * 1000,
   retentionMilliseconds: 7 * 24 * 60 * 60 * 1000
@@ -224,6 +231,11 @@ function buildWebsiteLeadPayload({
     'plan_interest'
   ], 160);
   if (insuranceType) lead.insurance_type = insuranceType;
+
+  for (const field of ['coverage_status', 'best_time_to_reach', 'medicare_stage', 'age_timeline']) {
+    const value = firstField(source, [field], 80);
+    if (value) lead[field] = value;
+  }
 
   const pageUrl = pageUrlFrom(source);
   if (pageUrl) lead.page_url = pageUrl;
@@ -636,8 +648,29 @@ function readOutboxDate(metadata, name, fallback) {
   return Number.isFinite(value) ? value : fallback;
 }
 
-async function writeOutboxRecord(store, key, body, metadata) {
-  await store.set(key, body, { metadata });
+async function writeOutboxRecord(store, key, body, metadata, options = {}) {
+  const writeOptions = { metadata };
+  if (options.onlyIfMatch) writeOptions.onlyIfMatch = options.onlyIfMatch;
+  const result = await store.set(key, body, writeOptions);
+  if (result && result.modified === false) return false;
+  return true;
+}
+
+async function deferUnconfiguredRecord({ store, key, existing, reason, nowMilliseconds }) {
+  if (!store || typeof store.set !== 'function' || !existing) return false;
+  const metadata = {
+    ...(existing.metadata || {}),
+    last_reason: reason || 'missing_configuration',
+    next_attempt_at: new Date(nowMilliseconds + OUTBOX.retryBaseMilliseconds).toISOString(),
+    state: 'PENDING'
+  };
+  return writeOutboxRecord(
+    store,
+    key,
+    existing.data,
+    metadata,
+    existing.etag ? { onlyIfMatch: existing.etag } : {}
+  );
 }
 
 async function enqueueFailedLead({
@@ -649,39 +682,52 @@ async function enqueueFailedLead({
 }) {
   if (!store || typeof store.set !== 'function') return false;
   const key = outboxKey(lead.submission_id);
-  let existing = null;
-  try {
-    existing = typeof store.getWithMetadata === 'function'
-      ? await store.getWithMetadata(key)
-      : null;
-  } catch {
-    existing = null;
+  const storedData = canonicalLead(lead);
+  if (Buffer.byteLength(storedData, 'utf8') > PROTOCOL.maximumRequestBytes) {
+    return false;
   }
 
-  const storedData = canonicalLead(lead);
-  const createdAt = existing
-    ? readOutboxDate(existing.metadata, 'created_at', nowMilliseconds)
-    : nowMilliseconds;
-  const expiresAt = existing
-    ? readOutboxDate(existing.metadata, 'expires_at', createdAt + OUTBOX.retentionMilliseconds)
-    : nowMilliseconds + OUTBOX.retentionMilliseconds;
-  const attemptCount = existing ? readAttemptCount(existing.metadata) + 1 : 1;
-  const state = permanent || attemptCount >= OUTBOX.maximumAttempts || expiresAt <= nowMilliseconds
-    ? 'FAILED'
-    : 'PENDING';
-  const metadata = {
-    attempt_count: String(attemptCount),
-    created_at: new Date(createdAt).toISOString(),
-    expires_at: new Date(expiresAt).toISOString(),
-    form_name: lead.form_name,
-    last_reason: reason || '',
-    next_attempt_at: state === 'PENDING'
-      ? new Date(nowMilliseconds + retryDelay(attemptCount)).toISOString()
-      : '',
-    state
-  };
-  await writeOutboxRecord(store, key, storedData, metadata);
-  return state === 'PENDING';
+  for (let casAttempt = 0; casAttempt < 2; casAttempt += 1) {
+    let existing = null;
+    try {
+      existing = typeof store.getWithMetadata === 'function'
+        ? await store.getWithMetadata(key)
+        : null;
+    } catch {
+      existing = null;
+    }
+
+    const createdAt = existing
+      ? readOutboxDate(existing.metadata, 'created_at', nowMilliseconds)
+      : nowMilliseconds;
+    const expiresAt = existing
+      ? readOutboxDate(existing.metadata, 'expires_at', createdAt + OUTBOX.retentionMilliseconds)
+      : nowMilliseconds + OUTBOX.retentionMilliseconds;
+    const attemptCount = existing ? readAttemptCount(existing.metadata) + 1 : 1;
+    const state = permanent || attemptCount >= OUTBOX.maximumAttempts || expiresAt <= nowMilliseconds
+      ? 'FAILED'
+      : 'PENDING';
+    const metadata = {
+      attempt_count: String(attemptCount),
+      created_at: new Date(createdAt).toISOString(),
+      expires_at: new Date(expiresAt).toISOString(),
+      form_name: lead.form_name,
+      last_reason: reason || '',
+      next_attempt_at: state === 'PENDING'
+        ? new Date(nowMilliseconds + retryDelay(attemptCount)).toISOString()
+        : '',
+      state
+    };
+    const written = await writeOutboxRecord(
+      store,
+      key,
+      storedData,
+      metadata,
+      existing && existing.etag ? { onlyIfMatch: existing.etag } : {}
+    );
+    if (written) return state === 'PENDING';
+  }
+  return false;
 }
 
 async function openBridgeStore(storeFactory, event) {
@@ -794,6 +840,7 @@ async function deliverWebsiteLead({
       skipped: false,
       ok: false,
       queued,
+      permanent: Boolean(result.permanent),
       reason: result.reason,
       status: result.status
     };
@@ -807,10 +854,70 @@ async function deliverWebsiteLead({
   }
 }
 
+async function enqueueWebsiteLeadOutbox({
+  lead,
+  reason,
+  permanent = false,
+  status,
+  environment = process.env,
+  logger,
+  now = () => Date.now(),
+  event,
+  storeFactory,
+  blobsImport
+} = {}) {
+  if (!lead || typeof lead !== 'object' || !SUBMISSION_ID.test(String(lead.submission_id || ''))) {
+    return false;
+  }
+  const resolvedFactory = typeof storeFactory === 'function'
+    ? storeFactory
+    : createProductionStoreFactory({ environment, blobsImport });
+  const store = await openBridgeStore(resolvedFactory, event);
+  let queued = false;
+  if (store) {
+    try {
+      queued = await enqueueFailedLead({
+        store,
+        lead,
+        reason,
+        nowMilliseconds: Number(now()),
+        permanent: Boolean(permanent)
+      });
+    } catch {
+      queued = false;
+    }
+  }
+  safeLog(logger, {
+    form_name: lead.form_name,
+    outcome: queued ? 'QUEUED' : 'FAILED',
+    reason: reason || 'delivery_failed',
+    ...(status != null ? { status } : {})
+  });
+  return queued;
+}
+
+function safeOutboxSummaryLog(logger, summary) {
+  const line = Object.freeze({
+    event: 'website_lead_outbox_summary_v1',
+    outcome: summary.skipped_unconfigured_count > 0 || summary.listing_truncated || summary.failed_count > 0
+      ? 'ATTENTION_REQUIRED'
+      : 'HEALTHY',
+    ...summary
+  });
+  try {
+    if (typeof logger === 'function') logger(line);
+    else console.info(JSON.stringify(line));
+  } catch {
+    // Observability must never alter delivery or disclose submission material.
+  }
+}
+
 async function retryStoredLead({
+  itemKey,
   record,
   store,
   config,
+  environment = process.env,
   fetchImpl,
   logger,
   now,
@@ -819,7 +926,16 @@ async function retryStoredLead({
   timeoutMilliseconds
 }) {
   const lead = parseStoredLead(record.data);
-  if (!lead) return 'INVALID';
+  if (!lead) {
+    if (itemKey) {
+      try {
+        await store.delete(itemKey);
+      } catch {
+        // Leave corrupt cleanup best-effort.
+      }
+    }
+    return 'INVALID';
+  }
   const nowMilliseconds = Number(now());
   const expiresAt = readOutboxDate(record.metadata, 'expires_at', 0);
   const key = outboxKey(lead.submission_id);
@@ -831,6 +947,55 @@ async function retryStoredLead({
     }
     safeLog(logger, { form_name: lead.form_name, outcome: 'FAILED', reason: 'retention_expired' });
     return 'EXPIRED';
+  }
+
+  if (SITE_LEAD_FORMS.has(lead.form_name)) {
+    if (!hopperConfigured(environment)) {
+      safeLog(logger, { form_name: lead.form_name, outcome: 'FAILED', reason: 'hopper_not_configured' });
+      return 'SKIPPED';
+    }
+    const hopper = await deliverSiteLeadToHopper(lead, {
+      fetchImpl,
+      environment,
+      setTimer,
+      clearTimer,
+      timeoutMilliseconds
+    });
+    if (hopper && hopper.ok === true) {
+      try {
+        await store.delete(key);
+      } catch {
+        // Delivery already succeeded; a leftover key will no-op on the next scan.
+      }
+      safeLog(logger, {
+        form_name: lead.form_name,
+        outcome: 'DELIVERED',
+        reason: 'hopper_retry',
+        status: hopper.status
+      });
+      return 'DELIVERED';
+    }
+    const hopperPermanent = Boolean(hopper && hopper.permanent);
+    const hopperReason = (hopper && hopper.error) || 'hopper_delivery_failed';
+    await enqueueFailedLead({
+      store,
+      lead,
+      reason: hopperReason,
+      nowMilliseconds,
+      permanent: hopperPermanent
+    });
+    safeLog(logger, {
+      form_name: lead.form_name,
+      outcome: hopperPermanent ? 'FAILED' : 'QUEUED',
+      reason: hopperReason,
+      ...(hopper && hopper.status != null ? { status: hopper.status } : {})
+    });
+    return hopperPermanent ? 'FAILED' : 'QUEUED';
+  }
+
+  if (!config) {
+    safeLog(logger, { form_name: lead.form_name, outcome: 'FAILED', reason: 'missing_configuration' });
+    return 'SKIPPED';
   }
 
   const result = await postWebsiteLead({
@@ -896,7 +1061,8 @@ function createBridgeRetryHandler({
       };
     }
     const config = readBridgeConfig(environment);
-    if (!config) {
+    const hasHopper = hopperConfigured(environment);
+    if (!config && !hasHopper) {
       safeLog(logger, {
         outcome: 'FAILED',
         reason: 'missing_configuration'
@@ -917,9 +1083,24 @@ function createBridgeRetryHandler({
       };
     }
 
-    let listing;
+    const blobs = [];
+    let cursor;
+    let page = 0;
+    let listingTruncated = false;
     try {
-      listing = await store.list({ prefix: OUTBOX.keyPrefix });
+      do {
+        const listing = await store.list({
+          prefix: OUTBOX.keyPrefix,
+          ...(cursor ? { cursor } : {})
+        });
+        if (listing && Array.isArray(listing.blobs)) {
+          blobs.push(...listing.blobs);
+        }
+        if (listing && listing.truncated) listingTruncated = true;
+        cursor = listing && typeof listing.cursor === 'string' && listing.cursor ? listing.cursor : '';
+        page += 1;
+      } while (cursor && page < OUTBOX.maximumListPages);
+      if (cursor) listingTruncated = true;
     } catch {
       return {
         statusCode: 200,
@@ -928,9 +1109,17 @@ function createBridgeRetryHandler({
       };
     }
 
-    const blobs = listing && Array.isArray(listing.blobs) ? listing.blobs : [];
     const nowMilliseconds = Number(now());
     const due = [];
+    let pendingCount = 0;
+    let failedCount = 0;
+    let skippedUnconfiguredCount = 0;
+    let expiredPurgedCount = 0;
+    let failedPurgedCount = 0;
+    let maintenanceCount = 0;
+    let maxAttemptCount = 0;
+    let oldestPendingAgeSeconds = 0;
+
     for (const item of blobs) {
       if (!item || typeof item.key !== 'string' || !item.key.startsWith(OUTBOX.keyPrefix)) continue;
       let record;
@@ -941,17 +1130,89 @@ function createBridgeRetryHandler({
       }
       if (!record) continue;
       const state = String(record.metadata && record.metadata.state || 'PENDING');
-      if (state === 'FAILED') continue;
+      const expiresAt = readOutboxDate(record.metadata, 'expires_at', 0);
+      const parsed = parseStoredLead(record.data);
+      const resolvedFormName = String(
+        (record.metadata && record.metadata.form_name)
+        || (parsed && parsed.form_name)
+        || ''
+      );
+
+      // Purge expired PII records across both PENDING and FAILED states so Blobs retention stays bounded at 7 days.
+      if (!expiresAt || expiresAt <= nowMilliseconds) {
+        if (maintenanceCount < OUTBOX.maximumMaintenancePerRun) {
+          maintenanceCount += 1;
+          try {
+            await store.delete(item.key);
+            expiredPurgedCount += 1;
+            if (state === 'FAILED') failedPurgedCount += 1;
+          } catch {
+            // Leave expired cleanup best-effort.
+          }
+          safeLog(logger, {
+            form_name: resolvedFormName || null,
+            outcome: 'FAILED',
+            reason: state === 'FAILED' ? 'failed_retention_expired' : 'retention_expired'
+          });
+        } else {
+          if (state === 'FAILED') failedCount += 1;
+        }
+        continue;
+      }
+
+      if (state === 'FAILED') {
+        failedCount += 1;
+        continue;
+      }
+
+      pendingCount += 1;
+      const attemptCount = readAttemptCount(record.metadata);
+      if (attemptCount > maxAttemptCount) maxAttemptCount = attemptCount;
+      const createdAt = readOutboxDate(record.metadata, 'created_at', nowMilliseconds);
+      const ageSeconds = Math.max(0, Math.floor((nowMilliseconds - createdAt) / 1000));
+      if (ageSeconds > oldestPendingAgeSeconds) oldestPendingAgeSeconds = ageSeconds;
+
+      const isSiteLead = SITE_LEAD_FORMS.has(resolvedFormName);
+      const targetConfigured = isSiteLead ? hasHopper : Boolean(config);
       const nextAttemptAt = readOutboxDate(record.metadata, 'next_attempt_at', 0);
+
+      if (!targetConfigured) {
+        skippedUnconfiguredCount += 1;
+        const skipReason = isSiteLead ? 'hopper_not_configured' : 'missing_configuration';
+        safeLog(logger, {
+          form_name: resolvedFormName || null,
+          outcome: 'FAILED',
+          reason: skipReason
+        });
+        if ((!nextAttemptAt || nextAttemptAt <= nowMilliseconds) && maintenanceCount < OUTBOX.maximumMaintenancePerRun) {
+          maintenanceCount += 1;
+          try {
+            await deferUnconfiguredRecord({
+              store,
+              key: item.key,
+              existing: record,
+              reason: skipReason,
+              nowMilliseconds
+            });
+          } catch {
+            // Best-effort deferral keeps batch slots unblocked.
+          }
+        }
+        continue;
+      }
+
       if (state === 'PENDING' && nextAttemptAt > nowMilliseconds) continue;
-      due.push(record);
-      if (due.length >= OUTBOX.maximumBatchSize) break;
+      if (due.length < OUTBOX.maximumBatchSize) {
+        due.push({ itemKey: item.key, record });
+      }
     }
 
-    const outcomes = await Promise.all(due.map((record) => retryStoredLead({
+    const outcomes = await Promise.all(due.map(({ itemKey, record }) => retryStoredLead({
+      itemKey,
       record,
       store,
       config,
+      environment,
       fetchImpl,
       logger,
       now,
@@ -959,6 +1220,34 @@ function createBridgeRetryHandler({
       clearTimer,
       timeoutMilliseconds
     })));
+
+    let deliveredCount = 0;
+    let requeuedCount = 0;
+    let failedMarkedCount = 0;
+    let invalidCount = 0;
+    for (const outcome of outcomes) {
+      if (outcome === 'DELIVERED') deliveredCount += 1;
+      else if (outcome === 'QUEUED') requeuedCount += 1;
+      else if (outcome === 'FAILED') failedMarkedCount += 1;
+      else if (outcome === 'EXPIRED') expiredPurgedCount += 1;
+      else if (outcome === 'INVALID') invalidCount += 1;
+    }
+
+    safeOutboxSummaryLog(logger, {
+      pending_count: pendingCount,
+      failed_count: failedCount,
+      due_count: due.length,
+      delivered_count: deliveredCount,
+      requeued_count: requeuedCount,
+      failed_marked_count: failedMarkedCount,
+      skipped_unconfigured_count: skippedUnconfiguredCount,
+      expired_purged_count: expiredPurgedCount,
+      failed_purged_count: failedPurgedCount,
+      invalid_count: invalidCount,
+      oldest_pending_age_seconds: oldestPendingAgeSeconds,
+      max_attempt_count: maxAttemptCount,
+      listing_truncated: listingTruncated
+    });
 
     return {
       statusCode: 200,
@@ -980,6 +1269,7 @@ module.exports = {
   createBridgeRetryHandler,
   createProductionStoreFactory,
   deliverWebsiteLead,
+  enqueueWebsiteLeadOutbox,
   isProductionContext,
   outboxKey,
   postWebsiteLead,

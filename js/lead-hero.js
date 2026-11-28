@@ -85,7 +85,7 @@
   function ensureFunnelScriptLoaded() {
     if (w.LHI || d.querySelector('script[src*="/js/funnel.js"]')) return;
     var script = d.createElement('script');
-    script.src = '/js/funnel.js?v=20261030-step1-cache-bust-v1';
+    script.src = '/js/funnel.js?v=20261112-audit-release-v1';
     script.defer = true;
     (d.head || d.documentElement).appendChild(script);
   }
@@ -117,32 +117,59 @@
   function zipToStateCode(rawZip) {
     var digits = String(rawZip || '').replace(/\D/g, '').slice(0, 5);
     if (digits.length !== 5) return '';
+    if (digits === '06390') return 'NY';
     var p = parseInt(digits.slice(0, 3), 10);
+    if (p === 5 || (p >= 100 && p <= 149)) return 'NY';
+    if (p >= 10 && p <= 27) return 'MA';
+    if (p >= 28 && p <= 29) return 'RI';
+    if (p >= 30 && p <= 38) return 'NH';
+    if (p >= 39 && p <= 49) return 'ME';
+    if (p >= 50 && p <= 59) return 'VT';
+    if (p >= 60 && p <= 69) return 'CT';
+    if (p >= 70 && p <= 89) return 'NJ';
+    if (p >= 150 && p <= 196) return 'PA';
+    if (p >= 197 && p <= 199) return 'DE';
+    if (p === 200 || (p >= 202 && p <= 205) || p === 569) return 'DC';
+    if (p === 201 || (p >= 220 && p <= 246)) return 'VA';
+    if (p >= 206 && p <= 219) return 'MD';
+    if (p >= 247 && p <= 268) return 'WV';
+    if (p >= 270 && p <= 289) return 'NC';
+    if (p >= 290 && p <= 299) return 'SC';
+    if ((p >= 300 && p <= 319) || p === 398 || p === 399) return 'GA';
     if (p >= 320 && p <= 349) return 'FL';
     if (p >= 350 && p <= 369) return 'AL';
-    if (p >= 850 && p <= 865) return 'AZ';
-    if ((p >= 300 && p <= 319) || p === 398 || p === 399) return 'GA';
-    if (p >= 500 && p <= 528) return 'IA';
-    if (p >= 460 && p <= 479) return 'IN';
-    if (p >= 660 && p <= 679) return 'KS';
-    if (p >= 700 && p <= 714) return 'LA';
-    if (p >= 206 && p <= 219) return 'MD';
-    if (p >= 480 && p <= 499) return 'MI';
-    if (p >= 630 && p <= 658) return 'MO';
-    if (p >= 386 && p <= 397) return 'MS';
-    if (p >= 270 && p <= 289) return 'NC';
-    if (p >= 680 && p <= 693) return 'NE';
-    if (p >= 70 && p <= 89) return 'NJ';
-    if (p >= 430 && p <= 459) return 'OH';
-    if (p >= 730 && p <= 749) return 'OK';
-    if (p >= 290 && p <= 299) return 'SC';
     if (p >= 370 && p <= 385) return 'TN';
-    if ((p >= 750 && p <= 799) || p === 885) return 'TX';
-    if (p === 201 || (p >= 220 && p <= 246)) return 'VA';
-    if (p >= 980 && p <= 994) return 'WA';
-    if (p >= 247 && p <= 268) return 'WV';
+    if (p >= 386 && p <= 397) return 'MS';
+    if (p >= 400 && p <= 427) return 'KY';
+    if (p >= 430 && p <= 459) return 'OH';
+    if (p >= 460 && p <= 479) return 'IN';
+    if (p >= 480 && p <= 499) return 'MI';
+    if (p >= 500 && p <= 528) return 'IA';
+    if (p >= 530 && p <= 549) return 'WI';
+    if (p >= 550 && p <= 567) return 'MN';
+    if (p >= 570 && p <= 577) return 'SD';
+    if (p >= 580 && p <= 588) return 'ND';
+    if (p >= 590 && p <= 599) return 'MT';
+    if (p >= 600 && p <= 629) return 'IL';
+    if (p >= 630 && p <= 658) return 'MO';
+    if (p >= 660 && p <= 679) return 'KS';
+    if (p >= 680 && p <= 693) return 'NE';
+    if (p >= 700 && p <= 714) return 'LA';
+    if (p >= 716 && p <= 729) return 'AR';
+    if (p === 733 || (p >= 750 && p <= 799) || p === 885) return 'TX';
+    if (p >= 730 && p <= 749) return 'OK';
+    if (p >= 800 && p <= 816) return 'CO';
+    if (p >= 820 && p <= 831) return 'WY';
+    if (p >= 832 && p <= 838) return 'ID';
+    if (p >= 840 && p <= 847) return 'UT';
+    if (p >= 850 && p <= 865) return 'AZ';
+    if (p >= 870 && p <= 884) return 'NM';
+    if (p >= 889 && p <= 898) return 'NV';
     if (p >= 900 && p <= 961) return 'CA';
-    if (p >= 100 && p <= 149) return 'NY';
+    if (p >= 967 && p <= 968) return 'HI';
+    if (p >= 970 && p <= 979) return 'OR';
+    if (p >= 980 && p <= 994) return 'WA';
+    if (p >= 995 && p <= 999) return 'AK';
     return '';
   }
 
@@ -334,9 +361,83 @@
     });
   }
 
+  function simplifyLeadHeroForm(form) {
+    if (!form || form.__lhiQuickSimplified) return;
+    var fieldsWrap = form.querySelector('.lhi-lead-hero__fields');
+    if (!fieldsWrap) return;
+    form.__lhiQuickSimplified = true;
+
+    // Pre-select a smart default coverage_status so 3-field quick submit (Name, Phone, ZIP) never hits a required blocker
+    var select = form.querySelector('select[name="coverage_status"]');
+    if (select && !String(select.value || '').trim()) {
+      var isMed = isMedicareLeadSurface() || form.getAttribute('name') === 'site-medicare-lead';
+      var path = String(w.location && w.location.pathname || '').toLowerCase();
+      var order = isMed
+        ? ['medicare_advantage', 'current_plan_review', 'not_sure']
+        : (path.indexOf('hospital') !== -1 || path.indexOf('clinic') !== -1 || path.indexOf('moffitt') !== -1 || path.indexOf('adventhealth') !== -1)
+          ? ['current_plan_review', 'not_sure', 'individual_marketplace']
+          : ['not_sure', 'current_plan_review', 'individual_marketplace', 'medicare_advantage'];
+      for (var i = 0; i < order.length; i += 1) {
+        var opt = select.querySelector('option[value="' + order[i] + '"]');
+        if (opt) {
+          select.value = order[i];
+          break;
+        }
+      }
+      select.removeAttribute('required');
+    }
+
+    // Collapse secondary fields (coverage_status + optional providers) behind a 1-click toggle
+    var optionalFieldEls = [];
+    if (select) {
+      var selectField = select.closest('.lhi-lead-hero__field');
+      if (selectField) optionalFieldEls.push(selectField);
+    }
+    var providersInput = form.querySelector('input[name="providers"], textarea[name="providers"]');
+    if (providersInput) {
+      var provField = providersInput.closest('.lhi-lead-hero__field');
+      if (provField && optionalFieldEls.indexOf(provField) === -1) optionalFieldEls.push(provField);
+    }
+
+    if (optionalFieldEls.length > 0 && !form.querySelector('.lhi-lead-hero__extras-toggle')) {
+      var firstOpt = optionalFieldEls[0];
+      var toggleBtn = d.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'lhi-lead-hero__extras-toggle';
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.textContent = '+ Add plan type or doctors (optional)';
+
+      var extrasWrap = d.createElement('div');
+      extrasWrap.className = 'lhi-lead-hero__extras is-collapsed';
+      firstOpt.parentNode.insertBefore(toggleBtn, firstOpt);
+      firstOpt.parentNode.insertBefore(extrasWrap, firstOpt);
+      optionalFieldEls.forEach(function (el) {
+        extrasWrap.appendChild(el);
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        var collapsed = extrasWrap.classList.toggle('is-collapsed');
+        toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        toggleBtn.textContent = collapsed
+          ? '+ Add plan type or doctors (optional)'
+          : '− Hide optional details';
+      });
+    }
+
+    // Add concise speed & trust reassurance above submit button
+    var submitBtn = form.querySelector('.lhi-lead-hero__submit, button[type="submit"]');
+    if (submitBtn && !form.querySelector('.lhi-lead-hero__quick-note')) {
+      var note = d.createElement('p');
+      note.className = 'lhi-lead-hero__quick-note';
+      note.textContent = '3 quick fields · Takes 20 seconds · Goes directly to David Huff (no call centers)';
+      submitBtn.parentNode.insertBefore(note, submitBtn);
+    }
+  }
+
   function wireSiteLeadForms() {
     d.querySelectorAll('form[data-lhi-site-lead-form]').forEach(function (form) {
       stampInitialLeadSpamGuard(form);
+      simplifyLeadHeroForm(form);
       if (form.__lhiSiteLeadWired) return;
       form.__lhiSiteLeadWired = true;
       var zipEl = form.querySelector('input[name="zip_code"]');
@@ -353,19 +454,57 @@
       }
       form.addEventListener('focusin', ensureFunnelScriptLoaded, { capture: true, passive: true });
       form.addEventListener('pointerdown', ensureFunnelScriptLoaded, { capture: true, passive: true });
+      form.addEventListener('keydown', function (ev) {
+        if (ev && ev.key === 'Enter') {
+          ensureFunnelScriptLoaded();
+          defaultAutofilledCoverageStatus(form);
+        }
+      }, { capture: true });
+      form.addEventListener('invalid', function (ev) {
+        if (ev && ev.target && ev.target.name === 'coverage_status') {
+          defaultAutofilledCoverageStatus(form);
+        }
+      }, { capture: true });
       var submitBtn = form.querySelector('.lhi-lead-hero__submit, button[type="submit"]');
       if (submitBtn) {
+        if (!submitBtn.dataset.lhiOrigLabel) {
+          submitBtn.dataset.lhiOrigLabel = submitBtn.textContent || 'Submit';
+        }
         submitBtn.addEventListener('click', function () {
           ensureFunnelScriptLoaded();
           defaultAutofilledCoverageStatus(form);
         }, { capture: true });
       }
+      var heroFallbackTimer = 0;
+      function resetHeroSubmit(detail) {
+        if (heroFallbackTimer && typeof w.clearTimeout === 'function') {
+          try { w.clearTimeout(heroFallbackTimer); } catch (e) {}
+          heroFallbackTimer = 0;
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (submitBtn.dataset.lhiOrigLabel) submitBtn.textContent = submitBtn.dataset.lhiOrigLabel;
+        }
+        if (detail && detail.message) {
+          showLeadStatus(form, String(detail.message));
+        }
+      }
+      form.addEventListener('lhi:lead-api-error', function (evt) {
+        resetHeroSubmit(evt && evt.detail);
+      });
       form.addEventListener('submit', function () {
         defaultAutofilledCoverageStatus(form);
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
         showLeadStatus(form, 'Sending your request…');
-        w.setTimeout(function () {
+        if (heroFallbackTimer && typeof w.clearTimeout === 'function') {
+          try { w.clearTimeout(heroFallbackTimer); } catch (e) {}
+        }
+        heroFallbackTimer = w.setTimeout(function () {
           if (d.contains(form)) {
-            showLeadStatus(form, 'If the page does not continue, review the form and try again.');
+            resetHeroSubmit({ message: 'If the page does not continue, review the form and try again.' });
           }
         }, 12000);
       }, { capture: true });
@@ -412,23 +551,251 @@
     );
   }
 
+  var GOOGLE_REVIEWS_HREF = 'https://maps.google.com/?cid=5421693615683546210';
+  var AGENT_PHOTO_SRC = '/assets/images/david-huff-blue-polo-480.jpg';
+  var STATE_LICENSE_REGISTRY = {
+    AL: { name: 'Alabama', license: '3000811681' },
+    AZ: { name: 'Arizona', license: '18213932' },
+    FL: { name: 'Florida', license: 'W371813' },
+    GA: { name: 'Georgia', license: '3329737' },
+    IA: { name: 'Iowa', license: '18213932' },
+    IN: { name: 'Indiana', license: '3529184' },
+    KS: { name: 'Kansas', license: '18213932' },
+    LA: { name: 'Louisiana', license: '884531' },
+    MD: { name: 'Maryland', license: '3000829890' },
+    MI: { name: 'Michigan', license: '18213932' },
+    MO: { name: 'Missouri', license: '3000857686' },
+    MS: { name: 'Mississippi', license: '10669503' },
+    NC: { name: 'North Carolina', license: '18213932' },
+    NE: { name: 'Nebraska', license: '18213932' },
+    NJ: { name: 'New Jersey', license: '3000946026' },
+    OH: { name: 'Ohio', license: '1241771' },
+    OK: { name: 'Oklahoma', license: '3001037181' },
+    SC: { name: 'South Carolina', license: '18213932' },
+    TN: { name: 'Tennessee', license: '2489827' },
+    TX: { name: 'Texas', license: '2414025' },
+    VA: { name: 'Virginia', license: '1136622' },
+    WA: { name: 'Washington', license: '1051160' },
+    WV: { name: 'West Virginia', license: '18213932' }
+  };
+  var PATH_STATE_HINTS = [
+    ['TX', /texas|bcbstx|baylor-scott-white|houston-methodist|austin-san-antonio/i],
+    ['NJ', /new-jersey|braven-health|rwjbarnabas/i],
+    ['MO', /missouri|st-louis|bjc-healthcare/i],
+    ['OH', /ohio|cincinnati|trihealth|kettering-health|ohiohealth|cleveland-clinic-uh/i],
+    ['NC', /north-carolina|duke-health|atrium-health|raleigh-durham|charlotte/i],
+    ['SC', /south-carolina|prisma-health/i],
+    ['GA', /georgia|piedmont-wellstar/i],
+    ['TN', /tennessee|vanderbilt|ut-medical-center|knoxville-chattanooga|memphis/i],
+    ['WA', /washington|providence-swedish|seattle/i],
+    ['AZ', /arizona|honorhealth|phoenix/i],
+    ['VA', /virginia|sentara-vcu/i],
+    ['IA', /iowa|wellmark-iowa/i],
+    ['IN', /indiana|indianapolis/i],
+    ['KS', /kansas|ku-health-system/i],
+    ['OK', /oklahoma|bcbsok|integris-health/i],
+    ['MS', /mississippi|patrius-health|ummc-baptist/i],
+    ['MD', /maryland|johns-hopkins-medstar/i],
+    ['NE', /nebraska|medica-bcbsne/i],
+    ['MI', /michigan|corewell-health/i],
+    ['AL', /alabama|uab-medicine/i],
+    ['LA', /louisiana|ochsner-health/i],
+    ['WV', /west-virginia|wvumedicine/i]
+  ];
+  var OUT_OF_STATE_PATH_RE = /(?:^\/states\/|^\/medigap-birthday-anniversary-rules-2027\/|^\/health-insurance-(?!broker-lakeland-fl)(alabama|arizona|georgia|iowa|indiana|kansas|louisiana|maryland|michigan|missouri|mississippi|north-carolina|nebraska|new-jersey|ohio|oklahoma|south-carolina|tennessee|texas|virginia|washington|west-virginia)\/|-(?:alabama|arizona|georgia|georgia-access|iowa|indiana|kansas|louisiana|maryland|michigan|missouri|mississippi|north-carolina|nebraska|new-jersey|ohio|oklahoma|south-carolina|tennessee|texas|virginia|washington|west-virginia|st-louis|cincinnati|raleigh-durham|knoxville-chattanooga|memphis|charlotte|atlanta|houston|dallas|austin|phoenix|seattle|indianapolis|columbus|cleveland|detroit|kansas-city|baltimore|richmond|birmingham|omaha|des-moines|oklahoma-city|new-orleans|bcbstx|braven-health|wellmark-iowa|kettering-health|ohiohealth|bjc-healthcare|trihealth|providence-swedish|baylor-scott-white|duke-health|atrium-health|piedmont-wellstar|prisma-health|ut-medical-center|medica-cox-mending)(?:-|\.|\/|$))/i;
+
+  function detectPageStateCode(pathname, form) {
+    if (form && form.querySelector) {
+      var stInput = form.querySelector('input[name="coverage_state"], input[name="state"]');
+      var rawVal = stInput ? String(stInput.value || '').trim().toUpperCase() : '';
+      if (rawVal && rawVal !== 'FL' && Object.prototype.hasOwnProperty.call(STATE_LICENSE_REGISTRY, rawVal)) {
+        return rawVal;
+      }
+    }
+    var path = String(pathname || '').toLowerCase();
+    for (var i = 0; i < PATH_STATE_HINTS.length; i += 1) {
+      if (PATH_STATE_HINTS[i][1].test(path)) return PATH_STATE_HINTS[i][0];
+    }
+    return '';
+  }
+
+  function isOutOfStateLeadSurface(pathname) {
+    var path = String(pathname || '').toLowerCase();
+    if (!path) return false;
+    if (/florida|lakeland|polk|orlando|tampa|miami|jacksonville|sarasota|naples|brevard|lee-health|moffitt|watson-clinic|bond-clinic|winter-haven/i.test(path)) {
+      return false;
+    }
+    return OUT_OF_STATE_PATH_RE.test(path);
+  }
+
+  function buildContextSmsBody(pathname, isMed) {
+    var path = String(pathname || '').toLowerCase();
+    if (path.indexOf('braven-health') !== -1 || path.indexOf('new-jersey') !== -1) {
+      return 'Hi David, can you help me review my 2027 New Jersey coverage and doctor options?';
+    }
+    if (path.indexOf('wellmark-iowa') !== -1 || path.indexOf('-iowa') !== -1) {
+      return 'Hi David, can you help me review my 2027 Iowa coverage and doctor options?';
+    }
+    if (path.indexOf('baylor-scott-white') !== -1 || path.indexOf('houston-methodist') !== -1 || path.indexOf('bcbstx') !== -1 || path.indexOf('texas') !== -1) {
+      return 'Hi David, can you check my 2027 Texas doctor and plan options?';
+    }
+    if (path.indexOf('bjc-healthcare') !== -1 || path.indexOf('st-louis') !== -1 || path.indexOf('missouri') !== -1) {
+      return 'Hi David, can you check my 2027 Missouri doctor and plan options?';
+    }
+    if (path.indexOf('kettering') !== -1 || path.indexOf('miami-valley') !== -1 || path.indexOf('ohiohealth') !== -1) {
+      return 'Hi David, can you check if my Kettering Health, Miami Valley, or OhioHealth doctors are in-network for 2027?';
+    }
+    if (path.indexOf('trihealth') !== -1 || path.indexOf('cincinnati') !== -1 || path.indexOf('cleveland-clinic-uh') !== -1 || path.indexOf('ohio') !== -1) {
+      return 'Hi David, can you check if my Ohio doctors and hospitals are in-network for 2027?';
+    }
+    if (path.indexOf('duke-health') !== -1 || path.indexOf('atrium-health') !== -1 || path.indexOf('north-carolina') !== -1) {
+      return 'Hi David, can you check my 2027 North Carolina doctor and plan options?';
+    }
+    if (path.indexOf('prisma-health') !== -1 || path.indexOf('south-carolina') !== -1) {
+      return 'Hi David, can you check my 2027 South Carolina doctor and plan options?';
+    }
+    if (path.indexOf('piedmont') !== -1 || path.indexOf('georgia') !== -1) {
+      return 'Hi David, can you check my 2027 Georgia Access doctor and plan options?';
+    }
+    if (path.indexOf('ut-medical-center') !== -1 || path.indexOf('vanderbilt') !== -1 || path.indexOf('tennessee') !== -1) {
+      return 'Hi David, can you check my 2027 Tennessee doctor and plan options?';
+    }
+    if (path.indexOf('providence-swedish') !== -1 || path.indexOf('washington') !== -1) {
+      return 'Hi David, can you check my 2027 Washington doctor and plan options?';
+    }
+    if (path.indexOf('arizona') !== -1 || path.indexOf('phoenix') !== -1) {
+      return 'Hi David, can you check my 2027 Arizona doctor and plan options?';
+    }
+    if (path.indexOf('medigap-birthday') !== -1 || path.indexOf('medigap') !== -1) {
+      return 'Hi David, can you compare 2027 Medigap rates for my ZIP code?';
+    }
+    if (path.indexOf('triterm') !== -1 || path.indexOf('tri-term') !== -1) {
+      return 'Hi David, can you compare 2027 TriTerm Medical (3-year) options and rates for my ZIP code?';
+    }
+    if (path.indexOf('short-term') !== -1) {
+      return 'Hi David, can you compare Short-Term Medical and TriTerm Medical options for my ZIP code?';
+    }
+    if (path.indexOf('supplemental') !== -1 || path.indexOf('protector-guard') !== -1 || path.indexOf('fixed-indemnity') !== -1 || path.indexOf('hospital-wise') !== -1 || path.indexOf('hospital-safeguard') !== -1 || path.indexOf('accident-wise') !== -1 || path.indexOf('critical-guard') !== -1) {
+      return 'Hi David, can you compare supplemental cash plans (fixed indemnity, hospital, accident, or critical illness) for my ZIP code?';
+    }
+    if (path.indexOf('dental-vision') !== -1 || path.indexOf('dental-insurance') !== -1) {
+      return 'Hi David, can you help me compare standalone dental and vision options for my ZIP code?';
+    }
+    if (path.indexOf('private-medical') !== -1 || path.indexOf('non-income') !== -1) {
+      return 'Hi David, can you compare private medical, TriTerm, and non-ACA health options for my ZIP code?';
+    }
+    if (path.indexOf('life-insurance') !== -1) {
+      return 'Hi David, can you compare life insurance or final expense options for me?';
+    }
+    if (path.indexOf('ichra') !== -1 || path.indexOf('choice') !== -1) {
+      return 'Hi David, can you walk me through CHOICE / ICHRA small-business health options?';
+    }
+    if (path.indexOf('health-first') !== -1) {
+      return 'Hi David, my Health First plan is changing for 2027. Can you check my Polk County doctors and options?';
+    }
+    if (path.indexOf('moffitt') !== -1) {
+      return 'Hi David, can you check which 2027 plans include Moffitt Cancer Center in-network?';
+    }
+    if (path.indexOf('adventhealth') !== -1) {
+      return 'Hi David, can you check which 2027 plans cover my AdventHealth doctors and hospitals?';
+    }
+    if (path.indexOf('watson') !== -1 || path.indexOf('orlando') !== -1) {
+      return 'Hi David, can you check if my Watson Clinic or Orlando Health doctors are in-network for 2027?';
+    }
+    if (path.indexOf('baycare') !== -1 || path.indexOf('bond-clinic') !== -1 || path.indexOf('lakeland-regional') !== -1) {
+      return 'Hi David, can you check which 2027 plans cover my Polk County doctors and hospital?';
+    }
+    if (isOutOfStateLeadSurface(path)) {
+      return isMed
+        ? 'Hi David, can you check my doctors and 2027 Medicare plan options for my ZIP code?'
+        : 'Hi David, can you help me compare 2027 health insurance options for my ZIP code?';
+    }
+    if (isMed) {
+      return 'Hi David, can you check my doctors and 2027 Medicare plan options?';
+    }
+    if (path.indexOf('aca') !== -1 || path.indexOf('marketplace') !== -1 || path.indexOf('subsidy') !== -1) {
+      return 'Hi David, can you help me check 2027 Marketplace subsidy and plan options?';
+    }
+    return 'Hi David, can you help me compare 2027 health insurance options for my ZIP code?';
+  }
+
+  function ensureLeadHeroTrustStrip() {
+    if (d.body && d.body.classList && d.body.classList.contains('home-page')) return;
+    var path = String(w.location && w.location.pathname || '').toLowerCase();
+    var multiState = isOutOfStateLeadSurface(path);
+    var isMed = isMedicareLeadSurface();
+    var smsHref = 'sms:' + PHONE_HREF.replace('tel:', '') + '?body=' + encodeURIComponent(buildContextSmsBody(path, isMed));
+
+    d.querySelectorAll('.lhi-lead-hero').forEach(function (section) {
+      var card = section.querySelector('.lhi-lead-hero__card');
+      if (!card || card.querySelector('.lhi-lead-hero__trust')) return;
+      var form = card.querySelector('form');
+      if (!form) return;
+
+      var stateCode = multiState ? detectPageStateCode(path, form) : '';
+      var stateInfo = stateCode ? STATE_LICENSE_REGISTRY[stateCode] : null;
+      var credLine = stateInfo
+        ? 'Licensed in ' + stateInfo.name + ' #' + stateInfo.license + ' · Licensed in 23 States · NPN 18213932'
+        : (multiState
+          ? 'Licensed in 23 States · NPN 18213932'
+          : 'Licensed FL Agent #W371813 · NPN 18213932');
+
+      // On mid-article out-of-state sections, explain the FL-based 23-state licensing clearly inside .lhi-lead-hero__intro
+      if (multiState && section.classList.contains('lhi-lead-hero--mid')) {
+        var intro = section.querySelector('.lhi-lead-hero__intro');
+        if (intro && !intro.querySelector('.lhi-lead-hero__transparency')) {
+          var badgeText = stateInfo
+            ? 'Licensed in ' + stateInfo.name + ' (#' + stateInfo.license + ') · Remote help from our FL office'
+            : 'Licensed in 23 states · Remote help from our FL office';
+          var trans = d.createElement('ul');
+          trans.className = 'lhi-lead-hero__transparency';
+          trans.setAttribute('aria-label', 'Why our Florida-based agency can help in your state');
+          trans.innerHTML =
+            '<li>' + badgeText + '</li>' +
+            '<li>Direct to David Huff only · Never sold to third-party lead brokers</li>' +
+            '<li>Simple 3-field check · Written comparison by text, email, or brief call</li>';
+          intro.appendChild(trans);
+        }
+      }
+
+      var strip = d.createElement('div');
+      strip.className = 'lhi-lead-hero__trust';
+      strip.setAttribute('aria-label', 'Direct contact with David Huff and verified Google rating');
+      strip.innerHTML =
+        '<p class="lhi-lead-hero__trust-promise">Direct to David Huff only &middot; Never sold to third-party lead brokers &middot; No separate agent fee</p>' +
+        '<div class="lhi-lead-hero__trust-row">' +
+          '<div class="lhi-lead-hero__trust-agent">' +
+            '<img class="lhi-lead-hero__trust-photo" src="' + AGENT_PHOTO_SRC + '" alt="David Huff, Licensed Insurance Agent" width="44" height="44" loading="lazy" decoding="async">' +
+            '<div class="lhi-lead-hero__trust-meta">' +
+              '<strong>David Huff</strong>' +
+              '<span>' + credLine + '</span>' +
+              '<a class="lhi-lead-hero__trust-reviews" href="' + GOOGLE_REVIEWS_HREF + '" target="_blank" rel="noopener noreferrer">5.0 &#9733; &middot; 26 Google reviews</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lhi-lead-hero__trust-actions">' +
+            '<a class="lhi-lead-hero__trust-sms" href="' + smsHref + '" data-lhi-sms-cta="lead_hero_trust_sms" data-analytics-label="lead_hero_trust_sms">Text David ' + PHONE_DISPLAY + '</a>' +
+            '<a class="lhi-lead-hero__trust-call" href="' + PHONE_HREF + '" data-lhi-trust-call="lead_hero_trust_call">Call ' + PHONE_DISPLAY + '</a>' +
+          '</div>' +
+        '</div>';
+      card.appendChild(strip);
+
+      var callBtn = strip.querySelector('[data-lhi-trust-call]');
+      if (callBtn) {
+        callBtn.addEventListener('click', function () {
+          if (typeof w.lhiTrackPhoneClick === 'function') {
+            try { w.lhiTrackPhoneClick('lead_hero_trust_call', 'phone_call'); } catch (e) {}
+          }
+        });
+      }
+    });
+  }
+
   function ensureStickyBar() {
     if (!d.querySelector('.lhi-lead-hero') || d.getElementById('lhi-lead-sticky-bar')) return null;
     var isMed = isMedicareLeadSurface();
     var quoteLabel = isMed ? 'Review form' : 'Get quote';
     var path = String(w.location && w.location.pathname || '').toLowerCase();
-    var smsBody = 'Hi David, I have a question about health insurance in Lakeland.';
-    if (path.indexOf('kettering') !== -1 || path.indexOf('miami-valley') !== -1 || path.indexOf('ohiohealth') !== -1) {
-      smsBody = 'Hi David, can you check if my Kettering Health, Miami Valley Hospital, or OhioHealth doctors are in-network for 2027?';
-    } else if (path.indexOf('cleveland-clinic-uh') !== -1 || path.indexOf('ohio') !== -1) {
-      smsBody = 'Hi David, can you check if my Ohio doctors and hospitals are in-network for 2027?';
-    } else if (path.indexOf('watson') !== -1 || path.indexOf('orlando') !== -1) {
-      smsBody = 'Hi David, can you check if my Watson Clinic / Orlando Health doctors are in-network for 2027?';
-    } else if (isMed) {
-      smsBody = 'Hi David, can you check my doctors and 2027 Medicare plan options?';
-    } else if (path.indexOf('aca') !== -1 || path.indexOf('marketplace') !== -1) {
-      smsBody = 'Hi David, can you help me check 2027 Marketplace subsidy and plan options?';
-    }
+    var smsBody = buildContextSmsBody(path, isMed);
     var rawPhone = PHONE_HREF.replace('tel:', '');
     var smsHref = 'sms:' + rawPhone + '?body=' + encodeURIComponent(smsBody);
 
@@ -572,11 +939,16 @@
   }
 
   w.LHIConsolidateBlogHeroCopy = consolidateBlogHeroCopy;
+  w.__LHI_LEAD_HERO_HELPERS__ = {
+    buildContextSmsBody: buildContextSmsBody,
+    isOutOfStateLeadSurface: isOutOfStateLeadSurface
+  };
 
   function init() {
     consolidateBlogHeroCopy();
     wireHeroStep1MicroIntakes();
     wireSiteLeadForms();
+    ensureLeadHeroTrustStrip();
     syncMedicareScopeNotes();
     var bar = ensureStickyBar();
     syncStickyVisibility(bar);

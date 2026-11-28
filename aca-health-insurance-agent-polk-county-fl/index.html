@@ -143,7 +143,7 @@
     ]
   }
   </script>
-  <script defer src="/js/analytics.js?v=20261030-step1-cache-bust-v1"></script>
+  <script defer src="/js/analytics.js?v=20261112-audit-release-v1"></script>
 </head>
 <body class="lhi-page-hero" data-page-key="aca_health_insurance_agent_polk_county_fl" data-page-role="transaction" data-content-cluster="lakeland_aca">
   <a class="hub-skip-link" href="#polk-aca-agent-content">Skip to Polk County ACA agent guide</a>
@@ -182,7 +182,6 @@
               <label>Do not fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label>
               <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
               <label>Company <input name="company" tabindex="-1" autocomplete="off"></label>
-              <input name="email" type="email" tabindex="-1" autocomplete="off">
             </div>
             <input type="hidden" name="inquiry_type" value="ACA Marketplace">
             <input type="hidden" name="normalized_intent" value="aca">
@@ -243,12 +242,14 @@
             <p class="sitelink-lead-privacy" data-sitelink-medicare-florida-note hidden>Medicare reviews are available for residents of Alabama, Arizona, Florida, Georgia, Iowa, Indiana, Kansas, Louisiana, Maryland, Michigan, Missouri, Mississippi, North Carolina, Nebraska, New Jersey, Ohio, Oklahoma, South Carolina, Tennessee, Texas, Virginia, Washington, and West Virginia.</p>
             <div class="sitelink-lead-grid">
               <div class="sitelink-lead-field"><label for="acaPolkLeadName">Full name</label><input id="acaPolkLeadName" name="full_name" autocomplete="name" required></div>
+              <div class="sitelink-lead-field"><label for="acaPolkLeadEmail">Email (optional)</label><input id="acaPolkLeadEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
               <div class="sitelink-lead-field"><label for="acaPolkLeadPhone">Phone</label><input id="acaPolkLeadPhone" name="phone" type="tel" autocomplete="tel" minlength="7" required></div>
               <div class="sitelink-lead-field"><label for="acaPolkLeadZip">ZIP code</label><input id="acaPolkLeadZip" name="zip_code" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="33805" required></div>
             </div>
             <fieldset class="sitelink-contact-options">
               <legend>Contact authorization</legend>
               <label class="sitelink-contact-choice"><input type="radio" name="preferred_contact_method" value="Phone call" required checked><span>I authorize a telephone call about this request.</span></label>
+              <label class="sitelink-contact-choice"><input type="radio" name="preferred_contact_method" value="Text message" required><span>I authorize text messages (SMS) about this request. Msg &amp; data rates may apply; reply STOP to cancel.</span></label>
             </fieldset>
             <label class="sitelink-request-consent"><input type="checkbox" name="consent_request" value="yes" required><span>I am asking Lakeland Health Insurance to review and respond to this insurance request. I understand this is not an enrollment, eligibility determination, or proof of coverage.</span></label>
             <p class="sitelink-lead-privacy">Consent is not a condition of purchase. See the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
@@ -418,9 +419,9 @@
       </div>
     </section>
   </main>
-  <script src="/js/site-phone.js?v=20261015-v6merge2"></script>
-  <script src="/js/funnel.js?v=20261030-step1-cache-bust-v1" defer></script>
-  <script src="/js/site-template.js?v=20261030-step1-cache-bust-v1" defer></script>
+  <script defer src="/js/site-phone.js?v=20261015-v6merge2"></script>
+  <script src="/js/funnel.js?v=20261112-audit-release-v1" defer></script>
+  <script src="/js/site-template.js?v=20261112-audit-release-v1" defer></script>
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -474,12 +475,12 @@
     </div>
     <div class="footer-bottom">
       <p>&copy; <span data-current-year></span> Lakeland Health Insurance. Lakeland-based health insurance assistance for Florida residents.</p>
-      <p>David Huff | FL License #W371813 | NPN 18213932 | Lakeland Health Insurance is not an insurance carrier.</p>
+      <p><a href="/about/">David Huff</a> | FL License #W371813 | NPN 18213932 | Lakeland Health Insurance is not an insurance carrier.</p>
       <p style="margin-top: 1rem;">Powered by David the Insurance Dude</p>
     </div>
   </div>
 </footer>
 
-  <script src="/js/lead-hero.js?v=20261030-step1-cache-bust-v1" defer></script>
+  <script src="/js/lead-hero.js?v=20261112-audit-release-v1" defer></script>
 </body>
 </html>

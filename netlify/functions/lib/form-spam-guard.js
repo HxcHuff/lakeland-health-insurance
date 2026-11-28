@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-const HONEYPOT_FIELD_NAMES = ['bot-field'];
+const HONEYPOT_FIELD_NAMES = ['bot-field', 'website', 'company'];
 const HUMAN_CHECK_SECRET = 'lakeland-human';
 const GET_HELP_FORM = 'get-help';
 const MIN_SUBMIT_MS_DEFAULT = 2000;
@@ -10,8 +10,58 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 40;
 const RATE_LIMIT_BURST_WINDOW_MS = 60 * 1000;
 const RATE_LIMIT_BURST_MAX = 8;
+const MAX_RATE_LIMIT_BUCKETS = 512;
+const PERSISTENT_STORE_NAME = 'lead-spam-rate-v1';
+
+let blobsImport = () => import('@netlify/blobs');
 
 const rateLimitBuckets = new Map();
+
+async function getRateLimitStore(event) {
+  try {
+    const blobs = await blobsImport();
+    if (!blobs || typeof blobs.getStore !== 'function') return null;
+    if (event && typeof blobs.connectLambda === 'function') {
+      blobs.connectLambda(event);
+    }
+    return blobs.getStore({ name: PERSISTENT_STORE_NAME, consistency: 'strong' });
+  } catch (_) {
+    return null;
+  }
+}
+
+async function checkPersistentLeadRateLimit(event, headers = {}) {
+  const ip = extractClientIp(headers);
+  if (!ip) return { limited: false, ipHash: null, skipped: true };
+  const ipHash = hashIdentifier(ip, 'lhi-lead-ip-v1');
+  const store = await getRateLimitStore(event);
+  if (!store) return { limited: false, ipHash, skipped: true };
+
+  const bucket = Math.floor(Date.now() / RATE_LIMIT_WINDOW_MS);
+  const key = `v1/${ipHash}/${bucket}`;
+  try {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const record = typeof store.getWithMetadata === 'function'
+        ? await store.getWithMetadata(key, { type: 'json' })
+        : { data: await store.get(key, { type: 'json' }), etag: undefined };
+      const existing = record && record.data;
+      const count = existing && typeof existing.count === 'number' ? existing.count : 0;
+      if (count >= RATE_LIMIT_MAX_REQUESTS) {
+        return { limited: true, ipHash, skipped: false };
+      }
+      const opts = { metadata: { bucket } };
+      if (record && record.etag) opts.onlyIfMatch = record.etag;
+      else if (!existing) opts.onlyIfNew = true;
+      const writeResult = await store.setJSON(key, { count: count + 1 }, opts);
+      if (!writeResult || writeResult.modified !== false) {
+        return { limited: false, ipHash, skipped: false };
+      }
+    }
+    return { limited: true, ipHash, skipped: false };
+  } catch (_) {
+    return { limited: false, ipHash, skipped: true };
+  }
+}
 
 function hashIdentifier(value, salt = 'lhi-lead-spam-v1') {
   const normalized = String(value || '').trim().toLowerCase();
@@ -41,6 +91,14 @@ function checkRateLimit(headers) {
 
   const ipHash = hashIdentifier(ip, 'lhi-lead-ip-v1');
   const now = Date.now();
+  if (rateLimitBuckets.size >= MAX_RATE_LIMIT_BUCKETS) {
+    for (const [key, existing] of rateLimitBuckets.entries()) {
+      const pruned = pruneRateLimitBucket(existing, now);
+      if (!pruned.hits.length && !pruned.burst.length) {
+        rateLimitBuckets.delete(key);
+      }
+    }
+  }
   const bucket = pruneRateLimitBucket(rateLimitBuckets.get(ipHash) || { hits: [], burst: [] }, now);
   bucket.burst.push(now);
   bucket.hits.push(now);
@@ -107,6 +165,7 @@ function evaluateLeadSpam(payload, formName, headers) {
 
   return {
     spam: false,
+    legacy: Boolean(timing.legacy),
     ipHash: rate.ipHash,
     emailHash,
     elapsedMs: timing.elapsedMs
@@ -131,11 +190,15 @@ module.exports = {
   MIN_SUBMIT_MS_DEFAULT,
   MIN_SUBMIT_MS_GET_HELP,
   evaluateLeadSpam,
+  checkPersistentLeadRateLimit,
   buildSpamDropLog,
   hashIdentifier,
   extractClientIp,
   validateHumanTiming,
   honeypotFilled,
+  blobsImport: (fn) => {
+    blobsImport = fn;
+  },
   _test: {
     checkRateLimit,
     pruneRateLimitBucket,

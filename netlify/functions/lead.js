@@ -10,6 +10,7 @@ const { checkNewsletterRateLimit } = require('./lib/newsletter-rate-limit');
 const { normalizeEmail, startDoubleOptIn } = require('./lib/newsletter-resend');
 const {
   buildSpamDropLog,
+  checkPersistentLeadRateLimit,
   evaluateLeadSpam
 } = require('./lib/form-spam-guard');
 const {
@@ -31,11 +32,19 @@ const FORM_CUSTOM_SUFFIX = 'fcomp';
 const CONFIGURED_META_DATASET_ID = String(process.env.META_PIXEL_ID || '').trim();
 const ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN;
 const TEST_EVENT_CODE = process.env.META_CAPI_TEST_EVENT_CODE; // optional
-// Netlify injects CONTEXT=production|deploy-preview|branch-deploy|dev.
-// Only fire CAPI on the production context — previews/branches must stay quiet.
+function isProductionContext(env = process.env) {
+  const siteEnv = String(env && env.LHI_SITE_ENV || '').trim();
+  const buildContext = String(env && env.CONTEXT || '').trim();
+  return siteEnv === 'production' && (!buildContext || buildContext === 'production');
+}
+
+// Netlify injects CONTEXT=production|deploy-preview|branch-deploy|dev at build
+// time, while Lambda runtime invocations may omit CONTEXT and rely on LHI_SITE_ENV=production.
+// Only fire CAPI on confirmed production context — previews/branches must stay quiet.
 const NETLIFY_CONTEXT = process.env.CONTEXT || 'unknown';
 const SITE_ENV = process.env.LHI_SITE_ENV || 'unknown';
-const IS_PROD_CONTEXT = NETLIFY_CONTEXT === 'production' && SITE_ENV === 'production';
+const IS_PROD_CONTEXT = (NETLIFY_CONTEXT === 'production' && SITE_ENV === 'production')
+  || isProductionContext(process.env);
 
 const PRIMARY_SITE_ORIGIN = 'https://lakelandhealthinsurance.com';
 const MAX_JSON_BODY_BYTES = 64 * 1024;
@@ -391,6 +400,87 @@ const MEDICARE_SOURCE_REGISTRY = Object.freeze({
       'header_talk_to_david',
       'footer_start_plan_review'
     ])
+  }),
+  medicare_supplement_lakeland_fl: Object.freeze({
+    page_role: 'education',
+    cta_keys: new Set([
+      'request_review_hero',
+      'request_review_mid',
+      'request_review_final',
+      'menu_get_help',
+      'header_talk_to_david',
+      'footer_start_plan_review'
+    ])
+  }),
+  switch_to_medigap_plan_g_non_renewal: Object.freeze({
+    page_role: 'education',
+    cta_keys: new Set([
+      'request_review_hero',
+      'request_review_final',
+      'menu_get_help',
+      'header_talk_to_david',
+      'footer_start_plan_review'
+    ])
+  }),
+  baycare_plus_medicare_2027: Object.freeze({
+    page_role: 'education',
+    cta_keys: new Set([
+      'request_review_hero',
+      'request_review_final',
+      'menu_get_help',
+      'header_talk_to_david',
+      'footer_start_plan_review'
+    ])
+  }),
+  humana_medicare_2027: Object.freeze({
+    page_role: 'education',
+    cta_keys: new Set([
+      'request_review_hero',
+      'request_review_final',
+      'menu_get_help',
+      'header_talk_to_david',
+      'footer_start_plan_review'
+    ])
+  }),
+  unitedhealthcare_medicare_2027: Object.freeze({
+    page_role: 'education',
+    cta_keys: new Set([
+      'request_review_hero',
+      'request_review_final',
+      'menu_get_help',
+      'header_talk_to_david',
+      'footer_start_plan_review'
+    ])
+  }),
+  medicare_part_d_2400_cap_2027: Object.freeze({
+    page_role: 'education',
+    cta_keys: new Set([
+      'request_review_hero',
+      'request_review_final',
+      'menu_get_help',
+      'header_talk_to_david',
+      'footer_start_plan_review'
+    ])
+  }),
+  snowbird_medicare_florida_multi_state_2027: Object.freeze({
+    page_role: 'education',
+    cta_keys: new Set([
+      'request_review_hero',
+      'request_review_final',
+      'menu_get_help',
+      'header_talk_to_david',
+      'footer_start_plan_review'
+    ])
+  }),
+  medicare_part_d_2027_cap_drug_changes_polk_county: Object.freeze({
+    page_role: 'education',
+    cta_keys: new Set([
+      'request_review_hero',
+      'request_review_final',
+      'menu_get_help',
+      'header_talk_to_david',
+      'footer_start_plan_review'
+    ])
   })
 });
 const MEDICARE_ATTRIBUTION_FIELDS = [
@@ -430,7 +520,12 @@ const META_ELIGIBLE_PATHS = new Set([
   '/blog/switch-to-medigap-plan-g-non-renewal.html',
   '/blog/medicare-advantage-plan-ending-what-now.html',
   '/blog/medicare-part-b-giveback-polk-county.html',
+  '/blog/aca-subsidy-income-limits-florida-2027.html',
   '/local-health-insurance-answers/lakeland-regional-unitedhealthcare-2027/'
+]);
+const AD_SAFE_SOURCE_PATHS = new Set([
+  ...META_ELIGIBLE_PATHS,
+  '/carriers/'
 ]);
 
 const WEBSITE_LEAD_RELAY_FORMS = new Set([
@@ -545,8 +640,8 @@ const LP_COMMON_FIELDS = [
   'ab_variant'
 ];
 const FORM_FIELD_ALLOWLIST = Object.freeze({
-  'homepage-newsletter': leadFormFields(['email', 'consent', 'source_page', '_subject']),
-  'newsletter-signup': leadFormFields(['first_name', 'last_name', 'email', 'phone', 'interest', 'consent', 'source_page', '_subject']),
+  'homepage-newsletter': leadFormFields(['email', 'consent', 'consent_text_version', 'source_page', '_subject']),
+  'newsletter-signup': leadFormFields(['first_name', 'last_name', 'email', 'phone', 'interest', 'consent', 'consent_text_version', 'source_page', '_subject']),
   'get-help': leadFormFields(LEAD_ATTRIBUTION_FIELDS, GET_HELP_OPTIONAL_FIELDS, [
     'full_name',
     'phone',
@@ -554,6 +649,7 @@ const FORM_FIELD_ALLOWLIST = Object.freeze({
     'zip_code',
     'state',
     'coverage_state',
+    'coverage_choice',
     'inquiry_type',
     'normalized_intent',
     'line_of_business',
@@ -1177,13 +1273,35 @@ exports.handler = async (event) => {
     console.info(JSON.stringify(buildSpamDropLog(formName, eventId, spamEvaluation, {
       netlifyContext: NETLIFY_CONTEXT
     })));
-    if (spamEvaluation.reason === 'honeypot_filled' || spamEvaluation.reason === 'rate_limited') {
+    if (spamEvaluation.reason === 'honeypot_filled') {
       return buildSilentSpamResponse(cors.headers, eventId, serverReceivedAt);
+    }
+    if (spamEvaluation.reason === 'rate_limited') {
+      return {
+        statusCode: 429,
+        headers: { ...cors.headers, 'Content-Type': 'application/json', 'Retry-After': '60' },
+        body: JSON.stringify({ ok: false, error: 'rate_limited' })
+      };
     }
     return {
       statusCode: 422,
       headers: { ...cors.headers, 'Content-Type': 'application/json' },
       body: JSON.stringify({ ok: false, error: spamEvaluation.reason })
+    };
+  }
+  const persistentRate = await checkPersistentLeadRateLimit(event, headers);
+  if (persistentRate.limited) {
+    console.info(JSON.stringify(buildSpamDropLog(formName, eventId, {
+      reason: 'rate_limited',
+      ipHash: persistentRate.ipHash,
+      emailHash: spamEvaluation.emailHash
+    }, {
+      netlifyContext: NETLIFY_CONTEXT
+    })));
+    return {
+      statusCode: 429,
+      headers: { ...cors.headers, 'Content-Type': 'application/json', 'Retry-After': '60' },
+      body: JSON.stringify({ ok: false, error: 'rate_limited' })
     };
   }
   const eventTime = Math.floor(Date.parse(serverReceivedAt) / 1000);
@@ -1244,6 +1362,11 @@ exports.handler = async (event) => {
   let formsOk = false;
   let formsError = null;
   let acceptedAt = null;
+  const requestStartedAt = Date.now();
+  let formsMs = 0;
+  let metaCapiMs = 0;
+  let adsCapiMs = 0;
+  const formsStartedAt = Date.now();
   try {
     if (formName) {
       const params = new URLSearchParams();
@@ -1255,11 +1378,15 @@ exports.handler = async (event) => {
         params.set(k, String(v));
       });
       const siteUrl = `${FORMS_FORWARD_ORIGIN}/`;
-      const res = await fetch(siteUrl, {
+      const fetchOptions = {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString()
-      });
+      };
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        fetchOptions.signal = AbortSignal.timeout(8000);
+      }
+      const res = await fetch(siteUrl, fetchOptions);
       formsOk = res.ok;
       if (formsOk) acceptedAt = new Date().toISOString();
       if (!res.ok) {
@@ -1272,17 +1399,23 @@ exports.handler = async (event) => {
   } catch (e) {
     formsError = `Forms forward exception${e && e.name ? ` (${e.name})` : ''}`;
     console.error(formsError);
+  } finally {
+    formsMs = Date.now() - formsStartedAt;
   }
 
   // Fire Meta Conversions API only after Netlify Forms accepted the request.
+  const runtimeNetlifyContext = process.env.CONTEXT || 'unknown';
+  const runtimeSiteEnv = process.env.LHI_SITE_ENV || 'unknown';
+  const isAdSafeSourcePath = AD_SAFE_SOURCE_PATHS.has(sanitizeSourcePath(sourcePath));
+  const adSafeSourceUrl = isAdSafeSourcePath ? sourceUrl : `${FORMS_FORWARD_ORIGIN}/`;
   let capiOk = false;
   let capiError = null;
   if (!formsOk) {
     capiError = 'CAPI skipped: Forms forward failed';
   } else if (isNewsletter) {
     capiError = 'CAPI skipped: newsletter subscriber is not a sales lead';
-  } else if (!IS_PROD_CONTEXT) {
-    capiError = `CAPI skipped: production context not confirmed (${NETLIFY_CONTEXT}/${SITE_ENV})`;
+  } else if (!isProductionContext(process.env)) {
+    capiError = `CAPI skipped: production context not confirmed (${runtimeNetlifyContext}/${runtimeSiteEnv})`;
   } else if (CONFIGURED_META_DATASET_ID === META_DATASET_ID && ACCESS_TOKEN) {
     const measurementBlock = metaMeasurementBlocked(headers, cookieHeader);
     if (measurementBlock) {
@@ -1297,13 +1430,11 @@ exports.handler = async (event) => {
         if (clientIp) userData.client_ip_address = clientIp;
         if (userAgent) userData.client_user_agent = userAgent;
 
-        const isEligibleMetaLeadPath = META_ELIGIBLE_PATHS.has(sanitizeSourcePath(sourcePath));
-        // Site leads from non-eligible pages (clinical, hospital, oncology,
-        // behavioral-health guides) must not disclose the page path to Meta.
-        // Report only the site origin for those events.
-        const metaSourceUrl = (!isSiteLead || isEligibleMetaLeadPath)
-          ? sourceUrl
-          : `${FORMS_FORWARD_ORIGIN}/`;
+        // Leads from non-reviewed pages (clinical, hospital, oncology,
+        // Medicaid, subsidy/income calculators, behavioral-health guides) must
+        // not disclose the page path to third-party ad platforms. Report only
+        // the site origin for those events.
+        const metaSourceUrl = adSafeSourceUrl;
         const sharedEvent = {
           event_time: eventTime,
           action_source: 'website',
@@ -1311,18 +1442,16 @@ exports.handler = async (event) => {
           user_data: userData
         };
         const body = { data: [] };
-        if (!isSiteLead || isEligibleMetaLeadPath) {
-          body.data.push({
-            ...sharedEvent,
-            event_name: 'Lead',
-            event_id: eventId,
-            custom_data: {
-              content_name: 'first_party_lead',
-              currency: 'USD',
-              value: 0
-            }
-          });
-        }
+        body.data.push({
+          ...sharedEvent,
+          event_name: 'Lead',
+          event_id: eventId,
+          custom_data: {
+            content_name: 'first_party_lead',
+            currency: 'USD',
+            value: 0
+          }
+        });
         const customEventId = derivedCustomEventId(eventId, FORM_CUSTOM_SUFFIX);
         if (customEventId) {
           body.data.push({
@@ -1337,18 +1466,23 @@ exports.handler = async (event) => {
           if (TEST_EVENT_CODE) body.test_event_code = TEST_EVENT_CODE;
 
           const url = `https://graph.facebook.com/${META_GRAPH_VERSION}/${META_DATASET_ID}/events?access_token=${encodeURIComponent(ACCESS_TOKEN)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-            ...(typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
-              ? { signal: AbortSignal.timeout(5000) }
-              : {})
-          });
-          capiOk = res.ok;
-          if (!res.ok) {
-            capiError = `CAPI ${res.status}`;
-            console.error(capiError);
+          const metaStartedAt = Date.now();
+          try {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+              ...(typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+                ? { signal: AbortSignal.timeout(5000) }
+                : {})
+            });
+            capiOk = res.ok;
+            if (!res.ok) {
+              capiError = `CAPI ${res.status}`;
+              console.error(capiError);
+            }
+          } finally {
+            metaCapiMs = Date.now() - metaStartedAt;
           }
         }
       } catch (e) {
@@ -1370,12 +1504,13 @@ exports.handler = async (event) => {
   } else if (isSiteLead) {
     adsCapiError = 'Ads CAPI skipped: site lead forms do not send PII to ad platforms';
   } else {
+    const adsStartedAt = Date.now();
     try {
       const result = await sendAdsLead({
         eventId,
         headers,
         cookieHeader,
-        sourceUrl
+        sourceUrl: adSafeSourceUrl
       });
       adsCapiOk = result.ok;
       if (result.error) {
@@ -1385,6 +1520,8 @@ exports.handler = async (event) => {
     } catch (e) {
       adsCapiError = `Ads CAPI exception${e && e.name ? ` (${e.name})` : ''}`;
       console.error(adsCapiError);
+    } finally {
+      adsCapiMs = Date.now() - adsStartedAt;
     }
   }
 
@@ -1419,6 +1556,13 @@ exports.handler = async (event) => {
     context: NETLIFY_CONTEXT,
     form: cleanLeadToken(formName) || 'unknown',
     outcome: formsOk ? 'accepted' : 'failed',
+    legacy_spam_guard: Boolean(spamEvaluation.legacy),
+    timing_ms: {
+      forms: formsMs,
+      meta_capi: metaCapiMs,
+      ads_capi: adsCapiMs,
+      total: Date.now() - requestStartedAt
+    },
     components: {
       forms: formsOk,
       meta_capi: capiOk,
@@ -1429,24 +1573,30 @@ exports.handler = async (event) => {
   if (!formsOk) {
     return {
       statusCode: 502,
-      headers: { ...cors.headers, 'Content-Type': 'application/json' },
+      headers: { ...cors.headers, 'Cache-Control': 'no-store', 'Content-Type': 'application/json' },
       body: JSON.stringify({ ok: false, error: 'forms forward failed', ...responseBody })
     };
   }
 
   if (isNewsletter) {
     const consentVersion = String(payload.consent_text_version || NEWSLETTER_CONSENT_TEXT_VERSIONS[formName] || '');
-    const doi = await startDoubleOptIn({
-      email: payload.email,
-      firstName: payload.first_name,
-      lastName: payload.last_name,
-      interest: payload.interest,
-      sourceForm: formName,
-      signupPage: sourcePath,
-      signupAt: serverReceivedAt,
-      consentVersion,
-      consentText: NEWSLETTER_CONSENT_COPY[consentVersion] || ''
-    });
+    let doi;
+    try {
+      doi = await startDoubleOptIn({
+        email: payload.email,
+        firstName: payload.first_name,
+        lastName: payload.last_name,
+        interest: payload.interest,
+        sourceForm: formName,
+        signupPage: sourcePath,
+        signupAt: serverReceivedAt,
+        consentVersion,
+        consentText: NEWSLETTER_CONSENT_COPY[consentVersion] || ''
+      });
+    } catch (e) {
+      console.error(`DOI exception${e && e.name ? ` (${e.name})` : ''}`);
+      doi = { ok: false, error: 'double_opt_in_exception' };
+    }
     if (doi.ok) {
       responseBody.newsletter_confirmation = 'sent';
     } else if (doi.suppressed) {
@@ -1462,7 +1612,7 @@ exports.handler = async (event) => {
 
   return {
     statusCode: 200,
-    headers: { ...cors.headers, 'Content-Type': 'application/json' },
+    headers: { ...cors.headers, 'Cache-Control': 'no-store', 'Content-Type': 'application/json' },
     body: JSON.stringify({ ok: true, ...responseBody })
   };
 };
@@ -1565,6 +1715,7 @@ exports._test = {
   defaultConsentTextVersion,
   defaultGetHelpConsentTextVersion,
   isGetHelpV2ConsentPage,
+  isProductionContext,
   resolveConsentPagePath,
   filterPayloadForForm,
   metaBrowserIdentifier,

@@ -416,7 +416,7 @@
     } catch (e) {}
     return {
       open: false,
-      label: 'Priority Callback Queue · Text your Brief Code below or lock in a 15-minute slot on David\'s calendar'
+      label: 'Priority Callback Queue · Text your Brief Code below or request a follow-up online'
     };
   }
 
@@ -488,6 +488,36 @@
     return items;
   }
 
+  var preCallEventsSent = {};
+
+  function emitPreCallEvent(name, params) {
+    if (!name) return false;
+    var payload = Object.assign({ non_interaction: false }, params || {});
+    if (w.LHI && typeof w.LHI.track === 'function') {
+      try {
+        w.LHI.track(name, payload);
+        return true;
+      } catch (e) {}
+    }
+    if (typeof w.gtag === 'function') {
+      try {
+        w.gtag('event', name, Object.assign({ transport_type: 'beacon' }, payload));
+        return true;
+      } catch (e) {}
+    }
+    return false;
+  }
+
+  function emitPreCallEventOnce(name, params) {
+    var key = String(name || '') + '|' + String((params && params.surface) || '');
+    if (preCallEventsSent[key]) return false;
+    if (emitPreCallEvent(name, params)) {
+      preCallEventsSent[key] = true;
+      return true;
+    }
+    return false;
+  }
+
   /* ------------------------------------------------------------------------
    * Surface A: Full Interactive Worksheet on /provider-prescription-check/
    * ------------------------------------------------------------------------ */
@@ -528,6 +558,16 @@
     var secondaryActionBtn = d.getElementById('rxSecondaryRouteBtn');
     var copyBtn = d.getElementById('rxCopySummaryBtn');
     var printBtn = d.getElementById('rxPrintWorksheetBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        emitPreCallEvent('precall_brief_summary_copied', { surface: 'worksheet' });
+      });
+    }
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        emitPreCallEvent('precall_brief_printed', { surface: 'worksheet' });
+      });
+    }
 
     if (postLeadBanner) {
       postLeadBanner.hidden = !postLead;
@@ -624,6 +664,15 @@
       var briefCode = buildBriefCode(state, planResult, pharmResult);
       var desk = getLakelandDeskStatus();
 
+      if (readiness.hasEngagement) {
+        emitPreCallEventOnce('precall_brief_engaged', {
+          surface: 'worksheet',
+          readiness_score: readiness.score,
+          system_count: state.systems.length,
+          has_conflict: Boolean(readiness.hasConflict)
+        });
+      }
+
       var checkedCount = state.checkedSteps.length;
       statusEl.textContent = checkedCount + ' of ' + cbs.length + ' self-checks marked' +
         (state.systems.length ? ' · ' + state.systems.length + ' facility system(s) staged' : '') +
@@ -674,8 +723,8 @@
 
       if (secondaryActionBtn) {
         if (postLead) {
-          secondaryActionBtn.setAttribute('href', '/book/');
-          secondaryActionBtn.textContent = 'Or Pick Exact 15-Min Calendar Slot';
+          secondaryActionBtn.setAttribute('href', 'tel:+18636403102');
+          secondaryActionBtn.textContent = 'Or Call (863) 640-3102 Directly';
         } else if (state.lane === 'aca') {
           secondaryActionBtn.setAttribute('href', '/get-help/?intent=provider-check');
           secondaryActionBtn.textContent = 'Or Request Callback Online';
@@ -828,10 +877,10 @@
 
         var text = lines.join('\n');
         if (w.navigator && w.navigator.clipboard && w.navigator.clipboard.writeText) {
-          w.navigator.clipboard.writeText(text).then(function () {
+          Promise.resolve(w.navigator.clipboard.writeText(text)).then(function () {
             copyBtn.textContent = 'Copied Brief to Clipboard';
             w.setTimeout(function () { copyBtn.textContent = 'Copy Verification Summary'; }, 2400);
-          });
+          }).catch(function () {});
         }
       });
     }
@@ -917,6 +966,15 @@
       var readiness = computeReadiness(state, planResult, pharmResult);
       var briefCode = buildBriefCode(state, planResult, pharmResult);
       var desk = getLakelandDeskStatus();
+
+      if (readiness.hasEngagement) {
+        emitPreCallEventOnce('precall_brief_engaged', {
+          surface: 'thanks_spot_check',
+          readiness_score: readiness.score,
+          system_count: state.systems.length,
+          has_conflict: Boolean(readiness.hasConflict)
+        });
+      }
 
       if (meterPct) {
         meterPct.textContent = readiness.score + '% Pre-Call Prep Staged · 3 Live Contract Cross-Checks Remaining';

@@ -1,7 +1,7 @@
-const CACHE_NAME = 'lhi-20261030-step1-cache-bust-v1';
+const CACHE_NAME = 'lhi-20261112-audit-release-v1';
 const OFFLINE_URL = '/offline.html';
 const SITE_PHONE_URL = '/js/site-phone.js?v=20261015-v6merge2';
-const SITE_TEMPLATE_URL = '/js/site-template.js?v=20261030-step1-cache-bust-v1';
+const SITE_TEMPLATE_URL = '/js/site-template.js?v=20261112-audit-release-v1';
 
 // Core pages to pre-cache for offline access
 const PRECACHE_URLS = [
@@ -74,8 +74,9 @@ self.addEventListener('fetch', (event) => {
   // Skip external requests (analytics, pixels, etc.)
   if (!request.url.startsWith(self.location.origin)) return;
 
-  // Never cache serverless API, Netlify functions, or internal data endpoints
+  // Never cache service worker script, serverless API, Netlify functions, or internal data endpoints
   if (
+    requestUrl.pathname === '/sw.js' ||
     requestUrl.pathname.startsWith('/api/') ||
     requestUrl.pathname.startsWith('/.netlify/functions/') ||
     requestUrl.pathname.startsWith('/data/')
@@ -90,7 +91,7 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
           }
           return response;
         })
@@ -118,13 +119,23 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-        }
-        return response;
-      });
+      return fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => {
+          return caches.match(request).then((fallback) => {
+            if (fallback) return fallback;
+            if (typeof Response !== 'undefined' && typeof Response.error === 'function') {
+              return Response.error();
+            }
+            return undefined;
+          });
+        });
     })
   );
 });

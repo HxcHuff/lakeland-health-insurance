@@ -90,7 +90,20 @@ const TITLE_CAP_PAGES = [
   'about/index.html',
   'blog/cigna-exiting-aca-marketplace-polk-county-2026.html',
   'blog/why-florida-health-insurance-premiums-increased-2026.html',
-  'blog/florida-cancer-specialists-davenport.html'
+  'blog/florida-cancer-specialists-davenport.html',
+  'health-protector-guard/review/index.html',
+  'blog/baycare-medicare-advantage-plans-2027-polk-county.html',
+  'blog/orlando-health-insurance-accepted-alternatives-2027.html',
+  'carriers/baycare-plus-medicare-2027/index.html',
+  'carriers/humana-medicare-2027/index.html',
+  'blog/switch-to-medigap-plan-g-non-renewal.html',
+  '2027-id-check/index.html',
+  'blog/orlando-health-lakeland-quality-approval-2026.html',
+  'blog/marketplace-subsidy-immigrant-eligibility-florida.html',
+  'blog/catastrophic-health-plan-florida-over-30.html',
+  'blog/health-insurance-outside-open-enrollment.html',
+  'local-health-insurance-answers/seguro-medico-medicare-lakeland-polk-county-es/index.html',
+  'local-health-insurance-answers/four-corners-polk-osceola-lake-orange-insurance/index.html'
 ];
 
 const REDIRECTED = [
@@ -144,7 +157,7 @@ test('shortened city, carrier, and audit titles stay at or under 60 characters',
 test('carrier enrollment guide titles use the current plan year', () => {
   const titles = [
     ['carriers/ambetter-aca-2026/index.html', 'Ambetter ACA Plans in Florida (2027) | Enrollment Guide'],
-    ['carriers/molina-aca-2026/index.html', 'Molina ACA Plans in Florida (2027) | Enrollment Guide'],
+    ['carriers/molina-aca-2026/index.html', 'Molina Florida ACA Exit (2027) | Replacement Plan Guide'],
     ['carriers/oscar-aca-2026/index.html', 'Oscar ACA Plans in Florida (2027) | Enrollment Guide'],
     ['carriers/unitedhealthcare-aca-2026/index.html', 'UnitedHealthcare ACA Florida (2027) | Enrollment Guide'],
     ['carriers/wellpoint-aca-2026/index.html', 'Wellpoint ACA Plans in Florida (2027) | Enrollment Guide']
@@ -182,8 +195,8 @@ test('shared chrome uses one phone display, booking CTA, schema name, and asset 
 
   for (const rel of schedulePages) {
     const html = source(rel);
-    assert.match(html, /href="\/book\/"[^>]*>Schedule a Plan Review/);
-    assert.doesNotMatch(html, /href="\/get-help\/"[^>]*>Schedule a Plan Review/);
+    assert.match(html, /href="\/get-help\/"[^>]*>Request a Plan Review/);
+    assert.doesNotMatch(html, /href="\/book\/"/);
   }
 
   for (const rel of fontPages) {
@@ -260,4 +273,71 @@ test('merged and duplicate URLs 301 in _redirects and are absent from the sitema
     assert.doesNotMatch(sitemap, new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
   assert.doesNotMatch(sitemap, /\/blog\/index\.html/);
+});
+
+test('page-1 surge targets have aligned broker H1, homepage hub links, and Watson Clinic Medicaid FAQ', () => {
+  const broker = source('health-insurance-broker-lakeland-fl/index.html');
+  assert.match(broker, /<h1>Health Insurance &amp; Medicare Broker in Lakeland, FL<\/h1>/);
+
+  const home = source('index.html');
+  for (const href of [
+    '/health-insurance-broker-lakeland-fl/',
+    '/retiring-and-medicare-lakeland-fl/',
+    '/blog/turning-65-medicare-checklist-florida.html',
+    '/blog/baycare-medicare-advantage-plans-2027-polk-county.html',
+    '/blog/moffitt-cancer-center-insurance-accepted-2027.html',
+    '/blog/what-happens-health-insurance-if-i-quit-job.html',
+    '/blog/catastrophic-health-plan-florida-over-30.html',
+    '/health-protector-guard/select-2000/',
+    '/health-protector-guard/preferred-4000/',
+    '/health-protector-guard/premier-5000/',
+    '/health-protector-guard/review/'
+  ]) {
+    assert.ok(home.includes(`href="${href}"`), `index.html missing surge link ${href}`);
+  }
+
+  const watson = source('blog/orlando-health-watson-clinic-insurance-2026.html');
+  assert.match(watson, /"name": "Does Watson Clinic take Medicaid\?"/);
+  assert.match(watson, /<h3>Does Watson Clinic take Medicaid\?<\/h3>/);
+});
+
+test('Wave 3 QA fixes eliminate blog 404 fetch, add search coverage, and close conversion gaps', () => {
+  const popularity = source('js/blog-popularity.js');
+  assert.doesNotMatch(popularity, /fetch\(DATA_URL/);
+
+  const home = source('index.html');
+  assert.match(home, /register\('\/sw\.js',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
+
+  const search = source('js/site-search.js');
+  for (const url of [
+    '/blog/medicare-part-d-2027-cap-explained.html',
+    '/carriers/humana-medicare-2027/',
+    '/carriers/unitedhealthcare-medicare-2027/',
+    '/carriers/baycare-plus-medicare-2027/',
+    '/2027-id-check/'
+  ]) {
+    assert.ok(search.includes(`"${url}"`), `js/site-search.js missing ${url}`);
+  }
+
+  for (const rel of [
+    'carriers/baycare-plus-medicare-2027/index.html',
+    'carriers/humana-medicare-2027/index.html',
+    'carriers/unitedhealthcare-medicare-2027/index.html',
+    'health-protector-guard/review/index.html'
+  ]) {
+    const html = source(rel);
+    assert.match(html, /data-netlify="true"/, `${rel} missing lead form`);
+    assert.match(html, /href="sms:\+18636403102/, `${rel} missing SMS CTA`);
+    assert.match(html, /\/js\/lead-hero\.js/, `${rel} missing lead-hero.js`);
+    assert.match(html, /\/js\/funnel\.js/, `${rel} missing funnel.js`);
+  }
+
+  for (const rel of [
+    'blog/turning-65-medicare-checklist-florida.html',
+    'blog/florida-aca-enrollment-and-benefits-2026.html'
+  ]) {
+    const html = source(rel);
+    assert.match(html, /href="tel:\+18636403102"/, `${rel} missing tel CTA`);
+    assert.match(html, /href="sms:\+18636403102/, `${rel} missing sms CTA`);
+  }
 });

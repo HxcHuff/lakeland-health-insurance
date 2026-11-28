@@ -92,6 +92,22 @@ const STATE_ACA_PAGES = [
   '/health-insurance-tennessee/',
   '/health-insurance-alabama/',
   '/health-insurance-georgia/',
+  '/health-insurance-new-jersey/',
+  '/health-insurance-ohio/',
+  '/health-insurance-michigan/',
+  '/health-insurance-indiana/',
+  '/health-insurance-virginia/',
+  '/health-insurance-arizona/',
+  '/health-insurance-washington/',
+  '/health-insurance-iowa/',
+  '/health-insurance-kansas/',
+  '/health-insurance-louisiana/',
+  '/health-insurance-maryland/',
+  '/health-insurance-mississippi/',
+  '/health-insurance-missouri/',
+  '/health-insurance-nebraska/',
+  '/health-insurance-oklahoma/',
+  '/health-insurance-west-virginia/',
   '/states/'
 ];
 

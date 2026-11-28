@@ -409,6 +409,84 @@
         header_talk_to_david: true,
         footer_start_plan_review: true
       }
+    },
+    '/medicare-supplement-lakeland-fl/': {
+      page_key: 'medicare_supplement_lakeland_fl',
+      page_role: 'education',
+      cta_keys: {
+        request_review_hero: true,
+        request_review_mid: true,
+        request_review_final: true,
+        menu_get_help: true,
+        header_talk_to_david: true,
+        footer_start_plan_review: true
+      }
+    },
+    '/carriers/baycare-plus-medicare-2027/': {
+      page_key: 'baycare_plus_medicare_2027',
+      page_role: 'education',
+      cta_keys: {
+        request_review_hero: true,
+        request_review_final: true,
+        menu_get_help: true,
+        header_talk_to_david: true,
+        footer_start_plan_review: true
+      }
+    },
+    '/carriers/humana-medicare-2027/': {
+      page_key: 'humana_medicare_2027',
+      page_role: 'education',
+      cta_keys: {
+        request_review_hero: true,
+        request_review_final: true,
+        menu_get_help: true,
+        header_talk_to_david: true,
+        footer_start_plan_review: true
+      }
+    },
+    '/carriers/unitedhealthcare-medicare-2027/': {
+      page_key: 'unitedhealthcare_medicare_2027',
+      page_role: 'education',
+      cta_keys: {
+        request_review_hero: true,
+        request_review_final: true,
+        menu_get_help: true,
+        header_talk_to_david: true,
+        footer_start_plan_review: true
+      }
+    },
+    '/local-health-insurance-answers/medicare-part-d-2400-cap-2027/': {
+      page_key: 'medicare_part_d_2400_cap_2027',
+      page_role: 'education',
+      cta_keys: {
+        request_review_hero: true,
+        request_review_final: true,
+        menu_get_help: true,
+        header_talk_to_david: true,
+        footer_start_plan_review: true
+      }
+    },
+    '/local-health-insurance-answers/snowbird-medicare-florida-multi-state-2027/': {
+      page_key: 'snowbird_medicare_florida_multi_state_2027',
+      page_role: 'education',
+      cta_keys: {
+        request_review_hero: true,
+        request_review_final: true,
+        menu_get_help: true,
+        header_talk_to_david: true,
+        footer_start_plan_review: true
+      }
+    },
+    '/blog/medicare-part-d-2027-cap-drug-changes-polk-county.html/': {
+      page_key: 'medicare_part_d_2027_cap_drug_changes_polk_county',
+      page_role: 'education',
+      cta_keys: {
+        request_review_hero: true,
+        request_review_final: true,
+        menu_get_help: true,
+        header_talk_to_david: true,
+        footer_start_plan_review: true
+      }
     }
   };
 
@@ -605,6 +683,48 @@
     } catch (e) {}
   }
 
+  function normalizeGa4UtmSource(rawSource, rawMedium) {
+    var src = approvedCampaignValue(rawSource);
+    var med = approvedCampaignValue(rawMedium);
+    if (!src) return null;
+    if (src === 'fb_ig' || src === 'fbig' || src === 'meta' || src === 'facebook_instagram') {
+      return 'fb';
+    }
+    if ((src === 'an' || src === 'msg') && (med === 'paid_social' || med === 'paid_msg' || med === 'paid' || med === 'cpc' || med === 'ppc')) {
+      return 'fb';
+    }
+    return src;
+  }
+
+  function normalizeGa4UtmMedium(rawMedium, rawSource) {
+    var med = approvedCampaignValue(rawMedium);
+    var src = approvedCampaignValue(rawSource);
+    if (!med) return null;
+    if (med === 'paid_msg' && (!src || src === 'fb' || src === 'facebook' || src === 'fb_ig' || src === 'fbig' || src === 'ig' || src === 'instagram' || src === 'meta' || src === 'msg' || src === 'an')) {
+      return 'paid_social';
+    }
+    return med;
+  }
+
+  function hasMetaPaidAdClickSignal(qs) {
+    if (!qs || typeof qs.get !== 'function') return false;
+    var fbclid = approvedGa4ClickId(qs.get('fbclid'));
+    var hasAdIdParam = Boolean(
+      approvedGa4CampaignId(qs.get('hsa_ad')) ||
+      approvedGa4CampaignId(qs.get('hsa_cam')) ||
+      approvedGa4CampaignId(qs.get('hsa_grp')) ||
+      approvedGa4CampaignId(qs.get('ad_id')) ||
+      approvedGa4CampaignId(qs.get('adset_id')) ||
+      approvedGa4CampaignId(qs.get('campaign_id')) ||
+      approvedGa4CampaignId(qs.get('utm_id'))
+    );
+    if (fbclid && hasAdIdParam) return true;
+    if (fbclid && /(?:PAZXh0bgNhZW0|IwZXh0bgNhZW0BMABhZGlk|BhZGlkA|YWRpZA)/.test(fbclid)) {
+      return true;
+    }
+    return false;
+  }
+
   function prepareMedicareGetHelpLink(link, context, ctaKey) {
     var url = safeLinkUrl(link);
     if (!url || url.origin !== window.location.origin || normalizePath(url.pathname) !== '/get-help/') return url;
@@ -612,7 +732,11 @@
     url.searchParams.set('source_page_key', context.page_key);
     url.searchParams.set('source_cta_key', ctaKey);
     var current = new URLSearchParams(landingSearch());
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (key) {
+    var normSource = normalizeGa4UtmSource(current.get('utm_source'), current.get('utm_medium'));
+    var normMedium = normalizeGa4UtmMedium(current.get('utm_medium'), current.get('utm_source'));
+    if (normSource) url.searchParams.set('utm_source', normSource);
+    if (normMedium) url.searchParams.set('utm_medium', normMedium);
+    ['utm_campaign', 'utm_term', 'utm_content'].forEach(function (key) {
       var approved = key === 'utm_term'
         ? approvedCampaignTerm(current.get(key))
         : approvedCampaignValue(current.get(key));
@@ -630,6 +754,7 @@
     var ga4Name = eventName === 'MedicareContentView' ? 'medicare_content_view' : 'medicare_cta_click';
     try {
       window.gtag('event', ga4Name, Object.assign({
+        send_to: 'G-W45RMKHXV0',
         page_location: ga4PageLocation(),
         transport_type: 'beacon'
       }, payload));
@@ -680,6 +805,7 @@
     ensureGuardedGtag();
     var ctaKey = inferPlanReviewCtaKey(link);
     var payload = {
+      send_to: 'G-W45RMKHXV0',
       event_id: makeMeasurementEventId(),
       page_key: medicareCtx ? medicareCtx.page_key : polkEntry.page_key,
       page_role: medicareCtx ? medicareCtx.page_role : polkEntry.page_role,
@@ -701,6 +827,7 @@
       : null;
     var resolvedKey = String(pageKeyOverride || (medicareCtx && medicareCtx.page_key) || (polkEntry && polkEntry.page_key) || normalizedCurrent.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '_') || 'home');
     var payload = {
+      send_to: 'G-W45RMKHXV0',
       event_id: makeMeasurementEventId(),
       page_key: resolvedKey,
       cta_key: String(ctaKey || 'step1_continue_get_help'),
@@ -740,7 +867,7 @@
     abVariantRequested = true;
     var ab = document.createElement('script');
     ab.async = true;
-    ab.src = '/js/ab-variant.js?v=20261007-split';
+    ab.src = '/js/ab-variant.js?v=20261112-audit-release-v1';
     document.head.appendChild(ab);
   }
 
@@ -757,7 +884,7 @@
     funnelRequested = true;
     var funnel = document.createElement('script');
     funnel.async = true;
-    funnel.src = '/js/funnel.js?v=20261030-step1-cache-bust-v1';
+    funnel.src = '/js/funnel.js?v=20261112-audit-release-v1';
     document.head.appendChild(funnel);
   }
 
@@ -783,7 +910,7 @@
   var initialPath = normalizePath(window.location.pathname);
   var hasTrackedForm = typeof document.querySelector === 'function'
     && document.querySelector('form[data-funnel-track], form[data-funnel-step]');
-  if (hasTrackedForm || initialMedicareContext || initialPath === '/' || initialPath === '/get-help/' || initialPath === '/thanks.html/' || initialPath === '/thanks/' || initialPath.indexOf('/lp/') === 0) {
+  if (hasTrackedForm || initialMedicareContext || initialPath === '/' || initialPath === '/get-help/' || initialPath === '/book/' || initialPath === '/thanks.html/' || initialPath === '/thanks/' || initialPath.indexOf('/lp/') === 0) {
     loadFunnelBus();
   }
 
@@ -1008,7 +1135,7 @@
     if (!queryText) return queryText;
     var strippedLoc = strippedCurrentPageLocation();
     var canonicalLoc = ga4PageLocation();
-    if (!canonicalLoc || canonicalLoc === strippedLoc) return queryText;
+    if (!canonicalLoc) return queryText;
     return String(queryText).replace(/(^|&)dl=([^&]*)/g, function (full, prefix, encodedDl) {
       var decoded = '';
       try {
@@ -1016,7 +1143,12 @@
       } catch (e) {
         return full;
       }
-      if (decoded === strippedLoc) {
+      if (
+        decoded !== canonicalLoc &&
+        (decoded === strippedLoc ||
+          decoded.indexOf(strippedLoc + '?') === 0 ||
+          decoded.indexOf(strippedLoc + '#') === 0)
+      ) {
         return prefix + 'dl=' + encodeURIComponent(canonicalLoc);
       }
       return full;
@@ -1231,49 +1363,107 @@
       page_location: ga4PageLocation()
     };
     pushDataLayerEvent('form_start', payload);
-    try { window.gtag('event', 'form_start', payload); } catch (e) {}
+    try {
+      window.gtag('event', 'form_start', Object.assign({
+        send_to: 'G-W45RMKHXV0'
+      }, payload));
+    } catch (e) {}
     return true;
   };
 
   window.lhiEmitVerifiedLeadConversions = function (rawEventId, meta) {
     var eventId = approvedLeadEventId(rawEventId);
-    if (!eventId) return false;
+    var onFlushed = meta && typeof meta.onFlushed === 'function' ? meta.onFlushed : null;
+    if (!eventId) {
+      if (onFlushed) {
+        try { onFlushed(); } catch (e) {}
+      }
+      return false;
+    }
     verifiedLeadEventIds[eventId] = true;
     ensureInitializedForEvent();
     ensureGuardedGtag();
     var formId = resolveFormIdForTelemetry(meta && meta.form_id ? meta.form_id : 'get-help');
     var pageLoc = ga4PageLocation();
+    var pendingCallbacks = 0;
+    var flushedCalled = false;
+    var flushTimer = 0;
+
+    function finishFlush() {
+      if (flushedCalled) return;
+      flushedCalled = true;
+      if (flushTimer && typeof window.clearTimeout === 'function') {
+        try { window.clearTimeout(flushTimer); } catch (e) {}
+        flushTimer = 0;
+      }
+      if (onFlushed) {
+        try { onFlushed(); } catch (e) {}
+      }
+    }
+
+    function markOneFlushed() {
+      pendingCallbacks -= 1;
+      if (pendingCallbacks <= 0) finishFlush();
+    }
 
     if (!gtagDispatchedByEventId.generate_lead[eventId]) {
       gtagDispatchedByEventId.generate_lead[eventId] = true;
       gtagVerifiedAllowance.generate_lead += 1;
       collectVerifiedAllowance.generate_lead += 1;
+      var genLeadParams = {
+        send_to: 'G-W45RMKHXV0',
+        event_id: eventId,
+        form_id: formId,
+        page_location: pageLoc,
+        transport_type: 'beacon'
+      };
+      if (onFlushed) {
+        pendingCallbacks += 1;
+        genLeadParams.event_callback = markOneFlushed;
+        genLeadParams.event_timeout = 450;
+      }
       try {
-        window.gtag('event', 'generate_lead', {
-          event_id: eventId,
-          form_id: formId,
-          page_location: pageLoc,
-          transport_type: 'beacon'
-        });
-      } catch (e) {}
+        window.gtag('event', 'generate_lead', genLeadParams);
+      } catch (e) {
+        if (onFlushed) markOneFlushed();
+      }
     }
 
     if (!gtagDispatchedByEventId.ads_conversion_Request_quote_1[eventId]) {
       gtagDispatchedByEventId.ads_conversion_Request_quote_1[eventId] = true;
       gtagVerifiedAllowance.ads_conversion_Request_quote_1 += 1;
       collectVerifiedAllowance.ads_conversion_Request_quote_1 += 1;
+      var adsQuoteParams = {
+        send_to: 'G-W45RMKHXV0',
+        event_id: eventId,
+        form_id: formId,
+        page_location: pageLoc,
+        transport_type: 'beacon'
+      };
+      if (onFlushed) {
+        pendingCallbacks += 1;
+        adsQuoteParams.event_callback = markOneFlushed;
+        adsQuoteParams.event_timeout = 450;
+      }
       try {
-        window.gtag('event', 'ads_conversion_Request_quote_1', {
-          event_id: eventId,
-          form_id: formId,
-          page_location: pageLoc,
-          transport_type: 'beacon'
-        });
-      } catch (e) {}
+        window.gtag('event', 'ads_conversion_Request_quote_1', adsQuoteParams);
+      } catch (e) {
+        if (onFlushed) markOneFlushed();
+      }
     }
 
     if (typeof window.lhiTrackMetaLead === 'function') {
       try { window.lhiTrackMetaLead(eventId); } catch (e) {}
+    }
+
+    if (onFlushed) {
+      if (pendingCallbacks <= 0) {
+        finishFlush();
+      } else if (typeof window.setTimeout === 'function') {
+        flushTimer = window.setTimeout(finishFlush, 500);
+      } else {
+        finishFlush();
+      }
     }
     return true;
   };
@@ -1407,7 +1597,19 @@
     var pathname = String(window.location.pathname || '/');
     var qs = new URLSearchParams(landingSearch());
     var kept = [];
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (key) {
+    var rawSource = qs.get('utm_source');
+    var rawMedium = qs.get('utm_medium');
+    var source = normalizeGa4UtmSource(rawSource, rawMedium);
+    var medium = normalizeGa4UtmMedium(rawMedium, rawSource);
+    if (!source && medium === 'paid_social' && (qs.get('fbclid') || qs.get('utm_id'))) {
+      source = 'fb';
+    } else if (!source && !medium && hasMetaPaidAdClickSignal(qs)) {
+      source = 'fb';
+      medium = 'paid_social';
+    }
+    if (source) kept.push('utm_source=' + encodeURIComponent(source));
+    if (medium) kept.push('utm_medium=' + encodeURIComponent(medium));
+    ['utm_campaign', 'utm_content'].forEach(function (key) {
       var approved = approvedCampaignValue(qs.get(key));
       if (approved) kept.push(encodeURIComponent(key) + '=' + encodeURIComponent(approved));
     });
@@ -1422,12 +1624,103 @@
     return origin + pathname + (kept.length ? '?' + kept.join('&') : '');
   }
 
+  var ga4PageViewSent = false;
+  var pendingAnalyticsDiagnostics = [];
+  var jsRuntimeErrorCount = 0;
+  var sentJsRuntimeErrors = {};
+
+  function sanitizeDiagnosticText(value, maxLen) {
+    var text = String(value || '')
+      .replace(/https?:\/\/([^\s/?#]+)\/[^\s?#]*\?[^\s]*/gi, 'https://$1/[path]')
+      .replace(/\?[^\s"'`]+/g, '')
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
+      .replace(/\b(?:\+?1[-.\s]*)?\(?\d{3}\)?[-.\s]*\d{3}[-.\s]*\d{4}\b/g, '[phone]')
+      .replace(/\b\d{5,}\b/g, '[num]')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return text.slice(0, maxLen || 100);
+  }
+
+  function diagnosticsDeviceClass() {
+    var width = 0;
+    try {
+      width = Number(window.innerWidth || (document && document.documentElement && document.documentElement.clientWidth) || 0);
+    } catch (e) {}
+    if (width > 0 && width < 768) return 'mobile';
+    if (width >= 768 && width < 1024) return 'tablet';
+    if (width >= 1024) return 'desktop';
+    return 'unknown';
+  }
+
+  function diagnosticsPageType() {
+    var path = normalizePath(window.location && window.location.pathname || '/');
+    if (path === '/') return 'home';
+    if (path === '/get-help/') return 'get_help';
+    if (path.indexOf('/thanks') === 0) return 'conversion';
+    if (path.indexOf('/lp/') === 0) return 'lp';
+    if (path.indexOf('/blog/') === 0) return 'blog';
+    if (path.indexOf('/book') === 0) return 'booking';
+    if (path.indexOf('/carriers/') === 0) return 'carrier_lp';
+    if (path.indexOf('/aca-subsidy-estimator') === 0) return 'estimator';
+    if (path.indexOf('medicare') !== -1) return 'medicare';
+    if (path.indexOf('aca') !== -1) return 'aca';
+    return 'site';
+  }
+
+  function flushAnalyticsDiagnostics() {
+    if (!ga4PageViewSent || !IS_PROD || !pendingAnalyticsDiagnostics.length) return;
+    ensureGuardedGtag();
+    var items = pendingAnalyticsDiagnostics.splice(0, pendingAnalyticsDiagnostics.length);
+    for (var i = 0; i < items.length; i += 1) {
+      try {
+        window.gtag('event', items[i].name, items[i].params);
+      } catch (e) {}
+    }
+  }
+
+  function emitAnalyticsDiagnostic(name, params) {
+    if (!IS_PROD || !name) return false;
+    var cleanParams = {
+      send_to: 'G-W45RMKHXV0',
+      page_location: ga4PageLocation(),
+      page_type: diagnosticsPageType(),
+      device_class: diagnosticsDeviceClass(),
+      non_interaction: true,
+      transport_type: 'beacon'
+    };
+    if (params && typeof params === 'object') {
+      var keys = Object.keys(params);
+      for (var i = 0; i < keys.length; i += 1) {
+        var key = keys[i];
+        var val = params[key];
+        if (val == null || typeof val === 'function' || typeof val === 'object') continue;
+        cleanParams[key] = typeof val === 'string' ? sanitizeDiagnosticText(val, 120) : val;
+      }
+    }
+    if (!ga4PageViewSent) {
+      if (pendingAnalyticsDiagnostics.length < 25) {
+        pendingAnalyticsDiagnostics.push({ name: String(name), params: cleanParams });
+      }
+      return true;
+    }
+    ensureGuardedGtag();
+    try {
+      window.gtag('event', String(name), cleanParams);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  window.lhiEmitAnalyticsDiagnostic = emitAnalyticsDiagnostic;
+
   function sendGa4PageView() {
     window.gtag('event', 'page_view', {
       send_to: 'G-W45RMKHXV0',
       page_location: ga4PageLocation(),
       page_title: document.title
     });
+    ga4PageViewSent = true;
+    flushAnalyticsDiagnostics();
   }
 
   function emitInitialMedicareContentView() {
@@ -1478,6 +1771,7 @@
   }
 
   function trackPhoneClick(label, legacyName) {
+    ensureInitializedForEvent();
     var params = {
       event_category: 'engagement',
       event_label: label || 'phone_link',
@@ -1508,6 +1802,7 @@
     if (!IS_PROD) return;
     ensureInitializedForEvent();
     var params = {
+      send_to: 'G-W45RMKHXV0',
       event_category: 'engagement',
       event_label: label || 'sms_cta',
       page_location: ga4PageLocation(),
@@ -1522,10 +1817,11 @@
 
   document.addEventListener('click', function (event) {
     handleMedicarePointer(event, true);
-    var smsLink = event.target && event.target.closest ? event.target.closest('[data-lhi-sms-cta]') : null;
+    var smsLink = event.target && event.target.closest ? event.target.closest('[data-lhi-sms-cta], a[href^="sms:"]') : null;
     if (smsLink) {
       var smsLabel = smsLink.getAttribute('data-lhi-sms-cta') ||
         smsLink.getAttribute('data-analytics-label') ||
+        (smsLink.textContent || '').trim().slice(0, 60) ||
         'sms_cta';
       trackSmsCtaClick(smsLabel);
       return;
@@ -1656,6 +1952,168 @@
     window.addEventListener('load', scheduleInit, { once: true });
   }
 
+  function classifyCwvRating(metricName, value) {
+    if (metricName === 'LCP') return value <= 2500 ? 'good' : (value <= 4000 ? 'needs_improvement' : 'poor');
+    if (metricName === 'INP') return value <= 200 ? 'good' : (value <= 500 ? 'needs_improvement' : 'poor');
+    if (metricName === 'CLS') return value <= 0.1 ? 'good' : (value <= 0.25 ? 'needs_improvement' : 'poor');
+    if (metricName === 'FCP') return value <= 1800 ? 'good' : (value <= 3000 ? 'needs_improvement' : 'poor');
+    if (metricName === 'TTFB') return value <= 800 ? 'good' : (value <= 1800 ? 'needs_improvement' : 'poor');
+    return 'unknown';
+  }
+
+  function hasPaidLandingMarker() {
+    var search = '';
+    try { search = String(landingSearch() || (window.location && window.location.search) || ''); } catch (e) {}
+    return /(?:^|[?&])(?:gclid|gbraid|wbraid|fbclid|msclkid)=/i.test(search);
+  }
+
+  function extractStackSourceUrl(stack) {
+    if (!stack) return '';
+    var match = String(stack).match(/(?:https?:\/\/|(?:chrome|moz|safari-web)-extension:\/\/)[^\s)'"]+/i);
+    if (!match) return '';
+    return match[0].replace(/:\d+(?::\d+)?$/, '');
+  }
+
+  function isThirdPartyOrBenignRuntimeNoise(errorType, rawMessage, rawSource, lineNo) {
+    var msg = String(rawMessage || '').trim();
+    var src = String(rawSource || '').trim();
+    if (!msg && !src) return true;
+    if (/^ResizeObserver loop\b/i.test(msg)) return true;
+    if (errorType === 'error' && /^Script error\.?$/i.test(msg) && (!src || Number(lineNo) === 0)) return true;
+    if (/^(?:chrome-extension|moz-extension|safari-web-extension):/i.test(src)) return true;
+    if (src && /^https?:\/\//i.test(src)) {
+      try {
+        var host = new URL(src).hostname.toLowerCase();
+        if (host && host !== 'lakelandhealthinsurance.com' && host !== 'www.lakelandhealthinsurance.com') {
+          return true;
+        }
+      } catch (e) {}
+    }
+    if (
+      errorType === 'unhandledrejection' &&
+      (!src || src === 'promise') &&
+      /^(?:AbortError|TypeError:\s*(?:Failed to fetch|Load failed|cancelled|canceled|NetworkError\b)|Failed to fetch|Load failed|NetworkError\b|The user aborted a request|The operation was aborted)/i.test(msg)
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  function reportRuntimeError(errorType, rawMessage, rawSource, lineNo) {
+    if (!IS_PROD || jsRuntimeErrorCount >= 3) return false;
+    if (isThirdPartyOrBenignRuntimeNoise(errorType, rawMessage, rawSource, lineNo)) return false;
+    var cleanMsg = sanitizeDiagnosticText(rawMessage || 'runtime_error', 120) || 'runtime_error';
+    var cleanSource = sanitizeDiagnosticText(rawSource || '', 80);
+    var dedupeKey = String(errorType || 'error') + '|' + cleanMsg + '|' + cleanSource;
+    if (hasOwn(sentJsRuntimeErrors, dedupeKey)) return false;
+    sentJsRuntimeErrors[dedupeKey] = true;
+    jsRuntimeErrorCount += 1;
+    return emitAnalyticsDiagnostic('js_runtime_error', {
+      error_type: String(errorType || 'error').slice(0, 32),
+      error_message: cleanMsg,
+      script_source: cleanSource || 'inline',
+      line_number: Number(lineNo) || 0
+    });
+  }
+
+  function installCwvAndErrorTelemetry() {
+    if (!IS_PROD || window.__LHI_TEST) return;
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('error', function (evt) {
+        if (!evt) return;
+        var msg = evt.message || (evt.error && evt.error.message) || '';
+        var src = evt.filename || extractStackSourceUrl(evt.error && evt.error.stack) || '';
+        if (!msg && !src) return;
+        reportRuntimeError('error', msg, src, evt.lineno || 0);
+      });
+      window.addEventListener('unhandledrejection', function (evt) {
+        var reason = evt && evt.reason;
+        var msg = (reason && typeof reason === 'object' && reason.message) ? reason.message : String(reason || 'unhandled_rejection');
+        var stackSrc = (reason && typeof reason === 'object' && reason.stack) ? extractStackSourceUrl(reason.stack) : '';
+        reportRuntimeError('unhandledrejection', msg, stackSrc || 'promise', 0);
+      });
+    }
+    if (typeof PerformanceObserver !== 'function') return;
+    var cwvValues = {};
+    var cwvFlushed = {};
+    var clsTotal = 0;
+    var maxInp = 0;
+    var paidFlag = hasPaidLandingMarker() ? '1' : '0';
+
+    function recordMetric(name, val) {
+      if (typeof val !== 'number' || !isFinite(val) || val < 0) return;
+      cwvValues[name] = name === 'CLS' ? Math.round(val * 1000) / 1000 : Math.round(val);
+    }
+
+    function observeType(type, opts, handler) {
+      try {
+        var obs = new PerformanceObserver(function (list) {
+          var entries = list && list.getEntries ? list.getEntries() : [];
+          for (var i = 0; i < entries.length; i += 1) handler(entries[i]);
+        });
+        obs.observe(Object.assign({ type: type, buffered: true }, opts || {}));
+      } catch (e) {}
+    }
+
+    observeType('largest-contentful-paint', null, function (entry) {
+      recordMetric('LCP', entry.startTime);
+    });
+    observeType('layout-shift', null, function (entry) {
+      if (!entry.hadRecentInput) {
+        clsTotal += Number(entry.value || 0);
+        recordMetric('CLS', clsTotal);
+      }
+    });
+    observeType('event', { durationThreshold: 40 }, function (entry) {
+      if (entry.interactionId && entry.duration > maxInp) {
+        maxInp = entry.duration;
+        recordMetric('INP', maxInp);
+      }
+    });
+    observeType('paint', null, function (entry) {
+      if (entry.name === 'first-contentful-paint') recordMetric('FCP', entry.startTime);
+    });
+    observeType('navigation', null, function (entry) {
+      if (typeof entry.responseStart === 'number' && typeof entry.requestStart === 'number' && entry.responseStart >= entry.requestStart) {
+        recordMetric('TTFB', entry.responseStart - entry.requestStart);
+      }
+    });
+
+    function flushCwv() {
+      var names = ['LCP', 'INP', 'CLS', 'FCP', 'TTFB'];
+      for (var i = 0; i < names.length; i += 1) {
+        var metric = names[i];
+        if (!hasOwn(cwvValues, metric) || cwvFlushed[metric]) continue;
+        cwvFlushed[metric] = true;
+        emitAnalyticsDiagnostic('cwv_metric', {
+          metric_name: metric,
+          metric_value: cwvValues[metric],
+          metric_rating: classifyCwvRating(metric, cwvValues[metric]),
+          paid_landing: paidFlag
+        });
+      }
+    }
+
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') flushCwv();
+      });
+    }
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('pagehide', flushCwv, { once: true });
+    }
+  }
+  installCwvAndErrorTelemetry();
+
+  if (window.__LHI_TEST === true) {
+    window.LHIAnalyticsDiagnostics = {
+      sanitizeDiagnosticText: sanitizeDiagnosticText,
+      classifyCwvRating: classifyCwvRating,
+      reportRuntimeError: reportRuntimeError,
+      flushAnalyticsDiagnostics: flushAnalyticsDiagnostics
+    };
+  }
+
   /* Google Ads "Insurance reality check" conversion wrapper. Defined globally
      so any reality-check CTA can use onclick="gtag_report_conversion(this.href)"
      for tel: / external links, or gtag_report_conversion() (no arg) inside JS
@@ -1680,6 +2138,7 @@
   function mountMobileSmsStickyDock() {
     if (window.__LHI_TEST || typeof document === 'undefined' || !document.body || !document.querySelector) return;
     if (document.getElementById('lhiMobileSmsDock')) return;
+    if (document.querySelector('.lhi-lead-hero') || document.getElementById('lhi-lead-sticky-bar')) return;
     var existingSmsLink = document.querySelector('a[href^="sms:+18636403102"]');
     if (!existingSmsLink) return;
     var smsHref = existingSmsLink.getAttribute('href') || 'sms:+18636403102?body=Hi%20David%2C%20can%20you%20help%20me%20check%20my%20doctors%20and%202027%20health%20plan%20options%3F';
@@ -1745,7 +2204,8 @@
   var LEGACY_OPT_OUT_KEY = 'lhi_meta_audience_opt_out';
   var INITIALIZED_KEY = '__LHI_META_AUDIENCE_INITIALIZED__';
   var PROD_HOSTS = {
-    'lakelandhealthinsurance.com': true
+    'lakelandhealthinsurance.com': true,
+    'www.lakelandhealthinsurance.com': true
   };
   var ELIGIBLE_PATHS = {
     '/': true,
@@ -1818,10 +2278,21 @@
       state: state,
       reason: reason
     };
+    if (typeof w.lhiEmitAnalyticsDiagnostic === 'function' &&
+        (state === 'skipped' || state === 'blocked') &&
+        reason && reason !== 'non-production-host' && reason !== 'already-initialized') {
+      try {
+        w.lhiEmitAnalyticsDiagnostic('lhi_meta_skip_reason', {
+          skip_state: state,
+          skip_reason: reason,
+          path: normalizePath(w.location && w.location.pathname) || '/'
+        });
+      } catch (_) {}
+    }
   }
 
   function normalizePath(pathname) {
-    var path = String(pathname || '/');
+    var path = String(pathname || '/').split(/[?#]/, 1)[0].toLowerCase();
     if (path.charAt(0) !== '/') return '';
     path = path.replace(/\/index\.html$/i, '/');
     if (path !== '/' && path.charAt(path.length - 1) !== '/' && !/\.[a-z0-9]+$/i.test(path)) {
@@ -1908,6 +2379,10 @@
     if (key === 'intent' || key === 'source_page_key' || key === 'source_cta_key') {
       return Boolean(approvedCampaignSlug(text));
     }
+    if (key === 'ref') {
+      if (looksSensitive(text)) return false;
+      return Boolean(approvedCampaignSlug(text));
+    }
     if (hasOwn(UTM_QUERY_KEYS, key)) {
       if (key === 'utm_id') {
         return /^\d{1,20}$/.test(String(text || '').trim());
@@ -1961,7 +2436,15 @@
     try {
       var referrer = new w.URL(raw, w.location.origin);
       if (referrer.username || referrer.password || referrer.hash) return false;
-      if (referrer.origin === w.location.origin) {
+      var referrerHost = String(referrer.hostname || '').toLowerCase();
+      var currentHost = String((w.location && w.location.hostname) || '').toLowerCase();
+      var currentProto = (w.location && w.location.protocol) || 'https:';
+      var sameSiteOrigin = referrer.origin === w.location.origin ||
+        (referrer.protocol === currentProto &&
+         !referrer.port &&
+         hasOwn(PROD_HOSTS, referrerHost) &&
+         hasOwn(PROD_HOSTS, currentHost));
+      if (sameSiteOrigin) {
         if (referrer.search) return false;
         var path = normalizePath(referrer.pathname);
         return hasOwn(ELIGIBLE_PATHS, path);
@@ -2436,7 +2919,7 @@
       return false;
     }
     if (!metaLoaderActive() || !eventID) return false;
-    w.fbq('trackSingle', PIXEL_ID, eventName, {}, { eventID: eventID });
+    w.fbq('trackSingleCustom', PIXEL_ID, eventName, {}, { eventID: eventID });
     return true;
   }
 

@@ -11,7 +11,7 @@ assert.ok(loaderMatch, 'shared analytics asset contains the Meta audience loader
 const LOADER_SRC = loaderMatch[1];
 const PIXEL_ID = '1480756087079484';
 const ELIGIBLE_MARKER = '<meta name="meta-audience-eligible" content="pageview">';
-const ANALYTICS_VERSION = '/js/analytics.js?v=20261030-step1-cache-bust-v1';
+const ANALYTICS_VERSION = '/js/analytics.js?v=20261112-audit-release-v1';
 const CSS_VERSION = '/css/site-template.css?v=20261017-meta-conversion-events-v1';
 const CONSENT_KEY = 'lhi_meta_audience_consent';
 const ELIGIBLE_PAGES = [
@@ -325,7 +325,7 @@ test('ineligible, unmarked, and non-production pages never create fbq or request
     { pathname: '/unreviewed/', marker: true },
     { pathname: '/get-help/', marker: false },
     { hostname: 'localhost', pathname: '/get-help/', marker: true },
-    { hostname: 'www.lakelandhealthinsurance.com', pathname: '/get-help/', marker: true }
+    { hostname: 'deploy-preview-42--lakelandhealthinsurance.netlify.app', pathname: '/get-help/', marker: true }
   ];
   for (const scenario of scenarios) {
     const { sandbox, scripts } = loadMetaAudience(scenario);
@@ -342,6 +342,7 @@ test('query, fragment, and referrer gates reject uncertain or user-like data', (
     { search: '?utm_content=33801' },
     { search: '?utm_content=medicare-tips' },
     { search: '?intent=jane%40example.com' },
+    { search: '?ref=medicare-cancer-plan' },
     { search: '?zip_code=863-555-1212' },
     { search: '?fbclid=IwAR8635551212SensitiveValue' },
     { search: '?utm_source=meta&utm_source=facebook' },
@@ -371,6 +372,12 @@ test('query, fragment, and referrer gates reject uncertain or user-like data', (
     search: '?intent=medicare&zip_code=33805&gclid=OpaqueGoogleClickIdentifier123&utm_term=health-insurance&source_page_key=medicare&source_cta_key=start_review_hero&utm_campaign=florida_brand'
   });
   assert.equal(landingQuery.scripts.length, 1);
+
+  const messengerRefQuery = loadMetaAudience({
+    pathname: '/aca-2027-check/',
+    search: '?ref=carrier_exit_fl_2027&utm_source=fb&utm_medium=paid_social&utm_campaign=lhi_2027_aca_msg_polk_fl&utm_content=aca_msg01_exit_crosswalk_2027&utm_term=polk_central_fl_u65&utm_id=120252758161420324'
+  });
+  assert.equal(messengerRefQuery.scripts.length, 1);
 
   const campaignSlug = loadMetaAudience({
     pathname: '/quote/',
@@ -734,7 +741,7 @@ test('static marker inventory exactly matches the reviewed 11-page landing ledge
     const html = readFileSync(join(ROOT, file), 'utf8');
     assert.equal((html.match(/<meta name="meta-audience-eligible" content="pageview">/g) || []).length, 1, file);
     assert.ok(html.indexOf(ELIGIBLE_MARKER) < html.indexOf('</head>'), file);
-    assert.match(html, /\/js\/analytics\.js\?v=20261030-step1-cache-bust-v1/, file);
+    assert.match(html, /\/js\/analytics\.js\?v=20261112-audit-release-v1/, file);
     if (html.includes('/css/site-template.css')) {
       assert.match(html, /\/css\/site-template\.css\?v=20261017-meta-conversion-events-v1/, file);
     }
@@ -780,7 +787,7 @@ test('static marker inventory exactly matches the reviewed 11-page landing ledge
   }
 });
 
-test('Meta conversion helpers fire trackSingle with empty params and honor opt-out', () => {
+test('Meta conversion helpers fire trackSingleCustom with empty params and honor opt-out', () => {
   const { sandbox } = loadMetaAudience({
     pathname: '/get-help/',
     storage: makeStorage(),
@@ -789,12 +796,18 @@ test('Meta conversion helpers fire trackSingle with empty params and honor opt-o
   const callsBefore = queuedCalls(sandbox).length;
   assert.equal(sandbox.lhiTrackMetaPhoneClick(), true);
   assert.equal(sandbox.lhiTrackMetaPhoneClick(), false);
+  assert.equal(sandbox.lhiTrackMetaFormSubmitComplete('lhi_book_abc123_fcomp'), true);
   const conversionCalls = queuedCalls(sandbox).slice(callsBefore);
-  assert.equal(conversionCalls[0][0], 'trackSingle');
+  assert.equal(conversionCalls[0][0], 'trackSingleCustom');
   assert.equal(conversionCalls[0][1], PIXEL_ID);
   assert.equal(conversionCalls[0][2], 'phone_click');
   assert.equal(Object.keys(conversionCalls[0][3] || {}).length, 0);
   assert.match(conversionCalls[0][4].eventID, /^lhi_ph_/);
+  assert.equal(conversionCalls[1][0], 'trackSingleCustom');
+  assert.equal(conversionCalls[1][1], PIXEL_ID);
+  assert.equal(conversionCalls[1][2], 'form_submit_complete');
+  assert.equal(Object.keys(conversionCalls[1][3] || {}).length, 0);
+  assert.equal(conversionCalls[1][4].eventID, 'lhi_book_abc123_fcomp');
 
   const denied = loadMetaAudience({
     pathname: '/get-help/',
@@ -856,4 +869,22 @@ test('CSP and static source preserve the single-loader, intended-dataset contrac
     const html = readFileSync(file, 'utf8');
     assert.doesNotMatch(html, /connect\.facebook\.net|facebook\.com\/tr|\bfbq\s*\(/i, file);
   }
+});
+
+test('www production host, uppercase eligible paths, and apex-to-www referrers load Meta Pixel safely', () => {
+  const wwwResult = loadMetaAudience({
+    hostname: 'www.lakelandhealthinsurance.com',
+    pathname: '/GET-HELP/',
+    referrer: 'https://lakelandhealthinsurance.com/medicare/'
+  });
+  assert.equal(wwwResult.scripts.length, 1);
+  assert.equal(wwwResult.sandbox.__LHI_META_AUDIENCE_STATUS__.state, 'queued');
+
+  const apexFromWww = loadMetaAudience({
+    hostname: 'lakelandhealthinsurance.com',
+    pathname: '/get-help',
+    referrer: 'https://www.lakelandhealthinsurance.com/aca-2027-check/'
+  });
+  assert.equal(apexFromWww.scripts.length, 1);
+  assert.equal(apexFromWww.sandbox.__LHI_META_AUDIENCE_STATUS__.state, 'queued');
 });

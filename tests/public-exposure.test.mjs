@@ -21,7 +21,7 @@ const HOME = readFileSync(join(ROOT, 'index.html'), 'utf8');
 const BLOG = readFileSync(join(ROOT, 'blog/index.html'), 'utf8');
 const NETLIFY_IGNORE = readFileSync(join(ROOT, '.netlifyignore'), 'utf8');
 const SITE_PHONE_LOADER = '/js/site-phone.js?v=20261015-v6merge2';
-const SITE_TEMPLATE_LOADER = '/js/site-template.js?v=20261030-step1-cache-bust-v1';
+const SITE_TEMPLATE_LOADER = '/js/site-template.js?v=20261112-audit-release-v1';
 
 const RETIRED_FILES = [
   'blog/ads-manager-setup-checklist.html',
@@ -242,10 +242,10 @@ test('quote presents three direct actions without a routing form or plans detour
 
 test('coverage center is a two-lane 2027 plan-review hub wired into get-help', () => {
   assert.match(COVERAGE_CENTER, /<link rel="canonical" href="https:\/\/lakelandhealthinsurance\.com\/coverage-center\/">/);
-  assert.match(COVERAGE_CENTER, /<title>Lakeland Coverage Center \| Medicare &amp; Under-65 Plan Help<\/title>/);
+  assert.match(COVERAGE_CENTER, /<title>Polk County Coverage Triage Hub: ACA, Job Loss &amp; Turning 65<\/title>/);
   assert.match(COVERAGE_CENTER, /\/css\/site-template.css\?v=20261017-meta-conversion-events-v1/);
   assert.match(COVERAGE_CENTER, /\/js\/site-phone\.js\?v=20261015-v6merge2/);
-  assert.match(COVERAGE_CENTER, /\/js\/site-template\.js\?v=20261030-step1-cache-bust-v1/);
+  assert.match(COVERAGE_CENTER, /\/js\/site-template\.js\?v=20261112-audit-release-v1/);
   assert.match(COVERAGE_CENTER, /"@type": "BreadcrumbList"/);
   assert.match(COVERAGE_CENTER, /Lakeland Health Insurance · Lakeland, FL 33805 · By appointment/);
   assert.match(COVERAGE_CENTER, /FL License #W371813 \/ NPN 18213932/);
@@ -268,8 +268,8 @@ test('coverage center is a two-lane 2027 plan-review hub wired into get-help', (
 test('ACA pricing CTA reaches the quote actions without legacy router language', () => {
   assert.match(ACA, /href="\/quote\/">Get pricing or start a review<\/a>/);
   assert.doesNotMatch(ACA, /coverage router/i);
-  assert.match(ACA, /"dateModified": "2026-11-04"/);
-  assert.match(SITEMAP, /<loc>https:\/\/lakelandhealthinsurance\.com\/aca-health-insurance-lakeland-fl\/<\/loc>\s*<lastmod>2026-11-04<\/lastmod>/);
+  assert.match(ACA, /"dateModified": "2026-11-12"/);
+  assert.match(SITEMAP, /<loc>https:\/\/lakelandhealthinsurance\.com\/aca-health-insurance-lakeland-fl\/<\/loc>\s*<lastmod>2026-11-12<\/lastmod>/);
 });
 
 test('private medical insurance route separates product categories and keeps intake privacy-minimized', () => {
@@ -289,8 +289,8 @@ test('coverage pages preserve canonicals, schema identifiers, analytics, and sha
   assert.match(QUOTE, /<link rel="canonical" href="https:\/\/lakelandhealthinsurance\.com\/quote\/">/);
   assert.match(PLANS, /https:\/\/lakelandhealthinsurance\.com\/plans\/#webpage/);
   assert.match(QUOTE, /https:\/\/lakelandhealthinsurance\.com\/quote\/#webpage/);
-  assert.match(PLANS, /\/js\/analytics\.js\?v=20261030-step1-cache-bust-v1/);
-  assert.match(QUOTE, /\/js\/analytics\.js\?v=20261030-step1-cache-bust-v1/);
+  assert.match(PLANS, /\/js\/analytics\.js\?v=20261112-audit-release-v1/);
+  assert.match(QUOTE, /\/js\/analytics\.js\?v=20261112-audit-release-v1/);
   assert.equal((SITE_TEMPLATE.match(/\['\/plans\/', 'Coverage Options'\]/g) || []).length, 1);
   assert.match(SITE_TEMPLATE, /<a href="\/plans\/">Coverage Options<\/a>/);
   assert.doesNotMatch(SITE_TEMPLATE, /['"]Plan Types['"]/);
@@ -300,7 +300,7 @@ test('coverage pages preserve canonicals, schema identifiers, analytics, and sha
   const templateConsumers = findDiscoveryFiles(ROOT).filter((file) => {
     return extname(file) === '.html' && readFileSync(file, 'utf8').includes('/js/site-template.js');
   });
-  assert.equal(templateConsumers.length, 319);
+  assert.equal(templateConsumers.length, 412);
   for (const file of templateConsumers) {
     const source = readFileSync(file, 'utf8');
     assert.equal(source.includes(SITE_PHONE_LOADER), true, `${relative(ROOT, file)} loads the shared phone config before site chrome`);
@@ -312,9 +312,9 @@ test('coverage pages preserve canonicals, schema identifiers, analytics, and sha
     assert.equal(source.includes('/js/site-template.js'), false, `${rel} owns focused paid-page chrome`);
   }
 
-  assert.match(SERVICE_WORKER, /const CACHE_NAME = 'lhi-20261030-step1-cache-bust-v1';/);
+  assert.match(SERVICE_WORKER, /const CACHE_NAME = 'lhi-20261112-audit-release-v1';/);
   assert.match(SERVICE_WORKER, /const SITE_PHONE_URL = '\/js\/site-phone\.js\?v=20261015-v6merge2';/);
-  assert.match(SERVICE_WORKER, /const SITE_TEMPLATE_URL = '\/js\/site-template\.js\?v=20261030-step1-cache-bust-v1';/);
+  assert.match(SERVICE_WORKER, /const SITE_TEMPLATE_URL = '\/js\/site-template\.js\?v=20261112-audit-release-v1';/);
   assert.match(SERVICE_WORKER, /requestUrl\.pathname === '\/js\/site-template\.js'/);
   assert.match(SERVICE_WORKER, /requestUrl\.pathname\.startsWith\('\/css\/'\)/);
   assert.match(SERVICE_WORKER, /requestUrl\.pathname\.startsWith\('\/js\/'\)/);
@@ -337,14 +337,25 @@ test('shared-template and /css + /js assets revalidate network-first and fall ba
 
   for (const [assetPath, accept] of [
     ['/css/lead-hero.css?v=20261030-step1-cache-bust-v1', 'text/css'],
-    ['/js/lead-hero.js?v=20261030-step1-cache-bust-v1', 'application/javascript'],
-    ['/js/funnel.js?v=20261030-step1-cache-bust-v1', 'application/javascript'],
-    ['/js/analytics.js?v=20261030-step1-cache-bust-v1', 'application/javascript'],
+    ['/js/lead-hero.js?v=20261112-audit-release-v1', 'application/javascript'],
+    ['/js/funnel.js?v=20261112-audit-release-v1', 'application/javascript'],
+    ['/js/analytics.js?v=20261112-audit-release-v1', 'application/javascript'],
   ]) {
     const assetHarness = createServiceWorkerFetchHarness(async () => networkResponse, cachedResponse);
     assert.equal(await assetHarness.dispatch(assetPath, accept), networkResponse, `${assetPath} revalidates over network instead of serving stale cache`);
     assert.equal(assetHarness.fetchCalls[0][1].cache, 'no-cache');
   }
+
+  // Service worker catches cache.put() and offline cache-first fetch errors without unhandled rejections
+  assert.match(SERVICE_WORKER, /caches\.open\(CACHE_NAME\)\.then\(\(cache\) => cache\.put\(request, clone\)\)\.catch\(\(\) => \{\}\)/);
+  const offlineAssetHarness = createServiceWorkerFetchHarness(async () => { throw new Error('offline-image'); }, undefined);
+  await assert.doesNotReject(async () => {
+    await offlineAssetHarness.dispatch('/assets/missing.png', 'image/png');
+  });
+
+  // Shared site-template catches reg.update() promise rejections so SW checks never trigger js_runtime_error
+  const siteTemplateSrc = readFileSync(join(ROOT, 'js/site-template.js'), 'utf8');
+  assert.match(siteTemplateSrc, /return Promise\.resolve\(reg\.update\(\)\)\.catch\(function \(\) \{\}\);/);
 });
 
 test('audit source and runtime evidence stay outside the public Netlify boundary', () => {
@@ -389,6 +400,32 @@ test('Wave 3, Wave 4 & Wave 5 2027 hospital network guides include No Surprises 
     'blog/ut-southwestern-parkland-children-dallas-2027.html',
     'blog/cleveland-clinic-uh-case-western-ohio-2027.html',
     'blog/adventhealth-unitedhealthcare-florida-2027.html',
+    'blog/south-florida-baptist-hospital-plant-city-insurance-2027.html',
+    'blog/zephyrhills-wesley-chapel-florida-medical-clinic-adventhealth-2027.html',
+    'blog/orlando-health-watson-clinic-lakeland-highlands-hospital-2027.html',
+    'blog/hca-florida-poinciana-vs-adventhealth-heart-of-florida-2027.html',
+    'blog/why-florida-gold-plans-cost-less-than-silver-2027.html',
+    'blog/cheap-silver-plan-hospital-network-trap-florida-2027.html',
+    'blog/doctor-takes-insurance-but-plan-out-of-network-2027.html',
+    'blog/bartow-regional-medical-center-baycare-watson-clinic-2027.html',
+    'blog/providence-swedish-kadlec-unitedhealthcare-washington-2027.html',
+    'blog/providence-health-plan-exiting-washington-2027.html',
+    'blog/honorhealth-az-blue-best-life-medicare-2027.html',
+    'blog/cigna-exiting-arizona-marketplace-2027-rates.html',
+    'blog/bcbstx-memorial-hermann-christus-medicare-exit-2027.html',
+    'blog/baylor-scott-white-cigna-exiting-texas-aca-2027.html',
+    'blog/sentara-vcu-health-anthem-out-of-network-virginia-2027.html',
+    'blog/vanderbilt-health-aetna-medicare-out-of-network-2027.html',
+    'blog/unitedhealthcare-cigna-exiting-georgia-access-2027.html',
+    'blog/humana-uhc-molina-medicare-advantage-exits-2027.html',
+    'blog/caresource-cigna-molina-exiting-ohio-indiana-wv-2027.html',
+    'blog/kettering-health-anthem-genesis-medicare-ohio-2027.html',
+    'blog/cigna-molina-exiting-nc-sc-mississippi-aca-2027.html',
+    'blog/medica-cox-mending-exiting-iowa-kansas-mo-ok-2027.html',
+    'blog/sarasota-memorial-unitedhealthcare-2027-update.html',
+    'blog/braven-health-new-jersey-medicare-exit-2027.html',
+    'blog/wellmark-iowa-medicare-advantage-exit-2027.html',
+    'blog/health-first-exiting-polk-county-medicare-2027.html',
   ];
   const reciprocalSiblingFiles = [
     'blog/atrium-health-novant-health-aca-north-carolina-2027.html',

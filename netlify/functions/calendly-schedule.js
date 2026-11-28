@@ -31,8 +31,12 @@ const ALLOWED_ORIGINS = new Set(
 );
 
 function headerValue(headers, name) {
-  if (!headers) return '';
-  return headers[name] || headers[name.toLowerCase()] || headers[name.toUpperCase()] || '';
+  if (!headers || typeof headers !== 'object') return '';
+  const target = String(name || '').toLowerCase();
+  for (const [k, v] of Object.entries(headers)) {
+    if (String(k).toLowerCase() === target && v != null) return String(v);
+  }
+  return '';
 }
 
 function normalizeOrigin(value) {
@@ -134,14 +138,14 @@ function readCookieState(cookieHeader, name, maxValueLength = 128) {
 }
 
 function metaBrowserIdentifier(cookieHeader, name) {
-  const maxLength = name === '_fbc' ? 320 : 96;
+  const maxLength = name === '_fbc' ? 560 : 96;
   const state = readCookieState(cookieHeader, name, maxLength);
   if (state.state !== 'value') return null;
   if (name === '_fbp') {
     return /^fb\.[12]\.\d{10,16}\.\d{5,32}$/.test(state.value) ? state.value : null;
   }
   if (name === '_fbc') {
-    return /^fb\.[12]\.\d{10,16}\.[A-Za-z0-9_-]{20,256}$/.test(state.value) ? state.value : null;
+    return /^fb\.[12]\.\d{10,16}\.[A-Za-z0-9._~-]{20,512}$/.test(state.value) ? state.value : null;
   }
   return null;
 }
@@ -238,14 +242,14 @@ exports.handler = async (event) => {
 
   const customEvent = resolveCustomEventId(payload, eventId);
   if (!customEvent.ok) {
-    return json(customEvent.statusCode, cors.headers, { ok: false, error: customEvent.error });
+    return json(customEvent.statusCode, { ...cors.headers, 'Cache-Control': 'no-store' }, { ok: false, error: customEvent.error });
   }
   const customEventId = customEvent.eventId;
 
   const netlifyContext = runtimeLabel(process.env.CONTEXT);
   const siteEnv = runtimeLabel(process.env.LHI_SITE_ENV);
   if (!isProductionContext(process.env)) {
-    return json(200, cors.headers, {
+    return json(200, { ...cors.headers, 'Cache-Control': 'no-store' }, {
       ok: false,
       skipped: true,
       event_id: eventId,
@@ -257,7 +261,7 @@ exports.handler = async (event) => {
   const cookieHeader = headers.cookie || '';
   const blocked = measurementBlocked(headers, cookieHeader);
   if (blocked) {
-    return json(200, cors.headers, {
+    return json(200, { ...cors.headers, 'Cache-Control': 'no-store' }, {
       ok: false,
       skipped: true,
       event_id: eventId,
@@ -268,7 +272,7 @@ exports.handler = async (event) => {
 
   if (CONFIGURED_META_DATASET_ID !== META_DATASET_ID || !ACCESS_TOKEN) {
     console.warn('Meta dataset configuration unavailable or mismatched');
-    return json(200, cors.headers, {
+    return json(200, { ...cors.headers, 'Cache-Control': 'no-store' }, {
       ok: false,
       skipped: true,
       event_id: eventId,
@@ -282,6 +286,10 @@ exports.handler = async (event) => {
   const fbc = metaBrowserIdentifier(cookieHeader, '_fbc');
   if (fbp) userData.fbp = fbp;
   if (fbc) userData.fbc = fbc;
+  const clientIp = scheduleClientIpFromHeaders(headers);
+  const userAgent = String(headerValue(headers, 'user-agent') || '').trim().slice(0, 512);
+  if (clientIp) userData.client_ip_address = clientIp;
+  if (userAgent) userData.client_user_agent = userAgent;
 
   const eventTime = Math.floor(Date.now() / 1000);
   const sharedEvent = {
@@ -318,6 +326,9 @@ exports.handler = async (event) => {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      ...(typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+        ? { signal: AbortSignal.timeout(8000) }
+        : {}),
       body: JSON.stringify(body)
     });
     capiOk = res.ok;
@@ -337,7 +348,7 @@ exports.handler = async (event) => {
     outcome: capiOk ? 'accepted' : 'failed'
   }));
 
-  return json(capiOk ? 200 : 502, cors.headers, {
+  return json(capiOk ? 200 : 502, { ...cors.headers, 'Cache-Control': 'no-store' }, {
     ok: capiOk,
     event_id: eventId,
     custom_event_id: customEventId,
@@ -348,12 +359,21 @@ exports.handler = async (event) => {
   });
 };
 
+function scheduleClientIpFromHeaders(headers) {
+  const nf = String(headerValue(headers, 'x-nf-client-connection-ip') || '').trim();
+  const xff = String(headerValue(headers, 'x-forwarded-for') || '').split(',')[0].trim();
+  const clientIp = String(headerValue(headers, 'client-ip') || '').trim();
+  const raw = nf || xff || clientIp;
+  return /^[0-9a-fA-F:.]{3,45}$/.test(raw) ? raw : '';
+}
+
 exports._test = {
   ALLOWED_ORIGINS,
   BOOKING_CUSTOM_EVENT,
   BOOKING_SOURCE_URL,
   META_DATASET_ID,
   approvedEventId,
+  clientIpFromHeaders: scheduleClientIpFromHeaders,
   corsPolicy,
   derivedCustomEventId,
   isProductionContext,

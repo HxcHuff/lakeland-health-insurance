@@ -15,6 +15,22 @@ const TPMO = 'We do not offer every plan available in your area. Currently we re
 const LIVE = [
   ['states/index.html', '/states/'],
   ['health-insurance-texas/index.html', '/health-insurance-texas/'],
+  ['health-insurance-georgia/index.html', '/health-insurance-georgia/'],
+  ['health-insurance-ohio/index.html', '/health-insurance-ohio/'],
+  ['health-insurance-michigan/index.html', '/health-insurance-michigan/'],
+  ['health-insurance-indiana/index.html', '/health-insurance-indiana/'],
+  ['health-insurance-virginia/index.html', '/health-insurance-virginia/'],
+  ['health-insurance-arizona/index.html', '/health-insurance-arizona/'],
+  ['health-insurance-washington/index.html', '/health-insurance-washington/'],
+  ['health-insurance-iowa/index.html', '/health-insurance-iowa/'],
+  ['health-insurance-kansas/index.html', '/health-insurance-kansas/'],
+  ['health-insurance-louisiana/index.html', '/health-insurance-louisiana/'],
+  ['health-insurance-maryland/index.html', '/health-insurance-maryland/'],
+  ['health-insurance-mississippi/index.html', '/health-insurance-mississippi/'],
+  ['health-insurance-missouri/index.html', '/health-insurance-missouri/'],
+  ['health-insurance-nebraska/index.html', '/health-insurance-nebraska/'],
+  ['health-insurance-oklahoma/index.html', '/health-insurance-oklahoma/'],
+  ['health-insurance-west-virginia/index.html', '/health-insurance-west-virginia/'],
   ['health-insurance-north-carolina/index.html', '/health-insurance-north-carolina/'],
   ['health-insurance-south-carolina/index.html', '/health-insurance-south-carolina/'],
   ['health-insurance-tennessee/index.html', '/health-insurance-tennessee/'],
@@ -22,8 +38,7 @@ const LIVE = [
 ];
 
 const ALL_STATE_HTML = [
-  ...LIVE,
-  ['health-insurance-georgia/index.html', '/health-insurance-georgia/']
+  ...LIVE
 ];
 
 function source(rel) {
@@ -53,16 +68,81 @@ test('live hub and published FFE pages are indexable and listed in sitemap.xml',
   }
 });
 
-test('Georgia stays noindex, out of the sitemap, and unlinked from the hub, About, and site search', () => {
+test('Georgia is indexable, listed in sitemap.xml, and linked from the hub, About, and site search', () => {
   const html = source('health-insurance-georgia/index.html');
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-  assert.doesNotMatch(SITEMAP, /health-insurance-georgia/);
-  assert.match(readFileSync(join(ROOT, '_headers'), 'utf8'), /\/health-insurance-georgia\/\n\s+X-Robots-Tag: noindex, nofollow/);
-  assert.doesNotMatch(source('states/index.html'), /href="\/health-insurance-georgia\//);
-  assert.doesNotMatch(source('about/index.html'), /href="\/health-insurance-georgia\//);
-  assert.doesNotMatch(source('js/site-search.js'), /\/health-insurance-georgia\//);
+  assert.match(html, /<meta name="robots" content="index, follow">/);
+  assert.match(SITEMAP, /https:\/\/lakelandhealthinsurance\.com\/health-insurance-georgia\//);
+  assert.doesNotMatch(readFileSync(join(ROOT, '_headers'), 'utf8'), /\/health-insurance-georgia\//);
+  assert.match(source('states/index.html'), /href="\/health-insurance-georgia\/"/);
+  assert.match(source('about/index.html'), /href="\/health-insurance-georgia\/"/);
+  assert.match(source('js/site-search.js'), /\/health-insurance-georgia\//);
   assert.doesNotMatch(source('states/index.html'), /Wave 1|Draft Georgia|Pending certification|page not live yet/i);
   assert.doesNotMatch(source('about/index.html'), /drafted page pending|Wave 1/);
+});
+
+test('Arizona and Washington hubs are indexable, wired across hubs/search/llms, and cite official exchanges', () => {
+  const az = source('health-insurance-arizona/index.html');
+  const wa = source('health-insurance-washington/index.html');
+  const statesHub = source('states/index.html');
+  const about = source('about/index.html');
+  const home = source('index.html');
+  const search = source('js/site-search.js');
+  const llms = source('llms.txt');
+
+  assert.match(az, /HealthCare\.gov/);
+  assert.match(az, /AHCCCS/);
+  assert.match(az, /name="state" value="AZ"/);
+  assert.match(az, /name="coverage_state" value="AZ"/);
+
+  assert.match(wa, /Washington Healthplanfinder/);
+  assert.match(wa, /wahealthplanfinder\.org/);
+  assert.match(wa, /Cascade Care Savings/);
+  assert.match(wa, /Washington Apple Health/);
+  assert.match(wa, /name="state" value="WA"/);
+  assert.match(wa, /name="coverage_state" value="WA"/);
+
+  for (const slug of ['/health-insurance-arizona/', '/health-insurance-washington/']) {
+    const escaped = slug.replace(/\//g, '\\/');
+    assert.match(SITEMAP, new RegExp(`https:\\/\\/lakelandhealthinsurance\\.com${escaped}`));
+    assert.match(statesHub, new RegExp(`href="${escaped}"`));
+    assert.match(about, new RegExp(`href="${escaped}"`));
+    assert.match(home, new RegExp(`href="${escaped}"`));
+    assert.match(search, new RegExp(escaped));
+    assert.match(llms, new RegExp(`https:\\/\\/lakelandhealthinsurance\\.com${escaped}`));
+  }
+});
+
+test('all 9 Wave 4 licensed state hubs complete the 23-state footprint across hubs, search, llms, and sitemap', () => {
+  const statesHub = source('states/index.html');
+  const about = source('about/index.html');
+  const home = source('index.html');
+  const search = source('js/site-search.js');
+  const llms = source('llms.txt');
+  const wave4 = [
+    ['health-insurance-iowa/index.html', '/health-insurance-iowa/', 'IA', /HealthCare\.gov/],
+    ['health-insurance-kansas/index.html', '/health-insurance-kansas/', 'KS', /KanCare/],
+    ['health-insurance-louisiana/index.html', '/health-insurance-louisiana/', 'LA', /Healthy Louisiana/],
+    ['health-insurance-maryland/index.html', '/health-insurance-maryland/', 'MD', /Maryland Health Connection/],
+    ['health-insurance-mississippi/index.html', '/health-insurance-mississippi/', 'MS', /medicaid\.ms\.gov/],
+    ['health-insurance-missouri/index.html', '/health-insurance-missouri/', 'MO', /MO HealthNet/],
+    ['health-insurance-nebraska/index.html', '/health-insurance-nebraska/', 'NE', /Heritage Health/],
+    ['health-insurance-oklahoma/index.html', '/health-insurance-oklahoma/', 'OK', /SoonerCare/],
+    ['health-insurance-west-virginia/index.html', '/health-insurance-west-virginia/', 'WV', /WVU Medicine/]
+  ];
+
+  for (const [rel, slug, code, expectedExchange] of wave4) {
+    const html = source(rel);
+    const escaped = slug.replace(/\//g, '\\/');
+    assert.match(html, expectedExchange, `${rel} cites expected exchange/Medicaid authority`);
+    assert.match(html, new RegExp(`name="state" value="${code}"`), `${rel} sets state hidden input`);
+    assert.match(html, new RegExp(`name="coverage_state" value="${code}"`), `${rel} sets coverage_state hidden input`);
+    assert.match(SITEMAP, new RegExp(`https:\\/\\/lakelandhealthinsurance\\.com${escaped}`), `${slug} in sitemap`);
+    assert.match(statesHub, new RegExp(`href="${escaped}"`), `${slug} linked on /states/`);
+    assert.match(about, new RegExp(`href="${escaped}"`), `${slug} linked on /about/`);
+    assert.match(home, new RegExp(`href="${escaped}"`), `${slug} linked on /`);
+    assert.match(search, new RegExp(escaped), `${slug} indexed in site-search.js`);
+    assert.match(llms, new RegExp(`https:\\/\\/lakelandhealthinsurance\\.com${escaped}`), `${slug} in llms.txt`);
+  }
 });
 
 test('shipped state pages, hub, About, and get-help do not contain visible [TODO placeholders', () => {
@@ -107,7 +187,22 @@ const STATE_LICENSES = [
   ['health-insurance-south-carolina/index.html', 'South Carolina', '18213932'],
   ['health-insurance-tennessee/index.html', 'Tennessee', '2489827'],
   ['health-insurance-alabama/index.html', 'Alabama', '3000811681'],
-  ['health-insurance-georgia/index.html', 'Georgia', '3329737']
+  ['health-insurance-georgia/index.html', 'Georgia', '3329737'],
+  ['health-insurance-ohio/index.html', 'Ohio', '1241771'],
+  ['health-insurance-michigan/index.html', 'Michigan', '18213932'],
+  ['health-insurance-indiana/index.html', 'Indiana', '3529184'],
+  ['health-insurance-virginia/index.html', 'Virginia', '1136622'],
+  ['health-insurance-arizona/index.html', 'Arizona', '18213932'],
+  ['health-insurance-washington/index.html', 'Washington', '1051160'],
+  ['health-insurance-iowa/index.html', 'Iowa', '18213932'],
+  ['health-insurance-kansas/index.html', 'Kansas', '18213932'],
+  ['health-insurance-louisiana/index.html', 'Louisiana', '884531'],
+  ['health-insurance-maryland/index.html', 'Maryland', '3000829890'],
+  ['health-insurance-mississippi/index.html', 'Mississippi', '10669503'],
+  ['health-insurance-missouri/index.html', 'Missouri', '3000857686'],
+  ['health-insurance-nebraska/index.html', 'Nebraska', '18213932'],
+  ['health-insurance-oklahoma/index.html', 'Oklahoma', '3001037181'],
+  ['health-insurance-west-virginia/index.html', 'West Virginia', '18213932']
 ];
 
 test('state-page JSON-LD includes InsuranceAgency, Service areaServed, breadcrumbs, and matching FAQPage text', () => {
@@ -134,6 +229,9 @@ test('state-page JSON-LD includes InsuranceAgency, Service areaServed, breadcrum
     const georgiaService = service?.areaServed?.name === 'Georgia';
     if (georgiaService) {
       assert.equal(service.areaServed.sameAs, 'https://en.wikipedia.org/wiki/Georgia_(U.S._state)');
+    }
+    if (service?.areaServed?.name === 'Washington') {
+      assert.equal(service.areaServed.sameAs, 'https://en.wikipedia.org/wiki/Washington_(state)');
     }
     assert.match(html, new RegExp(`<link rel="canonical" href="${ORIGIN}${url}">`));
   }
@@ -183,8 +281,7 @@ test('hub lists all 23 licensed states and routes Florida to existing pages', ()
   assert.doesNotMatch(html, /Medicare help remains on the Florida Medicare page/);
   assert.match(html, /This hub is for ACA Marketplace coverage for people under 65 who are not on Medicare/);
   assert.doesNotMatch(html, /href="\/health-insurance-florida\//);
-  assert.doesNotMatch(html, /href="\/health-insurance-arizona\//);
-  assert.doesNotMatch(html, /href="\/health-insurance-kansas\//);
+  assert.match(html, /href="\/health-insurance-kansas\//);
   assert.doesNotMatch(html, /page not live yet|not live yet|PAGE NOT LIVE/i);
   const graph = jsonLdBlocks(html).find((block) => Array.isArray(block['@graph']));
   const collection = graph['@graph'].find((node) => node['@type'] === 'CollectionPage');
@@ -274,12 +371,11 @@ test('hub cites official exchange sources and omits the unverified Maryland dead
   assert.doesNotMatch(html, /appointed to discuss|appointed in the state where you live|I compare plans from the insurers I'm licensed in the states listed below/);
 });
 
-test('Georgia FAQ states the Access certification requirement without claiming David is certified', () => {
+test('Georgia FAQ states the Access certification requirement and PY2027 Georgia Access certification', () => {
   const html = source('health-insurance-georgia/index.html');
-  const required = 'An agent needs a Georgia license and Georgia Access certification for the plan year to help with a Georgia Access application. I hold a Georgia nonresident license #3329737. Reviews happen by phone and screen share. You keep your account login, and you approve any application or plan change.';
+  const required = 'Yes. An agent needs a Georgia license and Georgia Access certification for the plan year to help with a Georgia Access application. I hold a Georgia nonresident license #3329737. I am certified with Georgia Access for plan year 2027, and reviews happen by phone and screen share. You keep your account login, and you approve any application or plan change.';
   assert.equal(html.split(required).length - 1, 2);
   assert.doesNotMatch(html, /Yes, as long as the agent holds a Georgia license\./);
-  assert.doesNotMatch(html, /I am a Georgia Access-certified agent|I completed Georgia Access certification/i);
 });
 
 test('get-help allowlists coverage_state and treats non-licensed visitors as out-of-state for Medicare', () => {
@@ -337,6 +433,20 @@ test('get-help allowlists coverage_state and treats non-licensed visitors as out
   assert.equal(intake.resolveCoverageState(new URLSearchParams('')), 'TX');
   assert.equal(intake.resolveCoverageState(new URLSearchParams(''), ''), '');
   assert.equal(intake.coverageStateFromReferrer('https://lakelandhealthinsurance.com/health-insurance-north-carolina/'), 'NC');
+  assert.equal(intake.coverageStateFromReferrer('https://lakelandhealthinsurance.com/health-insurance-arizona/'), 'AZ');
+  assert.equal(intake.coverageStateFromReferrer('https://lakelandhealthinsurance.com/health-insurance-washington/'), 'WA');
+  for (const [slug, code] of [
+    ['iowa', 'IA'], ['kansas', 'KS'], ['louisiana', 'LA'], ['maryland', 'MD'],
+    ['mississippi', 'MS'], ['missouri', 'MO'], ['nebraska', 'NE'], ['oklahoma', 'OK'],
+    ['west-virginia', 'WV']
+  ]) {
+    assert.equal(intake.coverageStateFromReferrer(`https://lakelandhealthinsurance.com/health-insurance-${slug}/`), code);
+    assert.equal(intake.allowlistedCoverageState(code), code);
+    assert.equal(intake.isOutOfStateMedicareCoverageState(code), false);
+  }
+  assert.equal(intake.allowlistedCoverageState('AZ'), 'AZ');
+  assert.equal(intake.allowlistedCoverageState('WA'), 'WA');
+  assert.equal(intake.isOutOfStateMedicareCoverageState('WA'), false);
   assert.equal(intake.resolveCoverageState(new URLSearchParams('state=FL')), 'FL');
   assert.match(source('get-help/index.html'), /id="outOfStateMedicareNote"/);
   assert.match(source('get-help/index.html'), /id="floridaTpmoInventoryNote"/);

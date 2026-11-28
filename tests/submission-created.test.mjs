@@ -11,6 +11,7 @@ const {
   _test
 } = require('../netlify/functions/submission-created.js');
 const { relaySchema } = require('../netlify/functions/lead.js');
+const { createBridgeRetryHandler, OUTBOX } = require('../netlify/functions/lib/lead-bridge.js');
 const { signNetlifyEventBody } = require('../netlify/functions/lib/netlify-event-signature.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -544,6 +545,48 @@ test('signed site lead submissions still reach Hopper on the happy path', async 
   assert.equal(fixture.calls[0].url, HOPPER_URL);
 });
 
+test('failed Hopper delivery queues site lead in outbox and scheduled retry reconciles to Hopper', async () => {
+  const store = memoryStore();
+  const fixture = makeHandler({
+    store,
+    fetchImpl: bridgeFetch([], { status: 503, ok: false }),
+    now: () => NOW
+  });
+  const result = await fixture.handler(siteLeadSubmission('site-aca-lead', {
+    coverage_state: 'OH',
+    coverage_status: 'individual_marketplace'
+  }));
+  assert.equal(result.statusCode, 200);
+  assert.equal(store.entries.size, 1);
+  assert.equal(store.entries.values().next().value.metadata.state, 'PENDING');
+
+  const retryCalls = [];
+  const retry = createBridgeRetryHandler({
+    environment: {
+      CONTEXT: 'production',
+      LHI_SITE_ENV: 'production',
+      HOPPER_INTAKE_URL: HOPPER_URL,
+      HOPPER_INTAKE_KEY: 'synthetic-hopper-key-001'
+    },
+    fetchImpl: bridgeFetch(retryCalls, { status: 200, ok: true }),
+    storeFactory: async () => store,
+    now: () => NOW + OUTBOX.retryBaseMilliseconds + 1
+  });
+  const retryOutcome = await retry({});
+  assert.equal(retryOutcome.statusCode, 200);
+  assert.deepEqual(JSON.parse(retryOutcome.body), {
+    ok: true,
+    outcome: 'RECONCILED',
+    processed: 1
+  });
+  assert.equal(retryCalls.length, 1);
+  assert.equal(retryCalls[0].url, HOPPER_URL);
+  const hopperBody = JSON.parse(retryCalls[0].options.body);
+  assert.equal(hopperBody.state, 'OH');
+  assert.match(hopperBody.notes, /coverage_status=individual_marketplace/);
+  assert.equal(store.entries.size, 0);
+});
+
 test('other allowlisted lead forms also build a website lead for the bridge', () => {
   const forms = [
     ['aca-lakeland-lead', { full_name: 'Local Lead', phone_number: '8635550118' }],
@@ -568,4 +611,43 @@ test('other allowlisted lead forms also build a website lead for the bridge', ()
     assert.ok(normalized.websiteLead.phone || normalized.websiteLead.email);
     assert.ok(normalized.websiteLead.name || normalized.websiteLead.first);
   }
+});
+
+test('non-SITE_LEAD_FORMS also reject forged webhook signatures and honeypot spam before relay', async () => {
+  const fixture = makeHandler();
+  const forgedGetHelp = submission({ form_name: 'get-help' });
+  forgedGetHelp.headers = {
+    'x-webhook-signature': signNetlifyEventBody('{"payload":{}}', EVENT_JWS_SECRET)
+  };
+  await expectRelayFailure(fixture.handler(forgedGetHelp), 'invalid_event_signature');
+  assert.equal(fixture.calls.length, 0);
+
+  const spamLpAca = submission({
+    form_name: 'lp-aca-lead',
+    data: {
+      full_name: 'Bot Lead',
+      phone: '8635550118',
+      'bot-field': 'bot-spam'
+    }
+  });
+  await expectRelayFailure(fixture.handler(spamLpAca), 'spam_rejected');
+  assert.equal(fixture.calls.length, 0);
+});
+
+test('submission-created fails visibly when both Hopper and outbox fail on a transient error', async () => {
+  const failingStore = {
+    ...memoryStore(),
+    async set() {
+      throw new Error('blobs down');
+    }
+  };
+  const fixture = makeHandler({
+    store: failingStore,
+    fetchImpl: bridgeFetch([], { status: 503, ok: false }),
+    now: () => NOW
+  });
+  await expectRelayFailure(
+    fixture.handler(siteLeadSubmission('site-aca-lead')),
+    'outbox_enqueue_failed'
+  );
 });

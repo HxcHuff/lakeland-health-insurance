@@ -92,6 +92,108 @@ const siteSearchIndex = [
     tags: ["Alabama", "ACA", "Marketplace", "HealthCare.gov"]
   },
   {
+    title: "Georgia ACA Health Insurance Agent | Georgia Access Help",
+    url: "/health-insurance-georgia/",
+    excerpt: "Licensed in Georgia (#3329737). A 2027 Georgia Access plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Georgia", "Georgia Access", "ACA", "Marketplace", "georgiaaccess.gov"]
+  },
+  {
+    title: "New Jersey ACA Health Insurance Agent | Get Covered NJ Help",
+    url: "/health-insurance-new-jersey/",
+    excerpt: "Licensed in New Jersey (#3000946026). A 2027 Get Covered New Jersey plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["New Jersey", "Get Covered NJ", "ACA", "Marketplace"]
+  },
+  {
+    title: "Ohio ACA Health Insurance Agent | 2027 Marketplace Help",
+    url: "/health-insurance-ohio/",
+    excerpt: "Licensed in Ohio (#1241771). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Ohio", "ACA", "Marketplace", "HealthCare.gov", "OhioHealth", "Cleveland Clinic"]
+  },
+  {
+    title: "Michigan ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-michigan/",
+    excerpt: "Licensed in Michigan (#18213932). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Michigan", "ACA", "Marketplace", "HealthCare.gov", "Healthy Michigan Plan"]
+  },
+  {
+    title: "Indiana ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-indiana/",
+    excerpt: "Licensed in Indiana (#3529184). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Indiana", "ACA", "Marketplace", "HealthCare.gov", "Healthy Indiana Plan"]
+  },
+  {
+    title: "Virginia ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-virginia/",
+    excerpt: "Licensed in Virginia (#1136622). A 2027 Virginia Insurance Marketplace review around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Virginia", "Virginia's Insurance Marketplace", "Virginia Premium Savings", "ACA"]
+  },
+  {
+    title: "Arizona ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-arizona/",
+    excerpt: "Licensed in Arizona (#18213932). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Arizona", "ACA", "Marketplace", "HealthCare.gov", "AHCCCS", "Phoenix", "Tucson"]
+  },
+  {
+    title: "Washington ACA Health Insurance Agent | 2027 Healthplanfinder",
+    url: "/health-insurance-washington/",
+    excerpt: "Licensed in Washington (#1051160). A 2027 Washington Healthplanfinder review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Washington", "Washington Healthplanfinder", "Cascade Care", "Cascade Care Savings", "Apple Health", "ACA", "Marketplace"]
+  },
+  {
+    title: "Iowa ACA Health Insurance Agent | 2027 Marketplace Help",
+    url: "/health-insurance-iowa/",
+    excerpt: "Licensed in Iowa (#18213932). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Iowa", "ACA", "Marketplace", "HealthCare.gov", "UI Health Care", "UnityPoint", "MercyOne", "Des Moines"]
+  },
+  {
+    title: "Kansas ACA Health Insurance Agent | 2027 Marketplace Help",
+    url: "/health-insurance-kansas/",
+    excerpt: "Licensed in Kansas (#18213932). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Kansas", "ACA", "Marketplace", "HealthCare.gov", "KanCare", "KU Med", "Overland Park", "Wichita"]
+  },
+  {
+    title: "Louisiana ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-louisiana/",
+    excerpt: "Licensed in Louisiana (#884531). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Louisiana", "ACA", "Marketplace", "HealthCare.gov", "Healthy Louisiana", "Ochsner", "LCMC", "New Orleans", "Baton Rouge"]
+  },
+  {
+    title: "Maryland ACA Health Insurance Agent | 2027 Exchange Help",
+    url: "/health-insurance-maryland/",
+    excerpt: "Licensed in Maryland (#3000829890). A 2027 Maryland Health Connection review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Maryland", "Maryland Health Connection", "Johns Hopkins", "MedStar", "UMMS", "ACA", "Marketplace", "Baltimore"]
+  },
+  {
+    title: "Mississippi ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-mississippi/",
+    excerpt: "Licensed in Mississippi (#10669503). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Mississippi", "ACA", "Marketplace", "HealthCare.gov", "UMMC", "Baptist Memorial", "Jackson", "Gulfport"]
+  },
+  {
+    title: "Missouri ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-missouri/",
+    excerpt: "Licensed in Missouri (#3000857686). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Missouri", "ACA", "Marketplace", "HealthCare.gov", "MO HealthNet", "BJC HealthCare", "WashU", "St. Louis", "Kansas City"]
+  },
+  {
+    title: "Nebraska ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-nebraska/",
+    excerpt: "Licensed in Nebraska (#18213932). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Nebraska", "ACA", "Marketplace", "HealthCare.gov", "Heritage Health", "Nebraska Medicine", "Omaha", "Lincoln"]
+  },
+  {
+    title: "Oklahoma ACA Health Insurance Agent | 2027 Marketplace",
+    url: "/health-insurance-oklahoma/",
+    excerpt: "Licensed in Oklahoma (#3001037181). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["Oklahoma", "ACA", "Marketplace", "HealthCare.gov", "SoonerCare", "INTEGRIS", "OU Health", "Oklahoma City", "Tulsa"]
+  },
+  {
+    title: "West Virginia ACA Health Agent | 2027 Marketplace Help",
+    url: "/health-insurance-west-virginia/",
+    excerpt: "Licensed in West Virginia (#18213932). A 2027 HealthCare.gov plan review built around your doctors, prescriptions, and income. No separate agent fee.",
+    tags: ["West Virginia", "ACA", "Marketplace", "HealthCare.gov", "WVU Medicine", "CAMC", "Marshall Health", "Charleston", "Morgantown"]
+  },
+  {
     title: "CMS Marketplace Agent Crackdown: Lakeland FL Guide (2026)",
     url: "/marketplace-agent-fraud-cms-crackdown-florida/",
     excerpt: "CMS canceled unauthorized Marketplace enrollments and sent agent termination notices. What Lakeland and Polk shoppers should check before Open Enrollment.",
@@ -681,36 +783,36 @@ const siteSearchIndex = [
     tags: ["Carriers", "Insurance Companies"]
   },
   {
-    title: "UnitedHealthcare ACA 2026 Playbook",
+    title: "UnitedHealthcare ACA Florida (2027) | Enrollment Guide",
     url: "/carriers/unitedhealthcare-aca-2026/",
-    excerpt: "HealthCare.gov enrollment flow, MyUHC setup, and practical benefit-use strategy.",
+    excerpt: "HealthCare.gov 2027 enrollment flow, MyUHC setup, and practical benefit-use strategy.",
     tags: ["Carriers", "ACA", "UnitedHealthcare"]
   },
   {
-    title: "Oscar ACA 2026 Playbook",
+    title: "Oscar ACA Plans in Florida (2027) | Enrollment Guide",
     url: "/carriers/oscar-aca-2026/",
-    excerpt: "App-first setup, network verification, and incentive-tracking workflow for 2026.",
+    excerpt: "App-first setup, network verification, and 2027 incentive-tracking workflow.",
     tags: ["Carriers", "ACA", "Oscar"]
   },
   {
-    title: "Molina ACA 2026 Playbook",
+    title: "Molina Florida ACA Exit (2027) | Replacement Plan Guide",
     url: "/carriers/molina-aca-2026/",
-    excerpt: "Portal setup, formulary checks, prior auth workflow, and renewal readiness.",
+    excerpt: "Molina Marketplace plans in Florida end Dec 31, 2026. Steps to compare 2027 replacement options.",
     tags: ["Carriers", "ACA", "Molina"]
   },
   {
-    title: "Ambetter ACA 2026 Playbook",
+    title: "Ambetter ACA Plans in Florida (2027) | Enrollment Guide",
     url: "/carriers/ambetter-aca-2026/",
-    excerpt: "Enrollment steps, referral checks, and preventive-first strategy for maximum value.",
+    excerpt: "2027 enrollment steps, referral checks, and preventive-first strategy for Florida households.",
     tags: ["Carriers", "ACA", "Ambetter"]
   },
   {
-    title: "Wellpoint ACA 2026 Playbook",
+    title: "Wellpoint ACA Plans in Florida (2027) | Enrollment Guide",
     url: "/carriers/wellpoint-aca-2026/",
-    excerpt: "Virtual-first optimization, incentives workflow, and annual plan-change checklist.",
+    excerpt: "Virtual-first optimization, incentives workflow, and 2027 annual plan-change checklist.",
     tags: ["Carriers", "ACA", "Wellpoint"]
   },
-,
+
   // Additional Sitemap & 2027 Local Network Guides
   {
     title: "Brandon, FL Health Insurance | 2027 ACA Help",
@@ -1637,6 +1739,18 @@ const siteSearchIndex = [
     tags: ["ACA","Medicare","Banner Health","HonorHealth","Mayo Clinic Arizona","Phoenix","Scottsdale","Tucson","Arizona","2027"]
   },
   {
+    title: "HonorHealth Leaving AZ Blue Best Life HMO in 2027 (AZ Guide)",
+    url: "/blog/honorhealth-az-blue-best-life-medicare-2027.html",
+    excerpt: "HonorHealth doctors, specialists, and hospitals leave AZ Blue Best Life (HMO) Medicare Advantage Jan 1, 2027. See unaffected BCBSAZ plans and 2027 options.",
+    tags: ["Medicare","HonorHealth","AZ Blue","Best Life HMO","BCBSAZ","Scottsdale","Phoenix","Arizona","2027"]
+  },
+  {
+    title: "Cigna Exiting Arizona ACA Marketplace & 2027 Rate Hike Guide",
+    url: "/blog/cigna-exiting-arizona-marketplace-2027-rates.html",
+    excerpt: "Cigna is leaving Arizona's ACA Marketplace Dec 31, 2026 alongside a 27.9% avg 2027 rate jump. Compare AZ Blue, Ambetter, UHC, Oscar, Imperial, and Antidote.",
+    tags: ["ACA","Marketplace","Cigna","AZ Blue","Ambetter","Oscar","Antidote","Arizona","Phoenix","Tucson","2027"]
+  },
+  {
     title: "Tallahassee Memorial vs. HCA Florida Capital 2027: Big Bend ACA & Medicare Guide",
     url: "/blog/tallahassee-memorial-hca-capital-big-bend-2027.html",
     excerpt: "Compare 2027 Leon, Gadsden, Wakulla, and Jefferson County plans for Tallahassee Memorial HealthCare (TMH), HCA Florida Capital Hospital, and Capital Health Plan.",
@@ -1707,6 +1821,18 @@ const siteSearchIndex = [
     url: "/blog/uw-medicine-providence-multicare-washington-healthplanfinder-2027.html",
     excerpt: "Verify 2027 Seattle, Bellevue, Tacoma, Everett, Spokane, and Vancouver plans for UW Medicine, Fred Hutch, Providence Swedish, MultiCare, and VMFH.",
     tags: ["ACA","Medicare","UW Medicine","Fred Hutch","Providence Swedish","MultiCare","Washington Healthplanfinder","Seattle","Spokane","Washington","2027"]
+  },
+  {
+    title: "Providence, Swedish & Kadlec Leaving UnitedHealthcare (2027)",
+    url: "/blog/providence-swedish-kadlec-unitedhealthcare-washington-2027.html",
+    excerpt: "Providence, Swedish, PacMed, and Kadlec leave UnitedHealthcare Individual Medicare Advantage (HMO, PPO & C-SNP) Jan 1, 2027 in Washington. Compare 2027 options.",
+    tags: ["Medicare","Providence","Swedish","PacMed","Kadlec","UnitedHealthcare","MultiCare","Seattle","Spokane","Washington","2027"]
+  },
+  {
+    title: "Providence Health Plan Exiting Washington in 2027: Next Steps",
+    url: "/blog/providence-health-plan-exiting-washington-2027.html",
+    excerpt: "Providence Health Plan is ending WA Medicare Advantage and Individual plans Jan 1, 2027. Compare Devoted Health SW WA, Premera's 15-county expansion, and Medigap.",
+    tags: ["ACA","Medicare","Providence Health Plan","Devoted Health","Premera","Regence","Washington Healthplanfinder","Vancouver","Washington","2027"]
   },
   {
     title: "WVU Medicine, CAMC Vandalia Health & Marshall Health 2027: West Virginia Guide",
@@ -1789,7 +1915,7 @@ const siteSearchIndex = [
   {
     title: "How Does the $2,400 Medicare Part D Cap Work in 2027? | Lakeland & Polk Guide",
     url: "/local-health-insurance-answers/medicare-part-d-2400-cap-2027/",
-    excerpt: "For 2027, the Medicare Part D out-of-pocket cap is $2,400 and the maximum standard deductible is $615. See what counts toward the cap and how the Medicare Prescription Payment Plan works.",
+    excerpt: "For 2027, the Medicare Part D out-of-pocket cap is $2,400 and the maximum standard deductible is $700. See what counts toward the cap and how the Medicare Prescription Payment Plan works.",
     tags: ["Medicare","Part D","$2400 Cap","TrOOP","Prescriptions","Lakeland","Polk County","2027"]
   },
   {
@@ -1845,7 +1971,772 @@ const siteSearchIndex = [
     url: "/blog/adventhealth-unitedhealthcare-florida-2027.html",
     excerpt: "What the December 31, 2026 AdventHealth and UnitedHealthcare Florida contract deadline means for AdventHealth Heart of Florida, Lake Wales, Bond Clinic, Orlando, Tampa, and Centra Care patients in 2027.",
     tags: ["AdventHealth","UnitedHealthcare","UHC","Heart of Florida","Bond Clinic","AdventHealth Lake Wales","AdventHealth Orlando","AdventHealth Tampa","Centra Care","Medicare","ACA","Polk County","Florida","2027"]
-  }
+  }  ,
+  {
+    "title": "Health ProtectorGuard Choice 1, Choice 3 & Choice Value Review (2027 Payouts)",
+    "url": "/blog/health-protector-guard-choice-1-choice-3-value-review.html",
+    "excerpt": "Compare UHOne Health ProtectorGuard Choice Value, Choice 1, Choice 2 & Choice 3 payout tables vs. Select 2000, Preferred 4000, Premier 5000 & Guard 4000.",
+    "tags": [
+      "Health ProtectorGuard",
+      "Choice 1",
+      "Choice 3",
+      "Choice Value",
+      "UHOne",
+      "Golden Rule",
+      "Fixed Indemnity",
+      "Florida",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "Orlando Health Insurance Accepted & Hospital Alternatives (2027 Central FL & Polk Guide)",
+    "url": "/blog/orlando-health-insurance-accepted-alternatives-2027.html",
+    "excerpt": "What insurance does Orlando Health accept in 2027, and what are the top hospital alternatives in Central Florida & Polk County? Compare ACA & Medicare.",
+    "tags": [
+      "Orlando Health",
+      "Orlando Health Alternatives",
+      "Insurance Accepted",
+      "AdventHealth",
+      "Lakeland Regional Health",
+      "BayCare",
+      "Watson Clinic",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "Do You Have to Renew Medicare Every Year? (2027 Florida Guide)",
+    "url": "/blog/do-you-have-to-renew-medicare-every-year-florida.html",
+    "excerpt": "Do you have to renew Medicare every year? See how Original Medicare (Parts A & B), Medicare Advantage, Part D ($2,400 cap) & Medigap auto-renew for 2027.",
+    "tags": [
+      "Medicare",
+      "Renew Medicare",
+      "Auto-Renewal",
+      "ANOC",
+      "Medicare Advantage",
+      "Part D",
+      "Medigap",
+      "Lakeland",
+      "Florida",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "Premier Advantage Fixed Indemnity & TriTerm vs. Health ProtectorGuard (2027 FL Review)",
+    "url": "/blog/premier-advantage-fixed-indemnity-vs-health-protector-guard-florida.html",
+    "excerpt": "Compare Premier Advantage fixed indemnity & TriTerm Medical vs. UHOne Health ProtectorGuard in Florida: daily hospital cash payouts, caps, and ACA options.",
+    "tags": [
+      "Premier Advantage",
+      "Fixed Indemnity",
+      "TriTerm Medical",
+      "Short Term Medical Plus Elite",
+      "Health ProtectorGuard",
+      "Florida",
+      "2027"
+    ]
+  },
+  {
+    "title": "South Florida Baptist Hospital Insurance Accepted (2027)",
+    "url": "/blog/south-florida-baptist-hospital-plant-city-insurance-2027.html",
+    "excerpt": "Compare BayCare South Florida Baptist Hospital (Plant City) and cross-county Watson Clinic / LRH network rules for 2027.",
+    "tags": ["Plant City", "South Florida Baptist Hospital", "BayCare", "Hillsborough County", "Watson Clinic", "2027"]
+  },
+  {
+    "title": "Zephyrhills & Wesley Chapel Insurance Accepted (2027)",
+    "url": "/blog/zephyrhills-wesley-chapel-florida-medical-clinic-adventhealth-2027.html",
+    "excerpt": "Verify Florida Medical Clinic Orlando Health, AdventHealth Zephyrhills/Wesley Chapel, and BayCare Hospital Wesley Chapel for 2027.",
+    "tags": ["Zephyrhills", "Wesley Chapel", "Dade City", "Florida Medical Clinic", "AdventHealth", "BayCare", "2027"]
+  },
+  {
+    "title": "Orlando Health Lakeland Highlands Hospital 2027 Plans",
+    "url": "/blog/orlando-health-watson-clinic-lakeland-highlands-hospital-2027.html",
+    "excerpt": "How facility vs. physician split-billing works at 4000 Lakeland Highlands Rd for Watson Clinic and Orlando Health patients in 2027.",
+    "tags": ["Orlando Health", "Watson Clinic", "Lakeland Highlands Hospital", "Lakeland", "Polk County", "2027"]
+  },
+  {
+    "title": "HCA Poinciana vs AdventHealth Heart of Florida (2027)",
+    "url": "/blog/hca-florida-poinciana-vs-adventhealth-heart-of-florida-2027.html",
+    "excerpt": "Compare 2027 Polk vs. Osceola ZIP rules (34759 vs. 34758) for AdventHealth Heart of Florida, HCA Poinciana, and Horizon West.",
+    "tags": ["Poinciana", "Haines City", "Davenport", "Four Corners", "HCA Florida Poinciana", "AdventHealth", "2027"]
+  },
+  {
+    "title": "Why 2027 Florida Gold Plans Cost Less Than Silver",
+    "url": "/blog/why-florida-gold-plans-cost-less-than-silver-2027.html",
+    "excerpt": "Step-by-step guide to Silver Loading in Florida and why 200%–400% FPL households often pay less per month for Gold in 2027.",
+    "tags": ["Gold vs Silver", "Silver Loading", "ACA", "Marketplace", "Florida", "Polk County", "2027"]
+  },
+  {
+    "title": "Cheap Silver Plan Hospital Network Trap in Florida (2027)",
+    "url": "/blog/cheap-silver-plan-hospital-network-trap-florida-2027.html",
+    "excerpt": "Why saving $2 to $15/month on a look-alike Silver or Bronze plan in Florida can leave your local hospital out-of-network for 2027.",
+    "tags": ["Silver Plan", "Sub-Network", "Hospital Network", "ACA", "Marketplace", "Florida", "2027"]
+  },
+  {
+    "title": "Why Doctor Says We Take That Insurance & Still Denies",
+    "url": "/blog/doctor-takes-insurance-but-plan-out-of-network-2027.html",
+    "excerpt": "Why asking your doctor’s front desk if they take your carrier fails in 2027—and how to verify 10-digit NPIs and sub-networks.",
+    "tags": ["NPI Check", "Doctor Network", "Out of Network", "Watson Clinic", "Bond Clinic", "2027"]
+  },
+  {
+    "title": "Bartow Regional Medical Center Insurance Accepted (2027)",
+    "url": "/blog/bartow-regional-medical-center-baycare-watson-clinic-2027.html",
+    "excerpt": "How BayCare Bartow Regional Medical Center and Watson Clinic Bartow on Osprey Blvd contract separately for 2027 Medicare & ACA.",
+    "tags": ["Bartow", "Mulberry", "Fort Meade", "Bartow Regional Medical Center", "Watson Clinic Bartow", "BayCare", "2027"]
+  }  ,
+  {
+    "title": "Brandon, Riverview & Sun City Hospital Insurance (2027)",
+    "url": "/blog/brandon-riverview-sun-city-center-hospital-insurance-2027.html",
+    "excerpt": "What insurance do AdventHealth Riverview, BayCare St. Joseph's-South, HCA Brandon & South Shore accept in 2027? Compare ACA & Medicare. (863) 640-3102",
+    "tags": [
+      "Brandon",
+      "Riverview",
+      "Sun City Center",
+      "AdventHealth Riverview",
+      "St. Josephs South",
+      "HCA Florida Brandon",
+      "Hillsborough County",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "Clermont & Leesburg Hospital Insurance Accepted (2027)",
+    "url": "/blog/clermont-leesburg-lake-county-hospital-insurance-2027.html",
+    "excerpt": "What insurance do Orlando Health South Lake (Clermont), AdventHealth Waterman & UF Health Leesburg accept in 2027? Compare ACA & Medicare. (863) 640-3102",
+    "tags": [
+      "Clermont",
+      "Leesburg",
+      "Mount Dora",
+      "Tavares",
+      "Lake County",
+      "Orlando Health South Lake",
+      "AdventHealth Waterman",
+      "UF Health Leesburg",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "The Villages & Ocala Hospital Insurance Accepted (2027)",
+    "url": "/blog/the-villages-ocala-hospital-insurance-accepted-2027.html",
+    "excerpt": "What insurance do UF Health Spanish Plaines (The Villages), AdventHealth Ocala & HCA Florida Ocala accept in 2027? Compare ACA & Medicare. (863) 640-3102",
+    "tags": [
+      "The Villages",
+      "Ocala",
+      "UF Health Spanish Plaines",
+      "AdventHealth Ocala",
+      "HCA Florida Ocala",
+      "Sumter County",
+      "Marion County",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "Kissimmee, Celebration & St. Cloud Insurance List (2027)",
+    "url": "/blog/kissimmee-celebration-st-cloud-hospital-insurance-2027.html",
+    "excerpt": "What insurance do AdventHealth Celebration, AdventHealth Kissimmee, Orlando Health St. Cloud & HCA Osceola accept in 2027? Call David at (863) 640-3102.",
+    "tags": [
+      "Kissimmee",
+      "Celebration",
+      "St. Cloud",
+      "Osceola County",
+      "AdventHealth Celebration",
+      "Orlando Health St. Cloud",
+      "HCA Florida Osceola",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "St. Pete & Clearwater Hospital Insurance Accepted (2027)",
+    "url": "/blog/st-petersburg-clearwater-baycare-bayfront-insurance-2027.html",
+    "excerpt": "What insurance do BayCare Morton Plant, St. Anthony's, Orlando Health Bayfront & Johns Hopkins All Children's accept in 2027? Call (863) 640-3102.",
+    "tags": [
+      "St. Petersburg",
+      "Clearwater",
+      "Largo",
+      "Pinellas County",
+      "Morton Plant",
+      "St. Anthonys Hospital",
+      "Orlando Health Bayfront",
+      "Johns Hopkins All Childrens",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "West Palm Beach & Boca Raton Hospital Insurance (2027)",
+    "url": "/blog/west-palm-beach-boca-raton-hospital-insurance-2027.html",
+    "excerpt": "What insurance do Jupiter Medical Center, Baptist Health Boca Raton/Bethesda, Good Samaritan & HCA JFK accept in 2027? Compare ACA & Medicare. (863) 640-3102",
+    "tags": [
+      "West Palm Beach",
+      "Boca Raton",
+      "Boynton Beach",
+      "Delray Beach",
+      "Jupiter",
+      "Palm Beach County",
+      "Jupiter Medical Center",
+      "Baptist Health",
+      "Good Samaritan",
+      "HCA Florida JFK",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "Duke Health, UNC Health & WakeMed Insurance List (2027)",
+    "url": "/blog/duke-health-unc-health-wakemed-raleigh-durham-2027.html",
+    "excerpt": "What insurance do Duke Health, UNC Health & WakeMed accept in Raleigh, Durham & Chapel Hill for 2027? Compare NC ACA & Medicare. Call (863) 640-3102.",
+    "tags": [
+      "Raleigh",
+      "Durham",
+      "Chapel Hill",
+      "Cary",
+      "North Carolina",
+      "Duke Health",
+      "UNC Health",
+      "UNC Rex",
+      "WakeMed",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "Austin & San Antonio Hospital Insurance Accepted (2027)",
+    "url": "/blog/ascension-seton-st-davids-methodist-austin-san-antonio-2027.html",
+    "excerpt": "What insurance do Ascension Seton, St. David's (Austin), Methodist & Baptist Health (San Antonio) accept in 2027? Compare TX ACA & Medicare. (863) 640-3102",
+    "tags": [
+      "Austin",
+      "San Antonio",
+      "Round Rock",
+      "New Braunfels",
+      "Texas",
+      "Ascension Seton",
+      "St. Davids HealthCare",
+      "Methodist Healthcare San Antonio",
+      "Baptist Health System",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "TriHealth, UC Health & Christ Hospital Insurance (2027)",
+    "url": "/blog/trihealth-uc-health-christ-hospital-cincinnati-2027.html",
+    "excerpt": "What insurance do TriHealth, UC Health, The Christ Hospital & Mercy Health accept in Cincinnati for 2027? Compare OH ACA & Medicare. (863) 640-3102",
+    "tags": [
+      "Cincinnati",
+      "West Chester",
+      "Mason",
+      "Ohio",
+      "TriHealth",
+      "Bethesda North",
+      "Good Samaritan",
+      "UC Health",
+      "The Christ Hospital",
+      "Mercy Health",
+      "2027"
+    ]
+  }  ,
+  {
+    "title": "Knoxville & Chattanooga Hospital Insurance List (2027)",
+    "url": "/blog/ut-medical-center-covenant-erlanger-knoxville-chattanooga-2027.html",
+    "excerpt": "What insurance do UT Medical Center, Covenant Health (Knoxville), Erlanger & CHI Memorial (Chattanooga) accept in 2027? Call David at (863) 640-3102.",
+    "tags": [
+      "Knoxville",
+      "Chattanooga",
+      "Maryville",
+      "Oak Ridge",
+      "Tennessee",
+      "UT Medical Center",
+      "Covenant Health",
+      "Parkwest",
+      "Erlanger",
+      "CHI Memorial",
+      "Parkridge",
+      "2027"
+    ]
+  },
+  {
+    "title": "How to Check Your Doctors by NPI & 2027 Plan ID in Polk County (Avoid Split-Billing Surprises)",
+    "url": "/blog/check-doctors-by-npi-plan-id-polk-county-2027.html",
+    "excerpt": "Step-by-step 2027 Polk County provider verification guide: cross-check Type 1 physician NPIs, Type 2 hospital facility NPIs, Ambetter Signature vs. Thrive sub-networks, and 14-character HIOS or CMS Plan IDs.",
+    "tags": [
+      "NPI",
+      "Plan ID",
+      "HIOS ID",
+      "Provider Networks",
+      "Doctors",
+      "Split Billing",
+      "Watson Clinic",
+      "Lakeland Regional Health",
+      "Orlando Health",
+      "BayCare",
+      "AdventHealth",
+      "Polk County",
+      "2027"
+    ]
+  },
+  {
+    "title": "Medicare Supplement (Medigap) in Lakeland, FL | Plan G, Plan N & 2027 63-Day Guaranteed Issue Rules",
+    "url": "/medicare-supplement-lakeland-fl/",
+    "excerpt": "Compare Medigap Plan G vs. Plan N in Lakeland and Polk County, FL: standardized nationwide Original Medicare access, Florida issue-age rating, 63-day Guaranteed Issue windows, and 2027 Part D ($2,400 cap) pairing.",
+    "tags": [
+      "Medigap",
+      "Medicare Supplement",
+      "Plan G",
+      "Plan N",
+      "Guaranteed Issue",
+      "63-Day Window",
+      "Issue-Age Rating",
+      "Lakeland",
+      "Polk County",
+      "2027"
+    ]
+  },
+  {
+    "title": "Medicare Part D $2,400 Cap in 2027: How it Works in Florida",
+    "url": "/blog/medicare-part-d-2027-cap-explained.html",
+    "excerpt": "The 2027 Medicare Part D $2,400 out-of-pocket cap eliminates the coverage gap (donut hole). Learn how it affects Florida Medicare Advantage, stand-alone Part D, and monthly payment plans.",
+    "tags": [
+      "Medicare Part D",
+      "$2,400 Cap",
+      "Prescription Drugs",
+      "Florida",
+      "2027"
+    ]
+  },
+  {
+    "title": "Humana Medicare Plans 2027 | Lakeland & Polk",
+    "url": "/carriers/humana-medicare-2027/",
+    "excerpt": "2027 guide to Humana Medicare Advantage and Part D in Polk County, FL, including the Watson Clinic network change and how to verify doctors.",
+    "tags": [
+      "Humana",
+      "CarePlus",
+      "Medicare Advantage",
+      "Watson Clinic",
+      "Polk County",
+      "2027"
+    ]
+  },
+  {
+    "title": "UnitedHealthcare Medicare Lakeland & Polk (2027) | Guide",
+    "url": "/carriers/unitedhealthcare-medicare-2027/",
+    "excerpt": "2027 guide to UnitedHealthcare AARP Medicare Advantage, Medigap Plan G/N, and Part D plans in Lakeland and Polk County, FL. Check Watson Clinic and LRH.",
+    "tags": [
+      "UnitedHealthcare",
+      "AARP",
+      "Medicare Advantage",
+      "Medigap",
+      "Polk County",
+      "2027"
+    ]
+  },
+  {
+    "title": "BayCarePlus Medicare 2027 (Polk County) | Guide",
+    "url": "/carriers/baycare-plus-medicare-2027/",
+    "excerpt": "2027 guide to BayCarePlus Medicare Advantage HMO plans in Winter Haven, Lakeland, and Polk County, FL. Network access, hospital checks, and benefits.",
+    "tags": [
+      "BayCare",
+      "BayCarePlus",
+      "Medicare Advantage",
+      "Winter Haven",
+      "Bartow",
+      "Polk County",
+      "2027"
+    ]
+  },
+  {
+    "title": "2027 Marketplace Agent ID Check | Lakeland FL",
+    "url": "/2027-id-check/",
+    "excerpt": "What to expect during a 2027 HealthCare.gov agent review: documented consent, the 15-minute phone or email approval code, and CMS identity verification.",
+    "tags": [
+      "Marketplace",
+      "ACA",
+      "Agent Approval",
+      "ID Check",
+      "HealthCare.gov",
+      "2027"
+    ]
+  },
+  {
+    "title": "BCBSTX, Memorial Hermann & CHRISTUS Medicare Exit (2027)",
+    "url": "/blog/bcbstx-memorial-hermann-christus-medicare-exit-2027.html",
+    "excerpt": "BCBSTX, Memorial Hermann Health Plan (14,000+ members) & CHRISTUS Health Plan (~9,000) end Texas Medicare Advantage plans Dec 31, 2026. See GI Medigap rights.",
+    "tags": [
+      "Texas",
+      "BCBSTX",
+      "Memorial Hermann",
+      "CHRISTUS",
+      "Medicare Advantage",
+      "Guaranteed Issue",
+      "Medigap",
+      "2027"
+    ]
+  },
+  {
+    "title": "Baylor Scott & White & Cigna Exiting Texas ACA (2027)",
+    "url": "/blog/baylor-scott-white-cigna-exiting-texas-aca-2027.html",
+    "excerpt": "Baylor Scott & White Health Plan (~100,000 Texans) and Cigna are exiting the Texas ACA Marketplace Dec 31, 2026. Compare 2027 TX replacements by Dec 15.",
+    "tags": [
+      "Texas",
+      "Baylor Scott & White",
+      "Cigna",
+      "ACA",
+      "Marketplace",
+      "HealthCare.gov",
+      "2027"
+    ]
+  },
+  {
+    "title": "Sentara & VCU Health Leaving Anthem in Virginia (2027)",
+    "url": "/blog/sentara-vcu-health-anthem-out-of-network-virginia-2027.html",
+    "excerpt": "Sentara Health (Anthem MA & ACA Exchange) and VCU Health (standard Anthem MA) go out of network Jan 1, 2027 in Virginia. Check unaffected plans & deadlines.",
+    "tags": [
+      "Virginia",
+      "Sentara Health",
+      "VCU Health",
+      "Anthem",
+      "Medicare Advantage",
+      "Virginia Marketplace",
+      "2027"
+    ]
+  },
+  {
+    "title": "Vanderbilt Health Leaving Aetna Medicare Advantage (2027)",
+    "url": "/blog/vanderbilt-health-aetna-medicare-out-of-network-2027.html",
+    "excerpt": "Vanderbilt Health goes out of network with all Aetna Medicare Advantage individual & group plans Jan 1, 2027 (plus select UHC plans). See TN alternatives.",
+    "tags": [
+      "Tennessee",
+      "Vanderbilt Health",
+      "Aetna",
+      "UnitedHealthcare",
+      "Medicare Advantage",
+      "Nashville",
+      "2027"
+    ]
+  },
+  {
+    "title": "UHC & Cigna Exiting Georgia Access ACA Marketplace (2027)",
+    "url": "/blog/unitedhealthcare-cigna-exiting-georgia-access-2027.html",
+    "excerpt": "UnitedHealthcare and Cigna are exiting Georgia Access ACA Marketplace effective Jan 1, 2027. PY2027 Georgia Access certified guide to Piedmont, Emory & Wellstar.",
+    "tags": [
+      "Georgia",
+      "Georgia Access",
+      "UnitedHealthcare",
+      "Cigna",
+      "ACA",
+      "Atlanta",
+      "2027"
+    ]
+  },
+  {
+    "title": "Humana, UHC & Molina Medicare Advantage Exits (2027)",
+    "url": "/blog/humana-uhc-molina-medicare-advantage-exits-2027.html",
+    "excerpt": "Roughly 1.7 million seniors face 2027 Medicare Advantage non-renewals across Humana (~600k), UHC (~390k) & Molina's MAPD exit. See 63-day GI Medigap rights.",
+    "tags": [
+      "Humana",
+      "UnitedHealthcare",
+      "Molina",
+      "Medicare Advantage",
+      "Non-Renewal",
+      "Guaranteed Issue",
+      "Medigap",
+      "2027"
+    ]
+  },
+  {
+    "title": "CareSource, Cigna & Molina Exiting OH, IN & WV ACA (2027)",
+    "url": "/blog/caresource-cigna-molina-exiting-ohio-indiana-wv-2027.html",
+    "excerpt": "CareSource exits OH, IN & WV ACA Marketplaces; Cigna exits OH & IN; Molina exits OH after Dec 31, 2026. Compare 2027 HealthCare.gov replacements by Dec 15.",
+    "tags": [
+      "Ohio",
+      "Indiana",
+      "West Virginia",
+      "CareSource",
+      "Cigna",
+      "Molina",
+      "ACA",
+      "HealthCare.gov",
+      "2027"
+    ]
+  },
+  {
+    "title": "Kettering Health Leaving Anthem Medicare in Ohio (2027)",
+    "url": "/blog/kettering-health-anthem-genesis-medicare-ohio-2027.html",
+    "excerpt": "Kettering Health goes out of network with Anthem Medicare Advantage (including MyCare) Jan 1, 2027 in Dayton/OH, plus Genesis HealthCare MA notices.",
+    "tags": [
+      "Ohio",
+      "Kettering Health",
+      "Genesis HealthCare",
+      "Anthem",
+      "Medicare Advantage",
+      "Dayton",
+      "2027"
+    ]
+  },
+  {
+    "title": "Cigna & Molina Exiting NC, SC & MS ACA Marketplace (2027)",
+    "url": "/blog/cigna-molina-exiting-nc-sc-mississippi-aca-2027.html",
+    "excerpt": "Cigna exits NC & Mississippi ACA and Molina exits SC & Mississippi after Dec 31, 2026. Compare 2027 HealthCare.gov plans for Atrium, Novant, MUSC & UMMC.",
+    "tags": [
+      "North Carolina",
+      "South Carolina",
+      "Mississippi",
+      "Cigna",
+      "Molina",
+      "ACA",
+      "HealthCare.gov",
+      "2027"
+    ]
+  },
+  {
+    "title": "Medica, Cox & Mending Exiting IA, KS, MO & OK ACA (2027)",
+    "url": "/blog/medica-cox-mending-exiting-iowa-kansas-mo-ok-2027.html",
+    "excerpt": "Medica exits IA, KS & OK ACA; Mending/Taro Health exits Oklahoma; Cox HealthPlans leaves HealthCare.gov in SW Missouri for 2027. Compare replacements.",
+    "tags": [
+      "Iowa",
+      "Kansas",
+      "Missouri",
+      "Oklahoma",
+      "Medica",
+      "Cox HealthPlans",
+      "Mending",
+      "Taro Health",
+      "ACA",
+      "2027"
+    ]
+  },
+  {
+    "title": "Sarasota Memorial & UnitedHealthcare 2027 Deal Update",
+    "url": "/blog/sarasota-memorial-unitedhealthcare-2027-update.html",
+    "excerpt": "UPDATE: Sarasota Memorial Hospital & First Physicians Group reached a new multi-year deal with UnitedHealthcare for Jan 1, 2027. See what IS still changing in SW FL.",
+    "tags": [
+      "Florida",
+      "Sarasota Memorial",
+      "First Physicians Group",
+      "UnitedHealthcare",
+      "Lee Health",
+      "Medicare Advantage",
+      "2027"
+    ]
+  },
+  {
+    "title": "Braven Health Exiting New Jersey Medicare Advantage (2027)",
+    "url": "/blog/braven-health-new-jersey-medicare-exit-2027.html",
+    "excerpt": "Braven Health ends individual Medicare Advantage across all 21 NJ counties Dec 31, 2026 (42,000+ members). See Dec 8-Feb 28 SEP and 63-day Medigap GI rights.",
+    "tags": [
+      "New Jersey",
+      "Braven Health",
+      "Hackensack Meridian",
+      "RWJBarnabas",
+      "Medicare Advantage",
+      "Medigap",
+      "2027"
+    ]
+  },
+  {
+    "title": "Wellmark BCBS Exiting All 98 Iowa Counties for Medicare Advantage (2027)",
+    "url": "/blog/wellmark-iowa-medicare-advantage-exit-2027.html",
+    "excerpt": "Wellmark Blue Cross Blue Shield discontinues Medicare Advantage across all 98 Iowa counties Dec 31, 2026. Review Dec 8-Feb 28 SEP and 63-day Medigap GI rights.",
+    "tags": [
+      "Iowa",
+      "Wellmark",
+      "UI Health Care",
+      "UnityPoint",
+      "MercyOne",
+      "Medicare Advantage",
+      "Medigap",
+      "2027"
+    ]
+  },
+  {
+    "title": "Health First Exiting Polk County Medicare Advantage (2027)",
+    "url": "/blog/health-first-exiting-polk-county-medicare-2027.html",
+    "excerpt": "Health First Health Plans withdraws from Polk County and 8 other Florida counties for 2027. Check Dec 8-Feb 28 SEP, 63-day Medigap GI, and Polk doctors.",
+    "tags": [
+      "Florida",
+      "Lakeland",
+      "Polk County",
+      "Winter Haven",
+      "Health First",
+      "Watson Clinic",
+      "Medicare Advantage",
+      "2027"
+    ]
+  },
+  {
+    "title": "2027 Medigap Birthday & Anniversary Rule States (WA, IN, VA, MO, MD, OK, LA)",
+    "url": "/medigap-birthday-anniversary-rules-2027/",
+    "excerpt": "See which 7 licensed states (WA, IN, VA, MO, MD, OK, LA) let existing Medigap Plan G and Plan N policyholders switch carriers in 2027 without health questions.",
+    "tags": [
+      "Medigap",
+      "Plan G",
+      "Plan N",
+      "Birthday Rule",
+      "Anniversary Rule",
+      "Washington",
+      "Indiana",
+      "Virginia",
+      "Missouri",
+      "Maryland",
+      "Oklahoma",
+      "Louisiana",
+      "2027"
+    ]
+  },
+  {
+    "title": "Life Insurance & Final Expense Broker in Lakeland, FL",
+    "url": "/life-insurance-lakeland-fl/",
+    "excerpt": "Compare Final Expense whole life, no-exam Term Life, mortgage protection, and business key-person life insurance in Lakeland & Polk County.",
+    "tags": [
+      "Life Insurance",
+      "Final Expense",
+      "Term Life",
+      "Mortgage Protection",
+      "Key-Person",
+      "Lakeland",
+      "Polk County"
+    ]
+  },
+  {
+    "title": "Small-Business Health Benefits in Lakeland, FL: CHOICE Arrangements (ICHRA)",
+    "url": "/small-business-choice-ichra-lakeland-fl/",
+    "excerpt": "Control monthly health benefit budgets with CHOICE Arrangements (ICHRA) for 2-50 employees in Lakeland & Polk County with fixed pre-tax allowances.",
+    "tags": [
+      "Small Business",
+      "ICHRA",
+      "CHOICE Arrangements",
+      "Group Health",
+      "Contractors",
+      "Lakeland",
+      "Polk County"
+    ]
+  },
+  // Wave 8 Long-Tail Search Answer Guides
+  {
+    title: "2027 Medicare Part B Premium & Deductible (Full CMS Chart)",
+    url: "/blog/2027-medicare-part-b-premium-deductible.html",
+    excerpt: "CMS set the 2027 Medicare Part B standard premium at $209.40/mo and deductible at $292. See 2027 IRMAA brackets, Part A $1,776 deductible & Medigap tips.",
+    tags: ["Medicare", "Part B", "2027 Costs", "IRMAA", "Deductible", "Part A"]
+  },
+  {
+    title: "What Happens When My Health Plan Drops Me? (2027 Guide)",
+    url: "/blog/what-happens-when-my-health-plan-drops-me-2027.html",
+    excerpt: "When a health plan drops you, your exact rights depend on why: carrier exit, non-payment grace period, job loss, or doctor drop. See 2027 SEP & GI rules.",
+    tags: ["Plan Dropped", "Cancellation", "Non-Renewal", "SEP", "Grace Period", "Medigap GI", "ACA", "Medicare"]
+  },
+  {
+    title: "Why Do I Have to Pay a Health Insurance Penalty? (2027)",
+    url: "/blog/why-do-i-have-to-pay-health-insurance-penalty-2027.html",
+    excerpt: "Confused by a health insurance penalty? Compare Medicare Part B (10%/yr), Part D (1%/mo), $0 federal ACA mandate vs 5 states, and 2027 Form 8962 repayment.",
+    tags: ["Penalty", "Late Enrollment Penalty", "Part B Penalty", "Part D Penalty", "ACA Mandate", "Form 8962", "Tax Clawback"]
+  },
+  {
+    title: "My Employer Health Insurance Is Increasing (2027 Options)",
+    url: "/blog/my-employer-health-insurance-is-increasing-2027.html",
+    excerpt: "Employer health insurance jumping for 2027? Check the IRS 10.22% affordability test, family split rules, SEP traps & when Marketplace subsidies unlock.",
+    tags: ["Employer Insurance Increasing", "10.22%", "Affordability Test", "Family Glitch", "ACA", "ICHRA", "Payroll Deduction"]
+  },
+  {
+    title: "How to Appeal 2027 Medicare IRMAA With Form SSA-44",
+    url: "/blog/how-to-appeal-medicare-irmaa-form-ssa-44-2027.html",
+    excerpt: "Got a 2027 Medicare IRMAA surcharge letter? See all 8 qualifying SSA-44 life-changing events, 2027 MAGI brackets ($112k/$224k) & step-by-step filing.",
+    tags: ["IRMAA", "Form SSA-44", "Medicare Appeal", "Part B Surcharge", "Retirement", "2027 MAGI"]
+  },
+  {
+    title: "What Counts as Creditable Coverage for Medicare? (2027)",
+    url: "/blog/what-is-creditable-coverage-for-medicare-2027.html",
+    excerpt: "Does COBRA, VA, ACA, or a small employer plan count as creditable coverage for Medicare Part B & Part D? Avoid 2027 lifetime penalties + Form CMS-L564.",
+    tags: ["Creditable Coverage", "COBRA Medicare", "CMS-L564", "20 Employee Rule", "VA Medicare", "Part B", "Part D"]
+  },
+  {
+    title: "Can You Be Denied Medigap for Pre-Existing Conditions? 2027",
+    url: "/blog/can-i-be-denied-medigap-for-pre-existing-conditions-2027.html",
+    excerpt: "Can insurers deny Medigap Plan G/N for health conditions in 2027? Learn your 6-month OEP, 63-day Guaranteed Issue rights, 12-month Trial Right & rules.",
+    tags: ["Medigap Denied", "Pre-Existing Conditions", "Medical Underwriting", "Guaranteed Issue", "Trial Right", "Plan G", "Plan N"]
+  },
+  {
+    title: "Form 1095-A & Form 8962 Guide: Fix Marketplace Tax Holds",
+    url: "/blog/what-is-form-1095-a-and-8962-marketplace-taxes-2027.html",
+    excerpt: "IRS rejected your return for missing Form 1095-A (F8962-070)? Learn Columns A-C, uncapped 2026/2027 APTC repayment & how to clear FTR subsidy holds.",
+    tags: ["Form 1095-A", "Form 8962", "F8962-070", "FTR", "APTC Repayment", "Marketplace Taxes", "SLCSP"]
+  },
+  {
+    title: "2027 ACA Out-of-Pocket Max ($12,000) & HSA Limits ($4,500)",
+    url: "/blog/2027-aca-out-of-pocket-maximum-and-hsa-limits.html",
+    excerpt: "CMS raised the 2027 ACA out-of-pocket max to $12,000 ($24,000 family) while IRS set 2027 HSA limits at $4,500 ($9,000 family). See CSR & MAGI strategies.",
+    tags: ["2027 Out-of-Pocket Maximum", "$12,000", "2027 HSA Limits", "$4,500", "HDHP", "CSR Silver", "MAGI"]
+  },
+  {
+    title: "Can I Switch Health Insurance Mid-Year? (2027 ACA & MA)",
+    url: "/blog/can-i-switch-health-insurance-mid-year-2027.html",
+    excerpt: "Can you change health insurance mid-year in 2027? Compare ACA Qualifying Life Events (150% FPL SEP loses subsidies) vs Medicare MA OEP, 5-Star & Move SEPs.",
+    tags: ["Switch Mid-Year", "Special Enrollment Period", "150% FPL SEP", "MA OEP", "5-Star SEP", "Qualifying Life Event"]
+  },
+  {
+    title: "Health Insurance After Divorce or Separation (2027 Guide)",
+    url: "/blog/health-insurance-after-divorce-or-separation-2027.html",
+    excerpt: "Divorcing or separating in 2027? Compare 60-day ACA SEP vs 36-month COBRA, the Married Filing Separately subsidy bar, kids' plans & Medicare SSA-44.",
+    tags: ["Divorce Health Insurance", "Separation", "36-Month COBRA", "Married Filing Separately", "ACA SEP", "SSA-44"]
+  },
+  {
+    title: "Does Medicare Cover Nursing Homes or Assisted Living? 2027",
+    url: "/blog/does-medicare-cover-nursing-homes-assisted-living-2027.html",
+    excerpt: "Medicare does NOT pay for long-term assisted living, but covers short-term Skilled Nursing (SNF): 2027 Days 1-20 $0, Days 21-100 $222/day. See Medigap tips.",
+    tags: ["Nursing Home", "Assisted Living", "Skilled Nursing Facility", "SNF", "$222/day", "Observation Status", "Medigap"]
+  },
+  {
+    title: "How to Read a Summary of Benefits and Coverage (2027 SBC)",
+    url: "/blog/what-is-a-summary-of-benefits-and-coverage-sbc-2027.html",
+    excerpt: "Stop comparing plans by premium alone. Learn the 6 lines to inspect on every 2027 Summary of Benefits and Coverage (SBC): deductibles, drugs & ER traps.",
+    tags: ["Summary of Benefits", "SBC", "Embedded Deductible", "Coinsurance", "Out-of-Pocket Max", "Compare Plans"]
+  },
+  {
+    title: "Prior Authorization & Step Therapy Explained (2027 Rules)",
+    url: "/blog/prior-authorization-and-step-therapy-explained-2027.html",
+    excerpt: "Why did your health plan delay a surgery, MRI, or prescription? Learn 2027 CMS prior authorization timelines (72 hrs urgent / 7 days) & how to appeal.",
+    tags: ["Prior Authorization", "Step Therapy", "72 Hours", "7 Days", "Formulary Exception", "Medicare Advantage", "ACA"]
+  },
+  {
+    title: "No Surprises Act Explained (2027): Stop Balance Billing",
+    url: "/blog/what-is-no-surprises-act-balance-billing-protection-2027.html",
+    excerpt: "Got an out-of-network ER, air ambulance, or hospital anesthesiologist bill? Learn how the federal No Surprises Act protects you and how to dispute bills.",
+    tags: ["No Surprises Act", "Balance Billing", "Emergency Room", "Anesthesiologist", "Air Ambulance", "Ground Ambulance", "Good Faith Estimate"]
+  },
+  {
+    title: "Moving to a New State? Health Insurance Checklist (2027)",
+    url: "/blog/moving-to-a-new-state-health-insurance-checklist-2027.html",
+    excerpt: "Moving states in 2027? Learn the 60-day ACA Move SEP (and prior-coverage rule), Medicare Advantage Move SEP + Medigap GI rights & state exchange portals.",
+    tags: ["Moving States", "Move SEP", "Relocating", "Medicare Move SEP", "State Marketplace", "Medigap Travel"]
+  },
+  {
+    title: "Married Filing Separately: ACA Subsidy & IRMAA Rules 2027",
+    url: "/blog/married-filing-separately-aca-marketplace-medicare-2027.html",
+    excerpt: "Filing Married Filing Separately in 2027? Learn the ACA subsidy bar (plus 2 exceptions), uncapped Form 8962 clawback & the $670/mo Medicare IRMAA cliff.",
+    tags: ["Married Filing Separately", "MFS", "ACA Subsidy", "Form 8962", "Medicare IRMAA", "Head of Household"]
+  },
+  {
+    title: "The Case for an HSA in 2027: Triple Tax & MAGI Strategy",
+    url: "/blog/the-case-for-hsa-health-savings-account-2027.html",
+    excerpt: "Why an HSA is one of the smartest 2027 healthcare tools: triple tax advantage, $4,500/$9,000 limits, lowering ACA MAGI & building a medical retirement fund.",
+    tags: ["HSA", "Health Savings Account", "Triple Tax Advantage", "MAGI Reduction", "HDHP", "2027 HSA Limits", "400% FPL Cliff"]
+  },
+  {
+    title: "Does Social Security Count as Income for ACA & Medicare?",
+    url: "/blog/does-social-security-count-as-income-aca-marketplace-2027.html",
+    excerpt: "YES for ACA Marketplace: 100% of Social Security retirement & SSDI counts toward MAGI (even untaxed amounts), while SSI does NOT. See 2027 rules & tips.",
+    tags: ["Social Security Income", "Does Social Security Count", "SSDI", "SSI", "ACA MAGI", "SSA-1099", "Early Retiree"]
+  },
+  {
+    title: "Plan N Doctor Copays: How Many Visits Is Too Many? (2027)",
+    url: "/blog/medigap-plan-n-doctor-copays-break-even-vs-plan-g-2027.html",
+    excerpt: "Wondering how many $20 doctor visits make Medigap Plan N cost more than Plan G in 2027? See the exact break-even chart, $0 visits & excess-charge facts.",
+    tags: ["Plan N Copays", "Plan N vs Plan G", "Break-Even", "$20 Copay", "Part B Excess Charges", "Medigap 2027"]
+  },
+  {
+    title: "Health Insurance for College Kids: Nationwide Network Guide",
+    url: "/blog/college-student-health-insurance-nationwide-networks-2027.html",
+    excerpt: "Sending a student to an out-of-state college? Why home-state ACA HMOs fail away from home & the 4 best nationwide PPO, University SHIP & campus options.",
+    tags: ["College Student Health Insurance", "Nationwide Network", "Out-of-State College", "University SHIP", "PPO", "Age 26"]
+  },
+  {
+    title: "Why Is Employer Health Insurance Increasing So Much? 2027",
+    url: "/blog/why-is-employer-health-insurance-increasing-so-much-2027.html",
+    excerpt: "Why are 2027 employer health insurance renewals jumping so sharply? See the 5 cost drivers (GLP-1s, hospital fees, stop-loss) & ICHRA / 10.22% solutions.",
+    tags: ["Employer Coverage Increasing", "Why Health Insurance Going Up", "Small Business Renewal", "GLP-1 Costs", "ICHRA", "10.22%"]
+  },
 ];
 
 // Search functionality
@@ -1990,6 +2881,57 @@ class SiteSearch {
     `).join('');
 
     dropdown.innerHTML = html || '<div class="search-no-results" role="status">No matching articles found. Try a broader search.</div>';
+    this.scheduleSearchTelemetry(query, results.length);
+  }
+
+  sanitizeTelemetryQuery(rawQuery) {
+    const cleaned = String(rawQuery || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (cleaned.length < 2) return '';
+    if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(cleaned)) return '';
+    if (/\b\d{5,}\b|\b\d{3}[-.\s)]*\d{3}[-.\s]*\d{4}\b/.test(cleaned)) return '';
+    return cleaned.slice(0, 60);
+  }
+
+  emitSearchTelemetry(cleanQuery, resultCount) {
+    if (!cleanQuery) return false;
+    const count = Number(resultCount) || 0;
+    const dedupeKey = `${cleanQuery}|${count}`;
+    if (this._lastTelemetryKey === dedupeKey) return false;
+    this._lastTelemetryKey = dedupeKey;
+    const params = {
+      search_term: cleanQuery,
+      search_results_count: count,
+      content_name: 'site_search'
+    };
+    if (typeof window !== 'undefined' && window.LHI && typeof window.LHI.track === 'function') {
+      try {
+        window.LHI.track('view_search_results', params);
+        if (count === 0) window.LHI.track('search_zero_results', params);
+        return true;
+      } catch (e) {}
+    }
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      try {
+        window.gtag('event', 'view_search_results', Object.assign({ transport_type: 'beacon' }, params));
+        if (count === 0) {
+          window.gtag('event', 'search_zero_results', Object.assign({ transport_type: 'beacon' }, params));
+        }
+        return true;
+      } catch (e) {}
+    }
+    return false;
+  }
+
+  scheduleSearchTelemetry(rawQuery, resultCount) {
+    const cleanQuery = this.sanitizeTelemetryQuery(rawQuery);
+    if (!cleanQuery || typeof setTimeout !== 'function') return;
+    if (this._telemetryTimer && typeof clearTimeout === 'function') {
+      clearTimeout(this._telemetryTimer);
+    }
+    this._telemetryTimer = setTimeout(() => {
+      this._telemetryTimer = null;
+      this.emitSearchTelemetry(cleanQuery, resultCount);
+    }, 750);
   }
 
   highlightQuery(text, query) {
