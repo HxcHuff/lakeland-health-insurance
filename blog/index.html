@@ -630,6 +630,7 @@
         }
 
         #featured-under65-heading,
+        #coverage-situation-guides-heading,
         #article-library {
             scroll-margin-top: calc(var(--lhi-site-header-height, 108px) + 20px);
         }
@@ -2358,10 +2359,10 @@ header .cta-button {
     <section class="blog-content">
         <div class="container">
             <div class="blog-container">
-                <section class="featured-under65" id="coverage-situation-guides" aria-labelledby="featured-under65-heading">
+                <section class="featured-under65" id="coverage-situation-guides" aria-labelledby="coverage-situation-guides-heading">
                     <div class="featured-heading">
                         <div class="season-kicker">Start with your situation</div>
-                        <h2 id="featured-under65-heading">Find the guide for your next coverage decision</h2>
+                        <h2 id="coverage-situation-guides-heading">Find the guide for your next coverage decision</h2>
                         <p>Start with the change you are facing, then review the details that affect your next step. For more local questions, visit <a href="/local-health-insurance-answers/">local health insurance answers</a>. To compare ACA, direct, short-term, and supplemental coverage, use <a href="/private-medical-insurance/">private medical insurance options</a>.</p>
                     </div>
                     <div class="featured-grid">
@@ -2409,11 +2410,11 @@ header .cta-button {
                     <p class="related-guides">More for business owners: <a href="/self-employed-health-insurance/">self-employed coverage options</a> and the <a href="/blog/health-insurance-self-employed-lakeland-polk-county-2026.html">Lakeland self-employed coverage guide</a>.</p>
                     <p class="related-guides"><a href="/get-help/?intent=individual-family">Request an individual or family coverage review</a>.</p>
                 </section>
-                <section class="priority-guides-2027" aria-labelledby="priority-guides-heading">
+                <section class="priority-guides-2027" aria-labelledby="featured-under65-heading">
                     <div class="priority-guides-header">
                         <div>
                             <div class="season-kicker">Polk County &amp; Florida Spotlight</div>
-                            <h2 id="priority-guides-heading">2027 Priority Guides</h2>
+                            <h2 id="featured-under65-heading">2027 Priority Guides</h2>
                         </div>
                         <p class="priority-guides-sub">High-intent local network, subsidy, and prescription checklists before 2027 Open Enrollment deadlines.</p>
                     </div>
@@ -2476,7 +2477,7 @@ header .cta-button {
                     <div class="library-heading">
                         <div>
                             <div class="season-kicker">Browse the library</div>
-                            <h2 id="article-library-heading" tabindex="-1">Latest health insurance guidance</h2>
+                            <h2 id="article-library-heading">Latest health insurance guidance</h2>
                             <p>Choose a topic or scan the newest articles. For plan-specific decisions, verify the exact coverage year, network, formulary, and enrollment rules.</p>
                         </div>
                         <a class="library-learning-link" href="/learning/">Visit the Learning Center</a>
@@ -5890,6 +5891,7 @@ header .cta-button {
 
         function focusArticleResults() {
             const heading = document.getElementById("article-library-heading");
+            heading.setAttribute("tabindex", "-1");
             const header = document.querySelector("header");
             const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
             const top = Math.max(0, window.scrollY + heading.getBoundingClientRect().top - headerBottom - 20);
@@ -6056,7 +6058,7 @@ header .cta-button {
     <script src="/js/funnel.js?v=20261112-audit-release-v1" defer></script>
     <script defer src="/js/site-phone.js?v=20261015-v6merge2"></script>
 
-    <script src="/js/site-template.js?v=20261112-audit-release-v1" defer></script>
+    <script src="/js/site-template.js?v=20261128-organic-release-v1" defer></script>
   <script src="/js/lead-hero.js?v=20261112-audit-release-v1" defer></script>
 </body>
 </html>
