@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-10-18",
+  "reviewedAt": "2026-11-29",
   "claims": [
     {
       "id": "marketplace-oep-federal-platform-py2027",
@@ -276,9 +276,9 @@
     },
     {
       "id": "health-protectorguard-core-florida-schedule-2026",
-      "claim": "The current UnitedHealthOne Health ProtectorGuard brochure lists Florida, policy form HPG3-GRI-09, and the scheduled benefits and limits for Select 2000, Preferred 4000, and Premier 5000. The brochure is an outline; current ZIP-code availability, rate, underwriting result, and final terms require carrier and issued-policy confirmation.",
-      "sourceUrl": "https://www.uhone.com/api/supplysystem/?FileName=52001-G202605.pdf",
-      "accessDate": "2026-09-29",
+      "claim": "UnitedHealthOne brochure 52001-G-1026, pages 5–7 and 13, lists Florida form HPG3-GRI-09. Select 2000, Preferred 4000 and Premier 5000 initially pay $2,000, $4,000 and $5,000 per covered inpatient day, respectively. Only injury confinement qualifies for the later increase under the calendar-year rule. Premier 5000 pays $150 per covered doctor office visit, with a combined office-visit limit of 10 per person per calendar year, rising to 12 under the brochure’s timing rule. Confirm ZIP-code availability, premium and underwriting with the carrier. The issued policy controls.",
+      "sourceUrl": "https://www.uhone.com/shop/api/supplysystem/file?FileName=52001-G202610.pdf",
+      "accessDate": "2026-11-29",
       "applicableYear": 2026,
       "state": "Florida",
       "productLine": "Fixed Indemnity",
@@ -288,41 +288,56 @@
         "health-protector-guard/index.html",
         "health-protector-guard/select-2000/index.html",
         "health-protector-guard/preferred-4000/index.html",
-        "health-protector-guard/premier-5000/index.html"
+        "health-protector-guard/premier-5000/index.html",
+        "health-protector-guard/review/index.html",
+        "blog/health-protector-guard-choice-1-choice-3-value-review.html",
+        "blog/hospital-indemnity-high-deductible-plan-guide-2027.html",
+        "blog/non-income-based-health-insurance-florida.html",
+        "blog/premier-advantage-fixed-indemnity-vs-health-protector-guard-florida.html",
+        "blog/self-employed-3-layer-health-coverage-stack-2027.html",
+        "blog/triterm-medical-insurance-guide-2027.html"
       ],
       "candidateEvidence": [
         {
           "page": "health-protector-guard/index.html",
           "fingerprints": [
             "64dfe2337199261873deb203ea0d2b2e99611c03fe3b6e1107554905bf0d78cb",
-            "07a38ae9c8adcef320f34ca0450d682906c8a634eda3d944533320838158acfe"
+            "07a38ae9c8adcef320f34ca0450d682906c8a634eda3d944533320838158acfe",
+            "1dfc12ea793c4f1b2637ea4301c77a02ee123005d1eb25e899801fd261b10d29"
           ]
         },
         {
           "page": "health-protector-guard/select-2000/index.html",
           "fingerprints": [
-            "254adf9e559154cffaa129b68b04656478d2b798021e4d8f8be8912d46e9916b"
+            "62d93a3e368a3be993d4c343cc278636918949d2d4357cabe88de04683de25ac"
           ]
         },
         {
           "page": "health-protector-guard/preferred-4000/index.html",
           "fingerprints": [
-            "b71533caea99b0cab58df8eea3d518082f8cfda35ec231e2d9186e79b4886c44"
+            "1558449f1775233dde41f8062fe420993b903c440059625da4b74431b657dcdb"
           ]
         },
         {
           "page": "health-protector-guard/premier-5000/index.html",
           "fingerprints": [
-            "cad86994eaa8775f658a3b4becae412421f7ffd492bd4066145a41f6d2e33b68"
+            "f506b608c2a0316a75881c56c52dd40b2effb3952bc1c2320911d183efc02aa0",
+            "e261830341d6b0f4a82864b1ea8d6eedf62ae4f8d60ed415eda0c9c1df959a07"
+          ]
+        },
+        {
+          "page": "health-protector-guard/review/index.html",
+          "fingerprints": [
+            "42f4a4e11eb2eb5d7e18f6188f40703c63e8e9b195d705a6b3a72ebbea2e3175"
           ]
         }
       ]
     },
     {
       "id": "health-protectorguard-guard-florida-schedule-2026",
-      "claim": "The current UnitedHealthOne Guard Plans brochure lists Florida, policy form HPG3-CSTM-GRI-09, and the scheduled benefits and limits for Guard 4000, Guard 5000, and Guard 6000. The brochure is an outline; current ZIP-code availability, rate, underwriting result, and final terms require carrier and issued-policy confirmation.",
-      "sourceUrl": "https://www.uhone.com/api/supplysystem/?FileName=52002-G202605.pdf",
-      "accessDate": "2026-09-29",
+      "claim": "UnitedHealthOne brochure 52002-G-1026, pages 5–7 and 13, lists Florida form HPG3-CSTM-GRI-09. Guard 4000, 5000 and 6000 pay $4,000, $5,000 and $6,000, respectively, for the first covered inpatient day, limited to one day per person per calendar year. Each pays $100 per covered inpatient day for up to 31 days per person per calendar year. Only injury confinement qualifies for the later increase to $200 per day under the calendar-year rule. Confirm ZIP-code availability, premium and underwriting with the carrier. The issued policy controls.",
+      "sourceUrl": "https://www.uhone.com/shop/api/supplysystem/file?FileName=52002-G202610.pdf",
+      "accessDate": "2026-11-29",
       "applicableYear": 2026,
       "state": "Florida",
       "productLine": "Fixed Indemnity",
@@ -332,25 +347,47 @@
         "health-protector-guard/index.html",
         "health-protector-guard/guard-4000/index.html",
         "health-protector-guard/guard-5000/index.html",
-        "health-protector-guard/guard-6000/index.html"
+        "health-protector-guard/guard-6000/index.html",
+        "health-protector-guard/review/index.html",
+        "blog/health-protector-guard-choice-1-choice-3-value-review.html",
+        "blog/non-income-based-health-insurance-florida.html",
+        "blog/premier-advantage-fixed-indemnity-vs-health-protector-guard-florida.html"
       ],
       "candidateEvidence": [
         {
           "page": "health-protector-guard/guard-4000/index.html",
           "fingerprints": [
-            "5134073fabd9962e6d2675fc6119d8059c0908c461016cfac6c8e1b8718b908d"
+            "a466421e1475323d6d23a97b259f3469586ccbbf3938d75a324a1700622c7217",
+            "71cbf978c1ff456357f487a01ce5e8fe5d7328e185742f74c17c10b037cfe844",
+            "a582b693081afab02adc5e583894dc4abc9eaa1fd34d9a9b7697bc778d99c8d4"
           ]
         },
         {
           "page": "health-protector-guard/guard-5000/index.html",
           "fingerprints": [
-            "c32cf9a3d3d3332e6a551abebbe683208909124c748717deedc6cd2a83998ce7"
+            "210d58e75909fdc3647cd1598ade33ec824ce911f96625af63ef2b62a210c9b1",
+            "71cbf978c1ff456357f487a01ce5e8fe5d7328e185742f74c17c10b037cfe844",
+            "a582b693081afab02adc5e583894dc4abc9eaa1fd34d9a9b7697bc778d99c8d4"
           ]
         },
         {
           "page": "health-protector-guard/guard-6000/index.html",
           "fingerprints": [
-            "16c30a2cdcc2a09adadd44b6b4ef1055f46f6d865b3887b71b6aa62f91b3e72c"
+            "212f1be314b423d4e58d10de43a78e66892bad17984e25391c1eac6cc16ac52f",
+            "71cbf978c1ff456357f487a01ce5e8fe5d7328e185742f74c17c10b037cfe844",
+            "a582b693081afab02adc5e583894dc4abc9eaa1fd34d9a9b7697bc778d99c8d4"
+          ]
+        },
+        {
+          "page": "health-protector-guard/index.html",
+          "fingerprints": [
+            "f96a82a1c4707ee3dc221c98d4cbcc936822f59267631330cd833d3fdb575f6e"
+          ]
+        },
+        {
+          "page": "health-protector-guard/review/index.html",
+          "fingerprints": [
+            "d1c8315fe1352064289c6130b1582bf56dc1630d59cea03429e2e3bd0539cfdd"
           ]
         }
       ]
