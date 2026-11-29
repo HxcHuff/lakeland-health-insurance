@@ -369,7 +369,6 @@
 # Explicit blocks for tracked repo tooling and unreferenced assets (Netlify only
 # honors a trailing splat, so the extension patterns above may not match).
 /.gitignore /404.html 404!
-/.netlifyignore /404.html 404!
 /package.json /404.html 404!
 /package-lock.json /404.html 404!
 /icons/README.md /404.html 404!

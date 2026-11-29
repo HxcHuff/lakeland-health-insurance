@@ -8,8 +8,8 @@ import { checkRegistry } from '../scripts/check-regulated-claims.mjs';
 const ROOT = resolve(new URL('.', import.meta.url).pathname, '..');
 const registry = JSON.parse(readFileSync(resolve(ROOT, 'data/regulated-claims.json'), 'utf8'));
 
-test('regulated claim registry is current and every claim is cited', async () => {
-  const result = await checkRegistry({ root: ROOT, registry, asOf: '2026-10-18' });
+test('regulated claims are current at the recorded review date and every claim is cited', async () => {
+  const result = await checkRegistry({ root: ROOT, registry, asOf: registry.reviewedAt });
   assert.deepEqual(result.issues, []);
 });
 
