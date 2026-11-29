@@ -347,7 +347,7 @@
       [phoneHref, 'Call Now']
     ];
     const header = document.createElement('header');
-    const headerLicenseTag = isMultiStateFooterPage(pathname)
+    const headerLicenseTag = isMultiStateFooterPage(currentPathname())
       ? 'Licensed in 23 States · NPN #18213932'
       : 'FL #W371813';
     header.innerHTML = `

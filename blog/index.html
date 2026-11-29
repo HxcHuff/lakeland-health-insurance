@@ -624,6 +624,57 @@
             line-height: 1.5;
         }
 
+        .related-guides {
+            font-size: 0.9rem;
+            margin-top: 1.25rem;
+        }
+
+        #featured-under65-heading,
+        #coverage-situation-guides-heading,
+        #article-library {
+            scroll-margin-top: calc(var(--lhi-site-header-height, 108px) + 20px);
+        }
+
+        .guide-directory {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 0 1.25rem;
+        }
+
+        .guide-directory > summary {
+            color: var(--navy);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            min-height: 48px;
+            padding: 1.1rem 0;
+        }
+
+        .guide-directory > summary span {
+            color: var(--gray-600);
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-top: 0.25rem;
+            padding-left: 1.15rem;
+        }
+
+        .guide-directory[open] {
+            padding-bottom: 1.25rem;
+        }
+
+        .guide-directory > summary:focus-visible,
+        #article-library-heading:focus-visible,
+        .featured-card:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 4px;
+        }
+
+        .state-directory {
+            margin-bottom: 1.5rem;
+        }
+
         .article-library {
             border-top: 1px solid var(--gray-200);
             padding-top: 2.5rem;
@@ -2308,6 +2359,57 @@ header .cta-button {
     <section class="blog-content">
         <div class="container">
             <div class="blog-container">
+                <section class="featured-under65" id="coverage-situation-guides" aria-labelledby="coverage-situation-guides-heading">
+                    <div class="featured-heading">
+                        <div class="season-kicker">Start with your situation</div>
+                        <h2 id="coverage-situation-guides-heading">Find the guide for your next coverage decision</h2>
+                        <p>Start with the change you are facing, then review the details that affect your next step. For more local questions, visit <a href="/local-health-insurance-answers/">local health insurance answers</a>. To compare ACA, direct, short-term, and supplemental coverage, use <a href="/private-medical-insurance/">private medical insurance options</a>.</p>
+                    </div>
+                    <div class="featured-grid">
+                        <a href="/aca-health-insurance-lakeland-fl/" class="featured-card">
+                            <span>Individual and family</span>
+                            <h3>Compare ACA Marketplace coverage</h3>
+                            <p>Review household details, projected income, doctors, prescriptions, costs, and enrollment timing.</p>
+                        </a>
+                        <a href="/losing-coverage/" class="featured-card">
+                            <span>Job or coverage change</span>
+                            <h3>Losing health coverage</h3>
+                            <p>Start with your coverage end date and compare COBRA, Marketplace coverage, and other available options.</p>
+                        </a>
+                        <a href="/blog/self-employed-1099-aca-polk-county-2027.html" class="featured-card">
+                            <span>Business owners and 1099</span>
+                            <h3>Self-employed coverage for 2027</h3>
+                            <p>Review income estimates, household details, doctors, and prescriptions before comparing plans.</p>
+                        </a>
+                        <a href="/retiring-before-65-florida/" class="featured-card">
+                            <span>Before Medicare</span>
+                            <h3>Retiring before 65</h3>
+                            <p>Plan around the end of employer coverage, household income, care needs, and yearly costs.</p>
+                        </a>
+                        <a href="/turning-26/" class="featured-card">
+                            <span>Leaving a parent's plan</span>
+                            <h3>Turning 26</h3>
+                            <p>Check when current coverage ends and what to review about employer and Marketplace options.</p>
+                        </a>
+                        <a href="/blog/turning-65-medicare-checklist-florida.html" class="featured-card">
+                            <span>Approaching Medicare</span>
+                            <h3>Turning 65: your Medicare checklist</h3>
+                            <p>Prepare for the transition with enrollment timing, current coverage, doctors, and prescriptions in view.</p>
+                        </a>
+                        <a href="/working-past-65-medicare-lakeland-fl/" class="featured-card">
+                            <span>Work and retirement</span>
+                            <h3>Working past 65 or retiring later</h3>
+                            <p>Review how job-based coverage and your retirement date affect the questions to ask about Medicare.</p>
+                        </a>
+                        <a href="/provider-prescription-check/" class="featured-card">
+                            <span>Before choosing a plan</span>
+                            <h3>Check doctors and prescriptions</h3>
+                            <p>Use the exact plan ID, year, provider location, drug, and pharmacy when verifying coverage.</p>
+                        </a>
+                    </div>
+                    <p class="related-guides">More for business owners: <a href="/self-employed-health-insurance/">self-employed coverage options</a> and the <a href="/blog/health-insurance-self-employed-lakeland-polk-county-2026.html">Lakeland self-employed coverage guide</a>.</p>
+                    <p class="related-guides"><a href="/get-help/?intent=individual-family">Request an individual or family coverage review</a>.</p>
+                </section>
                 <section class="priority-guides-2027" aria-labelledby="featured-under65-heading">
                     <div class="priority-guides-header">
                         <div>
@@ -2371,7 +2473,7 @@ header .cta-button {
                     </div>
                     <div class="popular-post-list" id="popular-post-list"></div>
                 </section>
-                <section class="article-library" aria-labelledby="article-library-heading">
+                <section class="article-library" id="article-library" aria-labelledby="article-library-heading">
                     <div class="library-heading">
                         <div>
                             <div class="season-kicker">Browse the library</div>
@@ -2380,14 +2482,14 @@ header .cta-button {
                         </div>
                         <a class="library-learning-link" href="/learning/">Visit the Learning Center</a>
                     </div>
-                    
+
                     <p class="library-status" id="library-status" aria-live="polite"></p>
                     <div id="filter-indicator"></div>
                     <div id="blog-featured-post" aria-label="Featured article">
                 <article class="article-card article-card--featured" data-tags="Lakeland,Local,Networks,Watson Clinic,Orlando Health,Medicare,ACA" data-featured-slug="orlando-health-watson-clinic-2027-plan">
                     <div class="article-date"><span class="featured-post-label">Featured</span> October 16, 2026</div>
                     <h2 class="article-title"><a href="/blog/orlando-health-watson-clinic-2027-plan.html">Orlando Health and Watson Clinic: News for Lakeland Patients</a></h2>
-                    <p class="article-excerpt">News not published online yet. David Huff spoke directly with the clinic in October 2026. Call or text (863) 640-3102 about your doctors and your 2027 plan.</p>
+                    <p class="article-excerpt">Review the Orlando Health and Watson Clinic guide, then verify your exact plan, provider location, and 2027 participation before making a coverage decision.</p>
                     <div class="tag-container">
                         <span class="tag" onclick="filterByTag('Lakeland')">Lakeland</span>
                         <span class="tag" onclick="filterByTag('Watson Clinic')">Watson Clinic</span>
@@ -4117,7 +4219,7 @@ header .cta-button {
 
                 <article class="article-card" data-tags="Medicare,Turning 65,Florida,Polk County">
                     <div class="article-date">July 20, 2026</div>
-                    <h2 class="article-title"><a href="/blog/turning-65-medicare-checklist-florida.html">Turning 65 in Florida: 2026 Medicare Checklist</a></h2>
+                    <h2 class="article-title"><a href="/blog/turning-65-medicare-checklist-florida.html">Turning 65 in Florida: 2027 Medicare Checklist</a></h2>
                     <p class="article-excerpt">Use this Medicare checklist to time Part A, Part B, Medicare Advantage, Supplement, Part D, doctors, prescriptions, and pharmacy checks.</p>
                     <div class="tag-container">
                         <span class="tag" onclick="filterByTag('Medicare')">Medicare</span>
@@ -4743,6 +4845,8 @@ header .cta-button {
                     </div>
                 </section>
                 <section class="featured-under65" id="network-alert-center-2027" aria-labelledby="network-alert-center-heading">
+                    <details class="guide-directory">
+                        <summary>Browse 2027 Florida hospital and provider guides <span>Polk County, Central Florida, and statewide networks</span></summary>
                     <div class="featured-heading">
                         <div class="season-kicker">2027 Open Enrollment Network Hub</div>
                         <h2 id="network-alert-center-heading">2027 Hospital &amp; Provider Network Alert Center</h2>
@@ -5027,6 +5131,7 @@ header .cta-button {
                     <div class="network-expand-wrap" id="network-expand-wrap">
                         <button type="button" class="network-expand-btn" id="network-expand-btn">Show all 31 Polk &amp; Central FL hospital guides &darr;</button>
                     </div>
+                    </details>
                 </section>
                 <section class="multi-state-isolation-wrap" id="multi-state-network-guides" aria-labelledby="multi-state-heading">
                     <div class="multi-state-subhub-bar">
@@ -5784,6 +5889,19 @@ header .cta-button {
             updateTopicButtons();
         }
 
+        function focusArticleResults() {
+            const heading = document.getElementById("article-library-heading");
+            heading.setAttribute("tabindex", "-1");
+            const header = document.querySelector("header");
+            const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+            const top = Math.max(0, window.scrollY + heading.getBoundingClientRect().top - headerBottom - 20);
+            heading.focus({ preventScroll: true });
+            window.scrollTo({
+                top: top,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+            });
+        }
+
         function setTopicFilter(topic, shouldScroll) {
             if (topic !== "all" && !topicTagMap[topic]) return;
             activeTopic = topic;
@@ -5792,10 +5910,7 @@ header .cta-button {
             document.getElementById("filter-indicator").innerHTML = "";
             updateArticleLibrary();
             if (shouldScroll) {
-                const library = document.querySelector(".article-library");
-                if (library) {
-                    library.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
+                focusArticleResults();
             }
         }
 
@@ -5862,7 +5977,7 @@ header .cta-button {
             const indicator = document.getElementById("filter-indicator");
             indicator.innerHTML = "<div class=\"filter-indicator\"><span>Showing posts tagged: <strong>" + escapeHtml(tag) + "</strong></span><button onclick=\"clearFilter()\" class=\"clear-filter-btn\">Clear Filter</button></div>";
             updateArticleLibrary();
-            document.querySelector(".article-library").scrollIntoView({ behavior: "smooth", block: "start" });
+            focusArticleResults();
         }
 
         function clearFilter() {
@@ -5871,6 +5986,7 @@ header .cta-button {
             visibleLimit = articlesPerPage;
             document.getElementById("filter-indicator").innerHTML = "";
             updateArticleLibrary();
+            focusArticleResults();
         }
 
         function toggleMenu() {
@@ -5890,7 +6006,7 @@ header .cta-button {
         document.addEventListener("DOMContentLoaded", function() {
             document.querySelectorAll("[data-topic-filter]").forEach(button => {
                 button.addEventListener("click", function() {
-                    setTopicFilter(button.getAttribute("data-topic-filter"), false);
+                    setTopicFilter(button.getAttribute("data-topic-filter"), true);
                 });
             });
 
