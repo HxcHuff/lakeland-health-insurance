@@ -39,14 +39,14 @@ test('Medicare-topic blog samples embed site-medicare-lead', () => {
   }
 });
 
-test('blog posts include static site-page-disclosures TPMO (SHIP)', () => {
+test('blog posts include the current static TPMO disclosure', () => {
   const ship =
-    /Please contact <a href="https:\/\/www\.medicare\.gov"[^>]*>www\.medicare\.gov<\/a> or 1-800-MEDICARE, or your local State Health Insurance Program \(SHIP\)/;
+    /Please contact <a href="https:\/\/www\.medicare\.gov"[^>]*>Medicare\.gov<\/a> or 1-800-MEDICARE/;
   for (const name of readdirSync(join(ROOT, 'blog'))) {
     if (!name.endsWith('.html')) continue;
     const html = readFileSync(join(ROOT, 'blog', name), 'utf8');
     assert.match(html, /class="site-page-disclosures"/, `blog/${name} missing static TPMO`);
-    assert.match(html, ship, `blog/${name} missing SHIP TPMO text`);
+    assert.match(html, ship, `blog/${name} missing current TPMO text`);
     assert.match(html, /tpmo-inventory-note/, `blog/${name} missing inventory note`);
   }
 });

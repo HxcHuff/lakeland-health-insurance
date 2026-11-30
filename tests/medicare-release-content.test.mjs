@@ -138,12 +138,12 @@ test('TPMO is in the sitewide footer template and bottom disclosure blocks', () 
   const coverageCenter = source('coverage-center/index.html');
 
   assert.match(footer, /class="footer-tpmo"/);
-  assert.ok(footer.includes(FOOTER_TPMO_PLAIN), 'sitewide footer keeps the linked 10/74 SHIP TPMO text');
+  assert.ok(footer.includes(FOOTER_TPMO_PLAIN), 'sitewide footer keeps the linked 10/74 TPMO text');
   assert.ok(footer.includes(TPMO_INVENTORY), 'footer template keeps 10/74 inventory counts');
   assert.ok(footer.includes(TPMO_MEDICARE_LINK), 'footer template links www.medicare.gov');
   assert.doesNotMatch(footer, /createElement\('a'\);\s*messenger/);
   assert.match(getHelp, /class="site-page-disclosures"/);
-  assert.match(getHelp, TPMO_HTML_REGEX, 'Get Help shows the SHIP TPMO text in the bottom block');
+  assert.match(getHelp, TPMO_HTML_REGEX, 'Get Help shows the current TPMO text in the bottom block');
   assert.match(getHelp, /Start my request/);
   assert.match(getHelp, /Call \(863\) 640-3102/);
   assert.match(getHelp, /href="tel:\+18636403102"/);

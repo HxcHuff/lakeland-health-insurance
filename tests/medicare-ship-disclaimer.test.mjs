@@ -117,7 +117,7 @@ function loadChrome() {
 }
 
 
-test('Medicare hubs, landers, and Medicare blogs reuse the approved SHIP TPMO sentence', () => {
+test('Medicare hubs, landers, and Medicare blogs reuse the current TPMO sentence', () => {
   for (const rel of MEDICARE_SHIP_PAGES) {
     if (rel.startsWith('blog/')) continue;
     const html = source(rel);
@@ -127,7 +127,7 @@ test('Medicare hubs, landers, and Medicare blogs reuse the approved SHIP TPMO se
   }
 });
 
-test('homepage keeps SHIP TPMO in static bottom disclosures and sticky bar stays CTA-only', () => {
+test('homepage keeps the current TPMO disclaimer in static bottom disclosures and sticky bar stays CTA-only', () => {
   const html = source('index.html');
   const disclosures = html.match(/class="site-page-disclosures"[\s\S]*?<\/section>/);
   assert.ok(disclosures, 'homepage exposes a bottom disclosure block');
@@ -149,7 +149,7 @@ test('Get Help keeps Medicare TPMO in the bottom disclosure block', () => {
   assert.doesNotMatch(html, /class="tpmo-cta-disclaimer"/, 'get-help removes inline tpmo-cta-disclaimer class');
 });
 
-test('non-Medicare TPMO pages use the approved 10/74 SHIP sentence', () => {
+test('non-Medicare TPMO pages use the approved local 10/74 sentence', () => {
   for (const rel of NON_MEDICARE_PAGES) {
     assertApprovedStaticTpmo(source(rel), rel);
   }
@@ -187,7 +187,7 @@ test('shared chrome uses SHIP on Medicare and compliance HOLD paths', () => {
   );
 });
 
-test('every static page mentioning Medicare includes the approved SHIP TPMO sentence', () => {
+test('every static page mentioning Medicare includes the current TPMO sentence', () => {
   const chrome = loadChrome();
   const skip = new Set([...NON_MEDICARE_PAGES, ...FOOTER_INJECTED_SHIP_TPMO]);
   for (const rel of walkHtml()) {
@@ -199,12 +199,12 @@ test('every static page mentioning Medicare includes the approved SHIP TPMO sent
   }
 });
 
-test('SHIP wording never uses the rejected Assistance Program name', () => {
+test('standardized disclaimers omit the superseded SHIP referral', () => {
   for (const rel of walkHtml()) {
     assert.doesNotMatch(
       source(rel),
-      /State Health Insurance Assistance Program \(SHIP\)/,
-      `${rel} must not use Assistance Program SHIP wording`
+      /1-800-MEDICARE, or your local State Health Insurance (?:Assistance )?Program \(SHIP\) to get information/i,
+      `${rel} must use the current standardized TPMO referral`
     );
   }
 });

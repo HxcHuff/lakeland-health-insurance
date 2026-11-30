@@ -23,9 +23,9 @@ const SKIP_DIRS = new Set([
 ]);
 
 const TPMO_OLD =
-  'We do not offer every plan available in your area. Currently we represent 10 organizations which offer 74 products in your area. Please contact www.medicare.gov or 1-800-MEDICARE, or your local State Health Insurance Program (SHIP) to get information on all of your options.';
+  'We do not offer every plan available in your area. Currently we represent 10 organizations which offer 74 products in your area. Please contact <a href="https://www.medicare.gov" target="_blank" rel="noopener noreferrer">Medicare.gov</a> or 1-800-MEDICARE to get information on all of your options.';
 const TPMO_SHIP =
-  'We do not offer every plan available in your area. Currently we represent 10 organizations which offer 74 products in your area. Please contact www.medicare.gov or 1-800-MEDICARE, or your local State Health Insurance Program (SHIP) to get information on all of your options.';
+  'We do not offer every plan available in your area. Currently we represent 10 organizations which offer 74 products in your area. Please contact <a href="https://www.medicare.gov" target="_blank" rel="noopener noreferrer">Medicare.gov</a> or 1-800-MEDICARE to get information on all of your options.';
 const INVENTORY_NOTE =
   'Company inventory note: The counts above reflect the licensed company inventory for the 2027 plan year in the Lakeland/Polk County service area, confirmed for ZIP 33812, as of October 1, 2026. They are not CMS counts or statewide Florida totals. Counts and available products vary by ZIP code, service area, plan year, and current company authorization. Confirm the ZIP code and current approved platform inventory before relying on these figures. Plan availability, benefits, networks, formularies, pharmacies, and costs are subject to the applicable plan documents and service area.';
 
@@ -179,7 +179,7 @@ function processFile(rel) {
     const tpmoText = before.includes(TPMO_SHIP) || pageUsesShipTpmo(rel, before) ? TPMO_SHIP : TPMO_OLD;
     const block = `
 <section class="site-page-disclosures site-page-disclosures--tpmo" aria-label="Legal and compliance disclaimers">
-      <p class="tpmo-standard-disclaimer">${tpmoText}</p>
+      <p class="tpmo-standard-disclaimer"><strong>Local inventory for ZIP 33812, recorded October 1, 2026.</strong><br>${tpmoText}</p>
       <p class="tpmo-inventory-note">${INVENTORY_NOTE}</p>
 </section>
 `;
