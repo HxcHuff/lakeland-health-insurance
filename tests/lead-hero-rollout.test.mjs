@@ -59,7 +59,7 @@ test('every site-medicare-lead page includes the Medicare hub bottom TPMO block'
   for (const rel of walkHtml()) {
     const html = readFileSync(resolve(ROOT, rel), 'utf8');
     if (!html.includes('name="site-medicare-lead"')) continue;
-    assert.match(html, TPMO_HTML_REGEX, `${rel} includes the approved SHIP TPMO sentence`);
+    assert.match(html, TPMO_HTML_REGEX, `${rel} includes the current TPMO sentence`);
     assert.ok(html.includes(TPMO_INVENTORY), `${rel} keeps 10/74 inventory wording`);
     const disclosures = html.match(/class="site-page-disclosures"[\s\S]*?<\/section>/g) || [];
     assert.equal(disclosures.length, 1, `${rel} keeps one bottom site-page-disclosures block`);

@@ -13,8 +13,8 @@
   const phoneDisplay = callTrackingPhone.display;
   const phoneHref = callTrackingPhone.href;
   const messengerHref = 'https://m.me/1068037236387352';
-  const tpmoDisclaimer = 'We do not offer every plan available in your area. Currently we represent 10 organizations which offer 74 products in your area. Please contact <a href="https://www.medicare.gov" target="_blank" rel="noopener noreferrer">www.medicare.gov</a> or 1-800-MEDICARE, or your local State Health Insurance Program (SHIP) to get information on all of your options.';
-  const medicareShipDisclaimer = 'We do not offer every plan available in your area. Currently we represent 10 organizations which offer 74 products in your area. Please contact <a href="https://www.medicare.gov" target="_blank" rel="noopener noreferrer">www.medicare.gov</a> or 1-800-MEDICARE, or your local State Health Insurance Program (SHIP) to get information on all of your options.';
+  const tpmoDisclaimer = 'We do not offer every plan available in your area. Currently we represent 10 organizations which offer 74 products in your area. Please contact <a href="https://www.medicare.gov" target="_blank" rel="noopener noreferrer">Medicare.gov</a> or 1-800-MEDICARE to get information on all of your options.';
+  const medicareShipDisclaimer = tpmoDisclaimer;
   const healthSherpaHref = 'https://www.healthsherpa.com/?_agent_id=david-huff-ngdu8q';
   const BANNER_ID = 'lhi-seasonal-banner';
   const SEASONAL_BANNER_TIMEZONE = 'America/New_York';
@@ -444,8 +444,8 @@
           </div>
         </div>
         ${shouldShowTpmoDisclaimer(pathname) && !skipFooterTpmo ? `<div class="footer-tpmo" role="note">
-          <p class="tpmo-standard-disclaimer">${shouldUseShipDisclaimer(pathname) ? medicareShipDisclaimer : tpmoDisclaimer}</p>
-          <p class="tpmo-inventory-note">Company inventory note: The counts above reflect the licensed company inventory for the 2027 plan year in the Lakeland/Polk County service area, confirmed for ZIP 33812, as of October 1, 2026. They are not CMS counts or statewide Florida totals. Counts and available products vary by ZIP code, service area, plan year, and current company authorization. Confirm the ZIP code and current approved platform inventory before relying on these figures. Plan availability, benefits, networks, formularies, pharmacies, and costs are subject to the applicable plan documents and service area.</p>
+          <p class="tpmo-standard-disclaimer"><strong>Local inventory for ZIP 33812, recorded October 1, 2026.</strong><br>${shouldUseShipDisclaimer(pathname) ? medicareShipDisclaimer : tpmoDisclaimer}</p>
+          <p class="tpmo-inventory-note">Company inventory note: The counts above apply only to the licensed company inventory recorded for ZIP 33812 on October 1, 2026, for the 2027 plan year. They are not CMS counts or statewide Florida totals. Counts and available products vary by ZIP code, service area, plan year, and current company authorization. Confirm the ZIP code and current approved platform inventory before relying on these figures. Plan availability, benefits, networks, formularies, pharmacies, and costs are subject to the applicable plan documents and service area.</p>
         </div>` : ''}
         <div class="footer-bottom">
           <p>&copy; <span data-current-year></span> Lakeland Health Insurance. ${isMultiStateFooterPage(pathname) ? 'Lakeland-based licensed health insurance assistance across 23 licensed states.' : 'Lakeland-based health insurance assistance for Florida residents.'}</p>

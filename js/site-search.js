@@ -953,9 +953,9 @@ const siteSearchIndex = [
     tags: ["Lakeland","Polk County","Florida","Medicare","2027","Doctors and Networks","Provider Check"]
   },
   {
-    title: "Ever Wanted Medigap Plan G? If Your Plan Is Ending, You Have Guaranteed Issue",
+    title: "When a Medicare Advantage plan ends in Florida: Can you buy Medigap Plan G?",
     url: "/blog/switch-to-medigap-plan-g-non-renewal.html",
-    excerpt: "If your Medicare Advantage plan is non-renewing for 2027 in Polk County, federal rules grant a 63-day Guaranteed Issue right to buy Medicare Supplement Plan G without health questions.",
+    excerpt: "If your plan is leaving Polk County, your Medicare eligibility date and the reason coverage ends determine which Medigap policies you can buy with guaranteed issue.",
     tags: ["Lakeland","Polk County","Florida","Medicare","2027","Medigap","Plan G","Guaranteed Issue"]
   },
   {
