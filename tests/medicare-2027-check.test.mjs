@@ -325,3 +325,52 @@ test('medicare-2027-check H1 offset and gold submit styles at 390x844', async ()
     await new Promise((resolvePromise) => server.close(() => resolvePromise()));
   }
 });
+
+test('only the exact High-QR 03 landing URL shows the Facebook line and reference', async () => {
+  const browser = await chromium.launch({ executablePath: CHROME_PATH, headless: true });
+  try {
+    const page = await browser.newPage();
+    let accepted;
+    await page.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== 'http://localhost') {
+        await route.abort();
+      } else if (url.pathname === '/api/lead') {
+        accepted = route.request().postDataJSON();
+        await route.fulfill({ json: { ok: true, forms: true, event_id: 'lhi_test_event_003' } });
+      } else if (/^\/js\/[a-z0-9-]+\.js$/.test(url.pathname)) {
+        await route.fulfill({ contentType: 'application/javascript', body: readFileSync(join(ROOT, url.pathname)) });
+      } else if (url.pathname === '/medicare-2027-check/') {
+        await route.fulfill({ contentType: 'text/html', body: HTML });
+      } else {
+        await route.abort();
+      }
+    });
+    const base = 'http://localhost/medicare-2027-check/';
+    const tags = '?utm_source=fb&utm_medium=paid_social&utm_campaign=lhi_2027_ma_feed_hqr&utm_content=hqr03_ma_polk_sunset_2027';
+    for (const search of ['', tags.replace('hqr03', 'hqr07'), tags + '&utm_content=another', tags]) {
+      await page.goto(base + search);
+      const selected = search === tags;
+      const number = selected ? '+18633426300' : '+18636403102';
+      await page.locator('.m27-header-tel[href="tel:' + number + '"]').waitFor();
+      const calls = await page.locator('a[href^="tel:"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
+      assert.ok(calls.length >= 3);
+      assert.deepEqual([...new Set(calls)], ['tel:' + number]);
+      assert.equal(await page.locator('#highQrCallReference').isVisible(), selected);
+      assert.equal((await page.locator('.m27-sms-btn').getAttribute('href')).startsWith('sms:' + number + '?body=' + (selected ? 'HQR03%20' : 'Hi')), true);
+    }
+    await page.fill('#medicare2027Name', 'Example Caller');
+    await page.fill('#medicare2027Phone', '2025550101');
+    await page.fill('#medicare2027Zip', '33805');
+    await page.check('input[name="consent_request"]');
+    await page.check('input[name="consent_call"]');
+    await page.click('.cta-button.m27-submit');
+    await page.locator('.m27-thanks a[href="tel:+18633426300"]').waitFor({ timeout: 10000 });
+    assert.equal(accepted.utm_content, 'hqr03_ma_polk_sunset_2027');
+    assert.equal(accepted.utm_campaign, 'lhi_2027_ma_feed_hqr');
+    assert.equal(accepted.utm_source, 'fb');
+    assert.equal(accepted.utm_medium, 'paid_social');
+  } finally {
+    await browser.close();
+  }
+});
