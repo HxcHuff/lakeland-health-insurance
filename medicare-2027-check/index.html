@@ -311,6 +311,7 @@
 
     <div class="m27-direct-actions" aria-label="Direct contact options">
       <p class="m27-direct-label">Prefer not to fill out a form? Tap to text or call David directly:</p>
+      <p id="highQrCallReference" hidden>When you call, mention reference HQR03 so David can match your review request.</p>
       <div class="m27-direct-buttons">
         <a class="m27-sms-btn" href="sms:+18636403102?body=Hi%20David%2C%20can%20you%20check%20if%20my%20doctors%20are%20in-network%20for%202027%3F" data-lhi-sms-cta="medicare_2027_check_sms" data-analytics-label="medicare_2027_check_sms">Text David My Doctor's Name</a>
         <a class="m27-call-btn" href="tel:+18636403102">Call (863) 640-3102</a>
@@ -372,6 +373,54 @@
     </section>
   </main>
 
+  <script>
+    (function () {
+      var query = new URLSearchParams(window.location.search);
+      var expected = {
+        utm_source: 'fb', utm_medium: 'paid_social',
+        utm_campaign: 'lhi_2027_ma_feed_hqr', utm_content: 'hqr03_ma_polk_sunset_2027'
+      };
+      if (!Object.keys(expected).every(function (key) {
+        var values = query.getAll(key);
+        return values.length === 1 && values[0] === expected[key];
+      })) return;
+
+      document.getElementById('highQrCallReference').hidden = false;
+      var contacts = 'a[href="tel:+18636403102"],a[href^="sms:+18636403102?"]';
+      function routeLink(link) {
+        var href = link.getAttribute('href');
+        if (href.indexOf('tel:') === 0) {
+          link.href = 'tel:+18633426300';
+          var label = link.querySelector('strong') || link;
+          label.textContent = label.textContent.replace('(863) 640-3102', '(863) 342-6300');
+        } else {
+          var params = new URLSearchParams(href.slice(href.indexOf('?') + 1));
+          link.href = 'sms:+18633426300?body=' + encodeURIComponent('HQR03 ' + (params.get('body') || ''));
+        }
+        if (link.hasAttribute('aria-label')) {
+          link.setAttribute('aria-label', link.getAttribute('aria-label').replace('(863) 640-3102', '(863) 342-6300'));
+        }
+      }
+      function routeContacts(root) {
+        if (root.nodeType !== 1) return;
+        if (root.matches(contacts)) routeLink(root);
+        root.querySelectorAll(contacts).forEach(routeLink);
+      }
+      // Let the shared mobile dock initialize from the original SMS link first.
+      document.addEventListener('DOMContentLoaded', function () {
+        window.setTimeout(function () {
+          routeContacts(document.body);
+          // Covers the acceptance receipt, ZIP-specific SMS copy and newly mounted links.
+          new MutationObserver(function (changes) {
+            changes.forEach(function (change) {
+              if (change.type === 'attributes') routeContacts(change.target);
+              else change.addedNodes.forEach(routeContacts);
+            });
+          }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+        }, 0);
+      });
+    })();
+  </script>
   <script defer src="/js/site-phone.js?v=20261015-v6merge2"></script>
   <script src="/js/get-help-intake.js?v=20261112-audit-release-v1" defer></script>
   <script src="/js/funnel.js?v=20261112-audit-release-v1" defer></script>
