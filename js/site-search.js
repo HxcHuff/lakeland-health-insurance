@@ -2737,6 +2737,148 @@ const siteSearchIndex = [
     excerpt: "Why are 2027 employer health insurance renewals jumping so sharply? See the 5 cost drivers (GLP-1s, hospital fees, stop-loss) & ICHRA / 10.22% solutions.",
     tags: ["Employer Coverage Increasing", "Why Health Insurance Going Up", "Small Business Renewal", "GLP-1 Costs", "ICHRA", "10.22%"]
   },
+  {
+    "title": "Aetna Exiting Maryland Medicare (2027): SEP & Doctor Guide",
+    "url": "/blog/aetna-exiting-maryland-medicare-advantage-2027.html",
+    "excerpt": "Aetna exits Maryland individual Medicare Advantage statewide Dec 31, 2026. Check CareFirst & Johns Hopkins 2027 plans, Dec 8-Feb 28 SEP & 63-day Medigap GI.",
+    "tags": [
+      "Maryland",
+      "Medicare Advantage",
+      "Aetna",
+      "Plan Exit",
+      "Medigap GI",
+      "2027"
+    ]
+  },
+  {
+    "title": "Alabama Medicare Advantage Changes (2027): Plan & Hospital",
+    "url": "/blog/alabama-medicare-advantage-changes-2027.html",
+    "excerpt": "Alabama shifts to 113 Medicare Advantage options in 2027 as BCBSAL, Viva, Humana & UHC update networks. Check UAB, Huntsville Hospital, SEP & Medigap GI.",
+    "tags": [
+      "Alabama",
+      "Medicare Advantage",
+      "BCBSAL",
+      "Viva Health",
+      "Plan Exit",
+      "2027"
+    ]
+  },
+  {
+    "title": "BCBS Oklahoma Medicare Exit (2027): 58-County & SEP Guide",
+    "url": "/blog/bcbsok-oklahoma-medicare-advantage-exit-healthspring-2027.html",
+    "excerpt": "BCBS Oklahoma shrinks individual Medicare Advantage from 58 counties to 6 for 2027. Check HealthSpring HMO transfers, Dec 8-Feb 28 SEP & 63-day Medigap GI.",
+    "tags": [
+      "Oklahoma",
+      "Medicare Advantage",
+      "BCBS Oklahoma",
+      "HealthSpring",
+      "Plan Exit",
+      "2027"
+    ]
+  },
+  {
+    "title": "Louisiana Medicare Advantage Exits (2027): Parish & SEP",
+    "url": "/blog/louisiana-medicare-advantage-plan-exits-2027.html",
+    "excerpt": "Select Peoples Health, BCBSLA Giveback, Humana & UHC Medicare Advantage plans exit Louisiana parishes Dec 31, 2026. Check Ochsner, LCMC, SEP & Medigap GI.",
+    "tags": [
+      "Louisiana",
+      "Medicare Advantage",
+      "Peoples Health",
+      "BCBSLA",
+      "Plan Exit",
+      "2027"
+    ]
+  },
+  {
+    "title": "Medica & BCBSNE Nebraska Medicare Exits (2027): SEP Guide",
+    "url": "/blog/medica-bcbsne-nebraska-medicare-advantage-exits-2027.html",
+    "excerpt": "Medica ends all Medicare Advantage PPO plans in 8 Eastern Nebraska counties Dec 31, 2026 alongside BCBSNE cuts. Check Dec 8-Feb 28 SEP & 63-day Medigap GI.",
+    "tags": [
+      "Nebraska",
+      "Medicare Advantage",
+      "Medica",
+      "BCBSNE",
+      "Plan Exit",
+      "2027"
+    ]
+  },
+  {
+    "title": "Michigan Medicare Advantage Exits (2027): 55 Plans & SEP",
+    "url": "/blog/michigan-medicare-advantage-plan-exits-2027.html",
+    "excerpt": "Roughly 55 Michigan Medicare Advantage plans exit counties or retire for 2027, including Priority Health & national trims. Check Corewell, Henry Ford & SEP.",
+    "tags": [
+      "Michigan",
+      "Medicare Advantage",
+      "Priority Health",
+      "Plan Exit",
+      "2027"
+    ]
+  },
+  {
+    "title": "Patrius Health Exiting MS Medicare (2027): 26-County Guide",
+    "url": "/blog/patrius-health-mississippi-medicare-advantage-exit-2027.html",
+    "excerpt": "Patrius Health (BCBS MS & BCBS AL JV) exits all 26 Mississippi counties Dec 31, 2026. Check your Dec 8-Feb 28 SEP, 63-day Medigap GI & MS hospital plans.",
+    "tags": [
+      "Mississippi",
+      "Medicare Advantage",
+      "Patrius Health",
+      "Plan Exit",
+      "2027"
+    ]
+  },
+  {
+    "title": "TriTerm Medical Insurance (2027): 3-Year Non-ACA & STM Guide",
+    "url": "/blog/triterm-medical-insurance-guide-2027.html",
+    "excerpt": "Compare 2027 TriTerm Medical vs. Short-Term Medical and ACA plans: 12-month pre-existing rule, UHC Choice network, and supplemental cash pairing.",
+    "tags": [
+      "TriTerm Medical",
+      "Short-Term Medical",
+      "Underwritten",
+      "Supplemental",
+      "UHC Choice",
+      "2027"
+    ]
+  },
+  {
+    "title": "TriTerm Medical Underwriting, Health Questions & States (2027)",
+    "url": "/blog/triterm-medical-underwriting-states-2027.html",
+    "excerpt": "How TriTerm Medical underwriting works in 2027: 5-year health lookback, 12-month pre-existing rule, FACT membership, state rules, and guaranteed-issue backups.",
+    "tags": [
+      "TriTerm Medical",
+      "Underwriting",
+      "Pre-Existing Conditions",
+      "FACT",
+      "State Availability",
+      "2027"
+    ]
+  },
+  {
+    "title": "Self-Employed 3-Layer Health Stack (2027): TriTerm + Indemnity",
+    "url": "/blog/self-employed-3-layer-health-coverage-stack-2027.html",
+    "excerpt": "How self-employed 1099 earners and early retirees above the 400% FPL cliff pair TriTerm Medical or ACA with Fixed Indemnity cash benefits and Dental/Vision in 2027.",
+    "tags": [
+      "Self-Employed",
+      "1099",
+      "TriTerm Medical",
+      "Fixed Indemnity",
+      "Dental",
+      "Vision",
+      "2027"
+    ]
+  },
+  {
+    "title": "Hospital Indemnity for High-Deductible Plans (2027 Comparison)",
+    "url": "/blog/hospital-indemnity-high-deductible-plan-guide-2027.html",
+    "excerpt": "Compare 2027 Hospital Indemnity plans to help offset a $12,000 ACA OOP max or TriTerm deductible: HospitalWise vs. Hospital SafeGuard GI (no underwriting) vs. HPG.",
+    "tags": [
+      "Hospital Indemnity",
+      "HospitalWise",
+      "Hospital SafeGuard GI",
+      "Health ProtectorGuard",
+      "High Deductible",
+      "2027"
+    ]
+  }
 ];
 
 // Search functionality
