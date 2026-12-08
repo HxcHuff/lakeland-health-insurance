@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import test from 'node:test';
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
@@ -131,4 +131,98 @@ test('no HTML page uses absolute internal lakelandhealthinsurance.com anchor hre
     }
   }
   assert.deepEqual(absoluteLinks, [], `Absolute internal anchor links found:\n${absoluteLinks.join('\n')}`);
+});
+
+test('every indexable HTML page includes theme-color metadata', () => {
+  const missing = [];
+  for (const rel of ALL_HTML) {
+    if (SKIP_FILES.has(rel)) continue;
+    const html = readFileSync(join(ROOT, rel), 'utf8');
+    if (/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) continue;
+    if (!getMeta(html, 'name', 'theme-color')) missing.push(rel);
+  }
+  assert.deepEqual(missing, [], `Indexable pages missing <meta name="theme-color">: ${missing.join(', ')}`);
+});
+
+test('every BreadcrumbList on indexable pages includes @id', () => {
+  const missing = [];
+  for (const rel of ALL_HTML) {
+    if (SKIP_FILES.has(rel)) continue;
+    const html = readFileSync(join(ROOT, rel), 'utf8');
+    if (/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) continue;
+    for (const match of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      let parsed;
+      try {
+        parsed = JSON.parse(match[1]);
+      } catch {
+        continue;
+      }
+      const items = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+      for (const item of items) {
+        if (item?.['@type'] === 'BreadcrumbList' && !item['@id']) missing.push(rel);
+        if (item?.breadcrumb?.['@type'] === 'BreadcrumbList' && !item.breadcrumb['@id']) missing.push(rel);
+      }
+    }
+  }
+  assert.deepEqual(missing, [], `BreadcrumbList missing @id: ${missing.join(', ')}`);
+});
+
+test('every BlogPosting and Article image property is a non-array https URL when defined', () => {
+  const invalid = [];
+  for (const rel of ALL_HTML) {
+    if (SKIP_FILES.has(rel)) continue;
+    const html = readFileSync(join(ROOT, rel), 'utf8');
+    if (/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) continue;
+    for (const match of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      let parsed;
+      try {
+        parsed = JSON.parse(match[1]);
+      } catch {
+        continue;
+      }
+      const items = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+      for (const item of items) {
+        if ((item?.['@type'] === 'BlogPosting' || item?.['@type'] === 'Article') && item.image !== undefined) {
+          const isStringUrl = typeof item.image === 'string' && item.image.startsWith('https://');
+          const isImageObj = item.image && !Array.isArray(item.image) && typeof item.image === 'object' && typeof item.image.url === 'string' && item.image.url.startsWith('https://');
+          if (!isStringUrl && !isImageObj) {
+            invalid.push(`${rel} (${Array.isArray(item.image) ? 'array' : typeof item.image})`);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(invalid, [], `Invalid BlogPosting/Article image fields: ${invalid.join(', ')}`);
+});
+
+test('every indexable non-home page has at least 3 distinct inbound internal HTML links', () => {
+  const origin = 'https://lakelandhealthinsurance.com';
+  const canonToRel = new Map(ALL_HTML.map((rel) => [relToCanonicalPath(rel), rel]));
+  const inbound = new Map(ALL_HTML.map((rel) => [rel, new Set()]));
+  for (const rel of ALL_HTML) {
+    const html = readFileSync(join(ROOT, rel), 'utf8');
+    const baseDir = '/' + dirname(rel).replace(/^\.$/, '');
+    const baseUrl = origin + (baseDir.endsWith('/') ? baseDir : `${baseDir}/`);
+    for (const match of html.matchAll(/<a\s+[^>]*href=["']([^"']+)["']/gi)) {
+      const href = match[1].trim();
+      if (!href || /^(mailto:|tel:|javascript:|sms:|data:|#)/i.test(href) || /^https?:\/\//i.test(href)) continue;
+      let pathname;
+      try {
+        pathname = decodeURI(new URL(href, baseUrl).pathname);
+      } catch {
+        continue;
+      }
+      const target = canonToRel.get(pathname) || canonToRel.get(`${pathname}/`) || canonToRel.get(`${pathname}.html`);
+      if (target && target !== rel) inbound.get(target).add(rel);
+    }
+  }
+  const lowInbound = [];
+  for (const rel of ALL_HTML) {
+    if (SKIP_FILES.has(rel) || rel === 'index.html') continue;
+    const html = readFileSync(join(ROOT, rel), 'utf8');
+    if (/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) continue;
+    const count = inbound.get(rel).size;
+    if (count < 3) lowInbound.push(`${rel} (${count})`);
+  }
+  assert.deepEqual(lowInbound, [], `Indexable pages with fewer than 3 inbound links: ${lowInbound.join(', ')}`);
 });
