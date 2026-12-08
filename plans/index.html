@@ -29,6 +29,19 @@
     .coverage-choice-card { display: flex; flex-direction: column; }
     .coverage-choice-card:last-child { grid-column: 1 / -1; }
     .coverage-choice-card .btn { align-self: flex-start; margin-top: auto; }
+    #individual-family { scroll-margin-top: calc(var(--lhi-site-header-height, 108px) + 16px); }
+    .featured-guide {
+      background: #1b2a4a;
+      border-radius: 8px;
+      color: #fff;
+      display: grid;
+      gap: 4px;
+      margin: 8px 0 16px;
+      padding: 16px;
+      text-decoration: none;
+    }
+    .featured-guide span { color: #e8f0fe; font-size: 0.92rem; }
+    .featured-guide:hover strong, .featured-guide:focus-visible strong { text-decoration: underline; }
     .choice-note { background: #f8fafc; border-left: 3px solid #cbd5e1; border-radius: 6px; color: #475569; font-size: 0.92rem; margin: 0 0 18px; padding: 12px 14px; }
     .source-card { margin-top: 18px; }
     .answer-hero .lead a { color: #F6E7C1; font-weight: 700; }
@@ -197,8 +210,12 @@
     <section class="content-band">
       <div class="answer-wrap stack">
         <div class="coverage-choice-grid" aria-label="Coverage starting points">
-          <article class="answer-card coverage-choice-card">
+          <article class="answer-card coverage-choice-card" id="individual-family">
             <h2>Coverage for me or my family</h2>
+            <a class="featured-guide" href="/carriers/ambetter-aca-2026/">
+              <strong>Check Ambetter doctors and hospitals by county</strong>
+              <span>Open the Florida Ambetter guide and choose Orange, Lake, Osceola or Polk County.</span>
+            </a>
             <p>Start with ACA Marketplace guidance when you need individual or family major-medical coverage before Medicare. If the question is broader than Marketplace enrollment, compare <a href="/private-medical-insurance/">private medical insurance options</a> across ACA, direct, short-term, and supplemental coverage, or open the <a href="/coverage-center/#under-65">Coverage Center individual and family lane</a>.</p>
             <p class="choice-note">Eligibility, premium tax credits, plan availability, networks, and costs depend on the Marketplace application and current plan data.</p>
             <a class="btn primary" data-coverage-choice="individual-family" href="/aca-health-insurance-lakeland-fl/">Explore individual and family coverage</a>
