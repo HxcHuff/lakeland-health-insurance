@@ -116,7 +116,7 @@ test('medicare-2027-check trust bullets and TPMO disclosure ids', () => {
   assert.match(HTML, /id="medicareGenericTpmoDisclaimer"/);
   assert.match(HTML, /id="outOfStateMedicareNote"/);
   assert.match(HTML, /Licensed Insurance Agent #W371813/);
-  assert.match(HTML, /get-help-intake\.js\?v=20261112-audit-release-v1/);
+  assert.match(HTML, /get-help-intake\.js\?v=20261208-region/);
   assert.doesNotMatch(HTML, /\/lp\//);
 });
 
@@ -370,6 +370,70 @@ test('only the exact High-QR 03 landing URL shows the Facebook line and referenc
     assert.equal(accepted.utm_campaign, 'lhi_2027_ma_feed_hqr');
     assert.equal(accepted.utm_source, 'fb');
     assert.equal(accepted.utm_medium, 'paid_social');
+  } finally {
+    await browser.close();
+  }
+});
+
+test('paid Ohio doctor checks and Spanish intake survive campaign query cleanup', async () => {
+  const browser = await chromium.launch({ executablePath: CHROME_PATH, headless: true });
+  const origin = 'https://lakelandhealthinsurance.com';
+  try {
+    for (const width of [390, 1280]) {
+      const page = await browser.newPage({ viewport: { width, height: 844 } });
+      await page.route('**/*', async route => {
+        const url = new URL(route.request().url());
+        if (url.origin === origin && route.request().method() === 'GET') {
+          const file = join(ROOT, url.pathname, url.pathname.endsWith('/') ? 'index.html' : '');
+          if (existsSync(file) && /\.(html|js|css)$/.test(file)) {
+            const type = file.endsWith('.js') ? 'application/javascript' : file.endsWith('.css') ? 'text/css' : 'text/html';
+            return route.fulfill({ contentType: type, body: readFileSync(file) });
+          }
+        }
+        return route.abort();
+      });
+      for (const kind of ['aca', 'medicare']) {
+        const path = '/' + kind + '-2027-check/';
+        const content = kind === 'aca' ? 'kettering_ohiohealth_aca_2027' : 'kettering_dayton_ma_2027';
+        const tags = '&utm_source=fb&utm_medium=paid_social&utm_campaign=lhi_2027_t3_kettering_oh_lpv&utm_content=' + content;
+        const verifyOhio = async active => {
+          assert.equal((await page.locator('h1').innerText()).includes('Kettering'), active);
+          assert.equal((await page.locator('.m27-sms-btn').getAttribute('href')).includes('Kettering'), active);
+          assert.equal((await page.locator('.m27-trust').innerText()).includes('Ohio'), active);
+          if (kind !== 'medicare') return;
+          for (const id of ['medicareTpmoDisclaimer', 'floridaTpmoInventoryNote', 'm27-polk-network-watchouts']) {
+            assert.equal(await page.locator('#' + id).isVisible(), !active, id);
+          }
+          assert.equal(await page.locator('#medicareGenericTpmoDisclaimer').isVisible(), active);
+        };
+        await page.goto(origin + path + '?state=OH' + tags);
+        await verifyOhio(true);
+        assert.equal(new URL(page.url()).search, '');
+        await page.locator('input[name="zip_code"]:visible').fill('33805');
+        await verifyOhio(false);
+        await page.locator('input[name="zip_code"]:visible').fill('45402');
+        await verifyOhio(true);
+        await page.goto(origin + path + '?' + tags.slice(1));
+        await verifyOhio(true);
+        await page.goto(origin + path + '?utm_source=fb&utm_campaign=miami_fl');
+        await verifyOhio(false);
+        await page.goto(origin + path + '?state=FL' + tags);
+        await verifyOhio(false);
+      }
+      await page.goto(origin + '/get-help/?lang=es&intent=aca&utm_source=fb&utm_medium=paid_social');
+      assert.equal(new URL(page.url()).search, '');
+      assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+      assert.match(await page.locator('#get-help-title').innerText(), /Solicite una revisión/);
+      assert.equal(await page.locator('#leadForm [name="utm_source"]').inputValue(), 'fb');
+      assert.equal(await page.locator('#leadForm button[type="submit"]').textContent(), 'Enviar mi solicitud');
+      await page.addInitScript(() => Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' }));
+      for (const path of ['/get-help/?lang=es', '/medicare-2027-check/?state=OH', '/aca-2027-check/?state=OH']) {
+        await page.goto(origin + path);
+        assert.equal(await page.evaluate(() => typeof window.fbq), 'undefined');
+        assert.match(await page.locator('h1').innerText(), path.startsWith('/get-help/') ? /Solicite/ : /Kettering/);
+      }
+      await page.close();
+    }
   } finally {
     await browser.close();
   }

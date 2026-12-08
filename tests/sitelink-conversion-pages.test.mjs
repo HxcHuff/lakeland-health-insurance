@@ -159,7 +159,7 @@ test('every public click-to-call link uses the verified E.164 target and tracked
     }
     assert.match(
       html,
-      /\/js\/analytics\.js\?v=20261112-audit-release-v1/,
+      file.endsWith('/get-help/index.html') ? /\/js\/analytics\.js\?v=20261208-spanish/ : /\/js\/analytics\.js\?v=20261112-audit-release-v1/,
       `${file} loads the canonical phone telemetry and forwarding-number handler`
     );
   }

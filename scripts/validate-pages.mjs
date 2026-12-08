@@ -32,7 +32,7 @@ const RELEASE_ASSET_VERSIONS = new Map([
   ['/js/lead-hero.js', '20261112-audit-release-v1'],
   ['/js/funnel.js', '20261112-audit-release-v1'],
   ['/js/analytics.js', '20261112-audit-release-v1'],
-  ['/js/get-help-intake.js', '20261112-audit-release-v1'],
+  ['/js/get-help-intake.js', '20261208-region'],
   ['/js/lead-first-touch.js', '20261030-step1-cache-bust-v1'],
   ['/js/calendly-meta-schedule.js', '20261112-audit-release-v1'],
 ]);
@@ -134,7 +134,8 @@ for (const file of seen) {
       rel.startsWith('blog/') && BLOG_RELEASE_ASSET_VERSIONS.has(assetPath)
         ? BLOG_RELEASE_ASSET_VERSIONS.get(assetPath)
         : assetVersion;
-    const expected = `${assetPath}?v=${version}`;
+    const releaseVersion = rel === 'get-help/index.html' && assetPath === '/js/analytics.js' ? '20261208-spanish' : version;
+    const expected = `${assetPath}?v=${releaseVersion}`;
     const pattern = new RegExp(`(?:href|src)=["'](${escapeRegExp(assetPath)}(?:\\?[^"'\\s<>]*)?)["']`, 'g');
     for (const match of html.matchAll(pattern)) {
       if (match[1] !== expected) {
