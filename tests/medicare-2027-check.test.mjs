@@ -20,7 +20,7 @@ const SITEMAP = readFileSync(resolve(ROOT, 'sitemap.xml'), 'utf8');
 const V2_SMS_SNIPPET =
   'By checking this box, I give my prior express consent for Lakeland Health Insurance (David Huff, licensed insurance agent) to send text messages about this request to the mobile number I entered above.';
 const META_DESCRIPTION =
-  'Request help checking whether your doctors appear in 2027 Medicare plan directories during Annual Enrollment (October 15 to December 7). A local Lakeland agent will review your options.';
+  'Request help checking whether your doctors appear in 2027 Medicare plan directories (Turning 65, Special Enrollment, Medigap, or Jan 1 to Mar 31 Medicare Advantage Open Enrollment). A local Lakeland agent will review your options.';
 
 test('medicare-2027-check and aca-2027-check are noindex demand-gen routes excluded from sitemap but Meta PageView eligible', () => {
   assert.match(HTML, /<meta name="robots" content="noindex, nofollow">/);
@@ -39,8 +39,8 @@ test('medicare-2027-check and aca-2027-check are noindex demand-gen routes exclu
 test('medicare-2027-check mobile-first hero and four-field get-help v2 form', () => {
   assert.match(HTML, /Is your doctor still in your 2027 Medicare plan\?/);
   assert.match(HTML, new RegExp(META_DESCRIPTION.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(HTML, /property="og:description" content="[^"]*Annual Enrollment \(October 15 to December 7\)/);
-  assert.match(HTML, /name="twitter:description" content="[^"]*Annual Enrollment \(October 15 to December 7\)/);
+  assert.match(HTML, /property="og:description" content="[^"]*Jan 1 to Mar 31 Medicare Advantage Open Enrollment/);
+  assert.match(HTML, /name="twitter:description" content="[^"]*Jan 1 to Mar 31 Medicare Advantage Open Enrollment/);
   assert.match(
     HTML,
     /A local Lakeland agent will check your doctors for you\. A review is not enrollment or a network guarantee\./

@@ -87,7 +87,7 @@ test('ACA paid page uses the approved conversion copy and audience', () => {
 
 test('Medicare paid page keeps compensation and required disclosures below the service content', () => {
   assert.match(MEDICARE, /<h1[^>]*>Review your Medicare plan before doctors, drugs, or costs change\.<\/h1>/);
-  assert.match(MEDICARE, /The 2027 Medicare Annual Enrollment Period runs October 15 through December 7, 2026\./);
+  assert.match(MEDICARE, /2027 Medicare Annual Enrollment closed December 7, 2026\. Year-round reviews are available for Turning 65, Special Enrollment Periods, Medigap, and Medicare Advantage Open Enrollment \(January 1 through March 31\)\./);
   assert.match(MEDICARE, /David Huff, licensed Florida health agent appointed with multiple carriers in Lakeland and Polk County\. I answer my own phone\. This is not a call center\./);
   assert.match(MEDICARE, /A Medicare plan review is not enrollment\./);
   assert.doesNotMatch(MEDICARE.match(/<section class="lp-hero"[\s\S]*?<\/section>/i)?.[0] || '', /Broker Compensation/i);
