@@ -186,6 +186,18 @@
       max-width: 600px;
     }
 
+    .member-benefit {
+      margin: 12px auto 0;
+      max-width: 60ch;
+      text-align: left;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .member-benefit p, .member-benefit ol { margin: 0 0 0.65em; }
+    .member-benefit ol { padding-left: 1.5em; }
+    .member-benefit li + li { margin-top: 0.25em; }
+    .member-benefit a { color: #fff; text-underline-offset: 0.18em; }
+
     .quick-actions {
       display: flex;
       flex-wrap: wrap;
@@ -739,6 +751,25 @@
         </div>
         <h1 id="get-help-title">Request a licensed plan review.</h1>
         <p id="intent-copy">Start a plan review with David Huff, licensed Florida health agent (FL #W371813). Enter your 5-digit ZIP code and coverage type below. A review is not enrollment.</p>
+        <template id="orlando-benefit-local02" data-title="How to earn Amazon Prime with Ambetter Health">
+          <div class="member-benefit">
+            <p>Ambetter Health covers a month-to-month Prime membership for one eligible primary subscriber per household after they complete the required wellness activities.</p>
+            <ol>
+              <li>Sign in to your Ambetter member account and open My Health Connect.</li>
+              <li>Under Rewards and Perks, select Amazon Prime, accept the program terms, and complete the activities listed there.</li>
+              <li>Use the activation link in My Health Connect to create or connect your Prime account.</li>
+            </ol>
+            <p>Membership depends on active coverage and continued eligibility. Amazon does not sponsor this promotion.</p>
+            <a href="https://www.ambetterhealth.com/en/fl/programs-savings/amazon/" rel="noreferrer">See Ambetter’s Prime instructions and eligibility terms</a>
+          </div>
+        </template>
+        <template id="orlando-benefit-local01" data-title="How YMCA Max Membership works with Ambetter Health">
+          <div class="member-benefit">
+            <p>Eligible Ambetter Health members in select Florida counties can activate a YMCA Max Membership at no additional cost. It includes access to all 15 YMCA of Central Florida locations, with group exercise classes, fitness equipment, and pools.</p>
+            <p>Bring your Ambetter member ID to a YMCA of Central Florida location and ask the membership desk to activate your Max Membership. For help checking eligibility, call YMCA Member Services at 407-896-9220.</p>
+            <a href="https://ymcacf.org/news/ymca-of-central-florida-launches-complimentary-memberships-for-ambetter-health-members/" rel="noreferrer">See the YMCA’s membership and activation details</a>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -959,6 +990,35 @@
 </section>
 </main>
 
+  <script>
+    // Select the ad introduction before deferred analytics cleans the landing URL.
+    (function () {
+      var query = new URLSearchParams(window.location.search);
+      var creative;
+      if (window.location.search) {
+        if (query.get('utm_campaign') !== 'orl27' || query.has('intent') || query.has('product')) return;
+        if (query.has('lang') || (query.has('utm_source') && query.get('utm_source') !== 'fb')) return;
+        creative = query.get('utm_content');
+      } else {
+        creative = history.state && history.state.lhiOrlandoCreative;
+      }
+      if (creative !== 'local01' && creative !== 'local02') return;
+
+      var template = document.getElementById('orlando-benefit-' + creative);
+      document.getElementById('get-help-title').textContent = template.dataset.title;
+      document.getElementById('intent-copy').replaceWith(template.content.cloneNode(true));
+      document.getElementById('form-title').textContent = 'Compare 2027 Orlando-area Marketplace plans';
+      document.querySelector('.form-step[data-step="1"] .step-help').textContent =
+        'Enter your ZIP code and choose a coverage type. David Huff can help you compare costs and check your doctors and prescriptions.';
+
+      // Keep reloads on the same introduction without retaining the original query.
+      if (window.location.search) {
+        try {
+          history.replaceState(Object.assign({}, history.state, { lhiOrlandoCreative: creative }), '');
+        } catch (e) {}
+      }
+    })();
+  </script>
   <script src="/js/ab-variant.js?v=20261112-audit-release-v1" defer></script>
   <script src="/js/get-help-intake.js?v=20261208-region" defer></script>
   <script src="/js/funnel.js?v=20261112-audit-release-v1" defer></script>
