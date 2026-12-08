@@ -2373,6 +2373,9 @@
     if (key === 'zip_code') {
       return /^\d{5}$/.test(text);
     }
+    if (key === 'lang') {
+      return normalizePath(w.location.pathname) === '/get-help/' && text === 'es';
+    }
     if (key === 'state' || key === 'coverage_state') {
       return /^[A-Za-z]{2}$/.test(String(text || '').trim());
     }

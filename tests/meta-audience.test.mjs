@@ -741,7 +741,8 @@ test('static marker inventory exactly matches the reviewed 11-page landing ledge
     const html = readFileSync(join(ROOT, file), 'utf8');
     assert.equal((html.match(/<meta name="meta-audience-eligible" content="pageview">/g) || []).length, 1, file);
     assert.ok(html.indexOf(ELIGIBLE_MARKER) < html.indexOf('</head>'), file);
-    assert.match(html, /\/js\/analytics\.js\?v=20261112-audit-release-v1/, file);
+    const analytics = file === 'get-help/index.html' ? '/js/analytics.js?v=20261208-spanish' : ANALYTICS_VERSION;
+    assert.ok(html.includes(analytics), file);
     if (html.includes('/css/site-template.css')) {
       assert.match(html, /\/css\/site-template\.css\?v=20261017-meta-conversion-events-v1/, file);
     }
@@ -887,4 +888,20 @@ test('www production host, uppercase eligible paths, and apex-to-www referrers l
   });
   assert.equal(apexFromWww.scripts.length, 1);
   assert.equal(apexFromWww.sandbox.__LHI_META_AUDIENCE_STATUS__.state, 'queued');
+});
+
+test('Spanish Get Help permits one sanitized PageView for the supported language only', () => {
+  const search = '?lang=es&intent=aca&utm_source=fb&utm_medium=paid_social';
+  const { sandbox, scripts } = loadMetaAudience({ search });
+  assert.equal(scripts.length, 1);
+  assert.deepEqual(queuedCalls(sandbox), EXPECTED_CALLS);
+  assert.equal(sandbox.location.search, '');
+  assert.equal(sandbox.LHILandingQuery.search, search);
+  assert.equal(sandbox.__LHI_META_AUDIENCE_STATUS__.page_url, 'https://lakelandhealthinsurance.com/get-help/');
+  for (const blocked of [
+    { search, globalPrivacyControl: true }, { search, doNotTrack: '1' },
+    { search, cookie: CONSENT_KEY + '=denied' }, { search, hash: '#private' },
+    { search, pathname: '/medicare-2027-check/' }, { search: '?lang=es&lang=es' },
+    { search: '?lang=private' }, { search: '?lang=es&unreviewed=value' }
+  ]) assert.equal(loadMetaAudience(blocked).scripts.length, 0, JSON.stringify(blocked));
 });

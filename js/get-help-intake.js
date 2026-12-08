@@ -833,7 +833,17 @@
     if (note) note.hidden = false;
   }
 
+  function doctorCheckState(zip) {
+    var query = new URLSearchParams(landingSearch());
+    var state = zipToUsStateCode(zip) || resolveCoverageState(query) || zipToUsStateCode(query.get('zip_code'));
+    if (state) return state;
+    var tags = [query.get('utm_campaign'), query.get('utm_content')].join(' ');
+    return /ohio|kettering|miami[ _-]+valley/i.test(tags) ? 'OH' : '';
+  }
+
   function syncGetHelpMedicareDisclosures(coverageState) {
+    var doctorCheckZip = byId('medicare2027Zip');
+    if (doctorCheckZip) coverageState = doctorCheckState(doctorCheckZip.value);
     var code = normalizedUsStateCode(coverageState) || allowlistedCoverageState(coverageState);
     if (isOutOfStateMedicareCoverageState(code)) {
       hideFloridaTpmoForOutOfState();
@@ -959,6 +969,7 @@
   }
 
   function landingSearch() {
+    if (window.location.search) return String(window.location.search);
     try {
       if (window.LHILandingQuery && window.LHILandingQuery.search != null) {
         return String(window.LHILandingQuery.search || '');
@@ -1607,6 +1618,7 @@
     normalizedUsStateCode: normalizedUsStateCode,
     coverageStateFromReferrer: coverageStateFromReferrer,
     resolveCoverageState: resolveCoverageState,
+    doctorCheckState: doctorCheckState,
     syncGetHelpMedicareDisclosures: syncGetHelpMedicareDisclosures,
     isOutOfStateMedicareCoverageState: isOutOfStateMedicareCoverageState,
     licensedMedicareStates: LICENSED_MEDICARE_STATES
