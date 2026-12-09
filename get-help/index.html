@@ -235,6 +235,7 @@
     }
 
     .action-link.secondary:hover { background: rgba(255, 255, 255, 0.1); }
+    .action-link[hidden] { display: none; }
 
     .review-note {
       color: #fff;
@@ -352,8 +353,8 @@
       padding: clamp(20px, 4vw, 32px);
     }
 
-    #leadForm { scroll-margin-top: 140px; }
-    body.has-seasonal-banner.get-help-page #leadForm { scroll-margin-top: 180px; }
+    #leadForm, #zipCode { scroll-margin-top: 140px; }
+    body.has-seasonal-banner.get-help-page :is(#leadForm, #zipCode) { scroll-margin-top: 180px; }
 
     fieldset {
       border: 0;
@@ -750,6 +751,7 @@
           <a class="help-agent-call" href="tel:+18636403102">Call (863) 640-3102</a>
         </div>
         <h1 id="get-help-title">Request a licensed plan review.</h1>
+        <a class="action-link secondary" id="orlando-plan-shortcut" href="#zipCode" hidden>Compare Orlando plans</a>
         <p id="intent-copy">Start a plan review with David Huff, licensed Florida health agent (FL #W371813). Enter your 5-digit ZIP code and coverage type below. A review is not enrollment.</p>
         <template id="orlando-benefit-local02" data-title="How to earn Amazon Prime with Ambetter Health">
           <div class="member-benefit">
@@ -938,9 +940,10 @@
                   </select>
                 </div>
                 <div class="field full">
-                  <label for="coverageStatus">What coverage do you have now?</label>
-                  <select id="coverageStatus" name="coverage_status" required>
-                    <option value="Not sure" selected>Not sure</option>
+                  <label for="currentCoverage">What coverage do you have now?</label>
+                  <select id="currentCoverage" name="coverage_status">
+                    <option value="">Select coverage (optional)</option>
+                    <option value="Not sure">Not sure</option>
                     <option value="Uninsured">Uninsured</option>
                     <option value="Employer plan">Employer plan</option>
                     <option value="Marketplace / ACA">Marketplace / ACA</option>
@@ -991,8 +994,12 @@
 </main>
 
   <script>
-    // Select the ad introduction before deferred analytics cleans the landing URL.
     (function () {
+      document.getElementById('leadForm').addEventListener('formdata', function (event) {
+        if (event.formData.get('coverage_status') === '') event.formData.delete('coverage_status');
+      });
+
+      // Select the ad introduction before deferred analytics cleans the landing URL.
       var query = new URLSearchParams(window.location.search);
       var creative;
       if (window.location.search) {
@@ -1007,6 +1014,15 @@
       var template = document.getElementById('orlando-benefit-' + creative);
       document.getElementById('get-help-title').textContent = template.dataset.title;
       document.getElementById('intent-copy').replaceWith(template.content.cloneNode(true));
+      var shortcut = document.getElementById('orlando-plan-shortcut');
+      shortcut.hidden = false;
+      shortcut.addEventListener('click', function (event) {
+        event.preventDefault();
+        var zip = document.getElementById('zipCode');
+        if (zip.closest('.form-step').hidden) document.querySelector('.step2-summary-edit').click();
+        zip.focus({ preventScroll: true });
+        zip.scrollIntoView({ block: 'start' });
+      });
       document.getElementById('form-title').textContent = 'Compare 2027 Orlando-area Marketplace plans';
       document.querySelector('.form-step[data-step="1"] .step-help').textContent =
         'Enter your ZIP code and choose a coverage type. David Huff can help you compare costs and check your doctors and prescriptions.';
