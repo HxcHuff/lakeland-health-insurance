@@ -1127,16 +1127,6 @@
     summary.textContent = (zip ? 'ZIP ' + zip + ' · ' : '') + label;
   }
 
-  function syncCoverageStatusForIntent(intentKey) {
-    var select = byId('coverageStatus');
-    if (!select || select.__lhiUserTouched) return;
-    var desired = 'Not sure';
-    if (intentKey === 'medicare') desired = 'Medicare';
-    else if (intentKey === 'under-65' || intentKey === 'aca') desired = 'Marketplace / ACA';
-    else if (intentKey === 'lost-coverage') desired = 'Employer plan';
-    select.value = desired;
-  }
-
   function applyIntent(intentKey) {
     var cfg = INTENTS[intentKey] || INTENTS[DEFAULT_INTENT];
     setValue('normalizedIntentInput', intentKey);
@@ -1153,7 +1143,6 @@
     if (privacyNote) privacyNote.hidden = false;
     var healthSherpa = byId('healthSherpaSecondary');
     if (healthSherpa) healthSherpa.hidden = !hasOwn(HEALTHSHERPA_INTENTS, intentKey);
-    syncCoverageStatusForIntent(intentKey);
     renderOptionalFields(intentKey);
     updateStep2Summary();
   }
@@ -1352,12 +1341,6 @@
     if (prefSelect) {
       prefSelect.addEventListener('change', function () {
         prefSelect.__lhiUserTouched = true;
-      });
-    }
-    var covSelect = byId('coverageStatus');
-    if (covSelect) {
-      covSelect.addEventListener('change', function () {
-        covSelect.__lhiUserTouched = true;
       });
     }
     ['consent_call', 'consent_sms', 'consent_email'].forEach(function (name) {
