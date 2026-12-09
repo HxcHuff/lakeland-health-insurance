@@ -206,6 +206,12 @@
       margin: 0 0 20px;
     }
 
+    #ymca-plan-actions p {
+      margin: 0;
+      width: 100%;
+      text-wrap: balance;
+    }
+
     .action-link,
     .form-button {
       align-items: center;
@@ -683,6 +689,7 @@
       body.get-help-page header .brand-name { font-size: 17px; }
       .help-hero { padding: 72px 14px 10px; }
       body.has-seasonal-banner.get-help-page .help-hero { padding-top: 108px; }
+      .help-copy:has(#ymca-plan-actions) { padding-top: 16px; }
       .help-agent-strip { gap: 6px; margin: 0 0 6px; }
       .help-agent-avatar { flex: 0 0 28px; height: 28px; width: 28px; }
       .eyebrow { font-size: 11px; margin: 0; padding: 3px 10px; }
@@ -766,6 +773,9 @@
           </div>
         </template>
         <template id="orlando-benefit-local01" data-title="How YMCA Max Membership works with Ambetter Health">
+          <div class="quick-actions" id="ymca-plan-actions" role="group" aria-label="Orlando Marketplace plan help">
+            <p>Comparing Marketplace health plans? David can check your doctors and walk you through enrollment.</p>
+          </div>
           <div class="member-benefit">
             <p>Eligible Ambetter Health members in select Florida counties can activate a YMCA Max Membership at no additional cost. It includes access to all 15 YMCA of Central Florida locations, with group exercise classes, fitness equipment, and pools.</p>
             <p>Bring your Ambetter member ID to a YMCA of Central Florida location and ask the membership desk to activate your Max Membership. For help checking eligibility, call YMCA Member Services at 407-896-9220.</p>
@@ -1015,6 +1025,15 @@
       document.getElementById('get-help-title').textContent = template.dataset.title;
       document.getElementById('intent-copy').replaceWith(template.content.cloneNode(true));
       var shortcut = document.getElementById('orlando-plan-shortcut');
+      if (creative === 'local01') {
+        var call = document.querySelector('.help-agent-call');
+        call.dataset.analyticsLabel = call.textContent;
+        call.textContent = 'Call David about enrolling';
+        call.className = 'action-link secondary';
+        shortcut.textContent = 'Request an Orlando plan review';
+        shortcut.classList.replace('secondary', 'primary');
+        document.getElementById('ymca-plan-actions').append(shortcut, call);
+      }
       shortcut.hidden = false;
       shortcut.addEventListener('click', function (event) {
         event.preventDefault();
