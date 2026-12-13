@@ -327,33 +327,178 @@
     h3 { margin: 14px 0 8px; color: var(--navy); }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
     .cta-row .cta-button { text-decoration: none; display: inline-block; }
-    body.lhi-fb-watson-2027-landing .lhi-hero-lede-block .cta-row a.cta-button.lhi-hero-gold-primary,
-    body.lhi-fb-watson-2027-landing .lhi-hero-deferred-block .cta-row a.cta-button.lhi-hero-gold-primary {
-      background-color:#D4A843 !important;
-      border:2px solid #D4A843 !important;
-      color:#0F1A2E !important;
-      -webkit-text-fill-color:#0F1A2E !important;
-      box-shadow:0 4px 14px rgba(212,168,67,0.35) !important;
-    }
-    body.lhi-fb-watson-2027-landing .lhi-lead-hero__submit {
-      background-color:#D4A843 !important;
-      border:2px solid #D4A843 !important;
-      border-radius:100px;
-      color:#0F1A2E !important;
-      font-family:inherit;
-      font-weight:700;
-      -webkit-text-fill-color:#0F1A2E !important;
-    }
-    body.lhi-fb-watson-2027-landing .lhi-lead-hero__submit:hover,
-    body.lhi-fb-watson-2027-landing .lhi-lead-hero__submit:focus-visible {
-      background-color:#c49838 !important;
-      border-color:#c49838 !important;
-      color:#0F1A2E !important;
-    }
   </style>
   <link rel="stylesheet" href="/css/lead-hero.css?v=20261030-step1-cache-bust-v1" data-lhi-lead-hero-tail="">
+  <style>
+    /* Scope this guide's layout to the page, including the shared header and callback controls. */
+    #advent-guide, #advent-guide main, #advent-guide .lhi-hero-shell,
+    #advent-guide .lhi-hero-shell .hero { background: #fff !important; }
+    #advent-guide { --line: #dcdedc; --ink: #344457; }
+    #advent-guide > header { background: var(--navy); box-shadow: none; }
+    #advent-guide header nav.container {
+      max-width: 1200px !important; min-height: 84px; padding: 10px 24px !important; gap: 20px;
+    }
+    #advent-guide header .brand-name {
+      align-items: center; gap: 10px; max-width: none; color: white !important; font-size: 1.75rem !important;
+    }
+    #advent-guide header .license-tag { display: none !important; }
+    #advent-guide header .nav-links { gap: 20px; padding: 0; margin: 0; white-space: nowrap; }
+    #advent-guide .guide-call, #advent-guide header .cta-button { white-space: nowrap; }
+    #advent-guide .lhi-topbar { display: none; } /* The phone link is now in the fixed header. */
+    #advent-guide #articleCta, #advent-guide .click-to-call { background: var(--navy); box-shadow: none; }
+    #advent-guide #articleCta a { border-radius: 5px; }
+    #advent-guide .site-page-disclosures { margin-top: 28px; }
+    #advent-guide header .nav-links a, #advent-guide header .cta-button, #advent-guide .guide-call {
+      color: #fff !important; font-size: .9rem !important; text-decoration: none;
+    }
+    #advent-guide header .cta-button {
+      background: none !important; border: 0; box-shadow: none; padding: 10px 0; font-weight: 500;
+    }
+    #advent-guide header :is(.nav-links a, .cta-button, .guide-call):hover { text-decoration: underline; text-underline-offset: 5px; }
+    #advent-guide header nav :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .guide-call { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; font-weight: 700; }
+    .guide-call svg, .click-to-call svg { color: #ebc76e; flex: none; }
+    #advent-guide header .menu-button:hover { background: #314161; }
+    #advent-guide header .ellipses { gap: 5px; }
+    #advent-guide header .dot { background: white; width: 21px; height: 2px; border-radius: 0; }
+    #advent-guide #dropdownMenu { left: auto; right: 12px; max-height: calc(100dvh - var(--lhi-site-header-height, 90px) - 84px); overflow-y: auto; }
+    @media (max-width: 1199px) {
+      #advent-guide header nav.container { min-height: 62px; padding: 8px 12px 8px 20px !important; }
+      #advent-guide header .logo-container { width: 100%; gap: 0; }
+      #advent-guide header .brand-name { font-size: clamp(1.15rem, 6vw, 1.65rem) !important; gap: 7px; }
+      #advent-guide .guide-sun { width: clamp(24px, 8vw, 38px); }
+      .guide-call { margin-left: auto; }
+    }
+    @media (max-width: 560px) {
+      .guide-call span { display: none; }
+      #advent-guide header nav.container { padding-inline: 14px 6px !important; }
+    }
+
+    /* Keep the guide readable at article width, with room for the two-column form. */
+    #advent-guide .lhi-hero-shell {
+      padding: calc(var(--lhi-site-header-height, 84px) + clamp(28px, 4vw, 54px)) 20px 0 !important;
+      max-width: 880px !important; border: none !important;
+    }
+    #advent-guide .lhi-hero-shell :is(.hero, .hero-grid) { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+    #advent-guide .lhi-hero-shell :is(.lhi-hero-lede-block, .lhi-hero-deferred-block, .meta, h1, .lhi-hero-lede) {
+      margin-inline: 0 !important; text-align: left !important; align-items: flex-start !important;
+    }
+    #advent-guide .lhi-hero-shell :is(.lhi-hero-lede-block, .hero-grid) { gap: 0 !important; }
+    #advent-guide .lhi-hero-shell h1 {
+      font-size: clamp(2.15rem, 4.6vw, 3.45rem) !important; line-height: 1.07 !important;
+      letter-spacing: -.01em; margin-block: 12px 16px !important; text-wrap: balance;
+    }
+    #advent-guide .lhi-hero-shell .meta { font-size: .88rem !important; color: var(--ink) !important; }
+    #advent-guide .meta span::before { content: " · "; }
+    #advent-guide .lhi-hero-shell .lhi-hero-lede { font-size: clamp(1rem, 1.6vw, 1.14rem) !important; line-height: 1.55 !important; }
+    #advent-guide .guide-byline { display: flex; flex-direction: row !important; gap: 12px; align-items: center; margin: 20px 0 0; color: var(--ink); font-size: .875rem; line-height: 1.4; }
+    .guide-byline img, .guide-profile img { border-radius: 4px; object-fit: cover; flex: none; }
+    #advent-guide .guide-byline strong { display: block; color: var(--navy); font-size: 1rem; }
+    #advent-guide .cta-row { justify-content: flex-start !important; gap: 10px 24px !important; }
+    #advent-guide main .cta-row a.cta-button, #lhi-lead-hero .lhi-lead-hero__trust-actions a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      background: transparent !important; color: var(--navy) !important; -webkit-text-fill-color: currentColor !important;
+      border: none !important; border-radius: 5px !important; box-shadow: none !important; padding: 8px 0 !important;
+      text-decoration: underline !important; text-underline-offset: 4px; font-size: .95rem;
+    }
+    #advent-guide main .cta-row a.lhi-hero-gold-primary, #lhi-lead-hero .lhi-lead-hero__submit {
+      min-height: 52px; color: #101f39 !important; background: var(--gold) !important; border: 0;
+      font: 700 1.02rem/1.3 'DM Sans', sans-serif; border-radius: 5px !important;
+      padding: 12px 22px !important; text-decoration: none !important;
+    }
+    #advent-guide main .cta-row a.lhi-hero-gold-primary:hover, #lhi-lead-hero .lhi-lead-hero__submit:hover { background: #e2b855 !important; }
+    #advent-guide main > .guide-body { width: 100% !important; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    #advent-guide .guide-body > .card {
+      max-width: 840px; margin: 32px auto 0; padding: 28px 0 0; background: #fff;
+      border: 0; border-top: 1px solid var(--line); box-shadow: none !important; border-radius: 0 !important;
+    }
+    #advent-guide .card h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin-top: 0; }
+    #advent-guide .card a:not(.cta-button) { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+    #advent-guide .card :is(ul, ol) { padding-left: 1.3em; }
+    #advent-guide .card li + li { margin-top: .55em; }
+    #advent-guide .table-wrap tr { border-radius: 0; box-shadow: none; }
+
+    /* Both the guide link and the sticky callback action land at David's introduction. */
+    #lhi-lead-hero {
+      margin: 40px auto 0 !important; max-width: none !important; padding: 38px 0 10px !important;
+      background: #fff !important; border: none !important; border-top: 2px solid var(--gold) !important;
+      border-radius: 0 !important; box-shadow: none !important;
+      scroll-margin-top: var(--lhi-site-header-height, 84px) !important;
+    }
+    #lhi-site-lead-form { gap: 7% !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.11fr) !important; }
+    #lhi-lead-hero .lhi-lead-hero__card {
+      border: 0 !important; border-left: 1px solid var(--line) !important; padding: 0 0 0 10% !important;
+      border-radius: 0 !important; box-shadow: none !important;
+    }
+    .guide-profile { display: flex; align-items: center; gap: 18px; line-height: 1.4; color: var(--navy); font-size: .94rem; font-weight: 600; }
+    .guide-profile img { width: clamp(88px, 9vw, 122px); height: auto; aspect-ratio: 1; }
+    .guide-profile strong, .guide-form-heading { display: block; font: 400 2.35rem/1.1 'Instrument Serif', serif; margin: 0 0 5px; }
+    .guide-profile small { display: block; margin-top: 3px; color: var(--ink); font-size: .85rem; font-weight: 400; }
+    #lhi-lead-hero .lhi-lead-hero__title { font-size: clamp(2.5rem, 4.05vw, 3.07rem) !important; letter-spacing: -.012em; line-height: 1.08 !important; margin: 30px 0 16px !important; text-wrap: balance; }
+    #lhi-lead-hero .lhi-lead-hero__note { font-size: 1.16rem !important; line-height: 1.5 !important; max-width: 410px; text-wrap: balance; }
+    .guide-limit { display: block; margin-top: 10px; font-size: .9rem; }
+    .guide-form-heading { margin-bottom: 18px; }
+    #lhi-lead-hero .lhi-lead-hero__fields { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 13px; }
+    #lhi-lead-hero .lhi-lead-hero__field { min-width: 0; }
+    #lhi-lead-hero .lhi-lead-hero__field > label { color: var(--navy); font-size: .88rem; line-height: 1.45; }
+    #lhi-lead-hero .lhi-lead-hero__field :is(input:not([type="checkbox"]), select) {
+      border: 1px solid #818c9b; border-radius: 4px; min-height: 48px; font-size: 1rem; min-width: 0; color: var(--navy);
+    }
+    #lhi-lead-hero :is(input, select, button, a) { scroll-margin-top: calc(var(--lhi-site-header-height, 84px) + 16px); }
+    #lhi-lead-hero input::placeholder { color: #536074; opacity: 1; }
+    #lhi-lead-hero :focus-visible, #advent-guide main a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+    #lhi-lead-hero [data-callback-note]:not(:empty) {
+      padding-left: 10px; border-left: 3px solid var(--gold); margin-top: 12px; color: var(--navy); font-weight: 600;
+    }
+    #lhi-lead-hero .lhi-lead-hero__extras-toggle { color: var(--navy); text-align: left; margin: -6px 0; font-size: .9rem; }
+    #lhi-lead-hero .lhi-lead-hero__consent { font-size: .84rem; font-weight: 400; }
+    #lhi-lead-hero .lhi-lead-hero__consent input { width: 17px; height: 17px; margin: 0 5px 0 0; vertical-align: middle; accent-color: var(--navy); }
+    #lhi-lead-hero .lhi-lead-hero__consent a { color: var(--navy) !important; text-underline-offset: 2px; }
+    #lhi-lead-hero .lhi-lead-hero__submit:not(:disabled)::after { content: ' →'; margin-left: 8px; }
+    #lhi-lead-hero .lhi-lead-hero__status:empty { display: none; }
+    #lhi-lead-hero .lhi-lead-hero__trust { border: none; padding: 0; text-align: center; }
+    #lhi-lead-hero .lhi-lead-hero__trust-promise { color: var(--ink); background: none; border: none; padding: 0; font-size: .82rem; font-weight: 400; text-wrap: balance; }
+    #lhi-lead-hero .lhi-lead-hero__trust-row, #lhi-lead-hero .lhi-lead-hero__trust-actions { justify-content: center; gap: 4px 18px; }
+    #lhi-lead-hero .lhi-lead-hero__trust-actions a { flex: 0 1 auto; font-size: .85rem; }
+    #lhi-lead-hero .lhi-lead-hero__trust-photo, #lhi-lead-hero .lhi-lead-hero__trust-meta :is(strong, span) { display: none; }
+    #lhi-lead-sticky-bar { background: var(--navy); box-shadow: none; }
+    #lhi-lead-sticky-bar a { border-radius: 4px; background: none; color: white; border: none; }
+    #lhi-lead-sticky-bar a:first-child { background: var(--gold); color: #101f39; }
+    @media (max-width: 900px) {
+      #advent-guide .cta-row { gap: 6px 20px !important; }
+      #lhi-lead-hero { max-width: 560px !important; padding: 20px 0 0 !important; }
+      #lhi-site-lead-form { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+      #lhi-lead-hero .lhi-lead-hero__card { padding: 0 !important; border: 0 !important; }
+      .guide-profile { gap: 12px; font-size: .82rem; line-height: 1.25; }
+      .guide-profile img { width: 60px; }
+      .guide-profile strong { font-size: 1.6rem; margin-bottom: 3px; }
+      .guide-profile small { font-size: .76rem; }
+      .guide-form-heading { display: none; }
+      #lhi-lead-hero .lhi-lead-hero__title { font-size: clamp(1.84rem, 9vw, 2.3rem) !important; margin: 16px 0 8px !important; }
+      #lhi-lead-hero .lhi-lead-hero__note { font-size: 1rem !important; line-height: 1.4 !important; text-wrap: pretty; }
+      .guide-limit { display: inline; font-size: inherit; }
+    }
+    @media (max-width: 560px) {
+      #advent-guide main .cta-row { justify-content: space-between !important; }
+      #advent-guide main .cta-row .lhi-hero-gold-primary { width: 100% !important; }
+      #advent-guide .lhi-hero-shell .meta { font-size: .8rem !important; }
+      #advent-guide .meta span { display: block; }
+      #advent-guide .meta span::before { content: none; }
+      #advent-guide .guide-body > .card { margin-top: 20px; padding-top: 22px; }
+    }
+    @media (max-width: 379px) {
+      #advent-guide .lhi-hero-shell { padding-top: calc(var(--lhi-site-header-height, 62px) + 16px) !important; }
+      #advent-guide .lhi-hero-shell h1 { font-size: 1.9rem !important; margin-block: 10px 12px !important; }
+      #advent-guide .lhi-hero-shell .lhi-hero-lede { line-height: 1.45 !important; }
+      #advent-guide .guide-byline { font-size: .78rem; gap: 8px; margin-top: 14px; }
+      #advent-guide main .cta-row a.lhi-hero-gold-primary { font-size: .94rem; padding-inline: 10px !important; }
+      #lhi-lead-hero .lhi-lead-hero__fields { grid-template-columns: minmax(0, 1fr); }
+      #advent-guide .lhi-hero-shell, #advent-guide main > .guide-body { padding-inline: 15px !important; }
+      .guide-profile { gap: 8px; font-size: .76rem; }
+    }
+  </style>
 </head>
-<body class="blog-post lhi-page-hero lhi-fb-watson-2027-landing" data-page-key="adventhealth_unitedhealthcare_florida_2027" data-page-role="education" data-content-cluster="florida_hotspots">
+<body id="advent-guide" class="blog-post lhi-page-hero lhi-fb-watson-2027-landing" data-page-key="adventhealth_unitedhealthcare_florida_2027" data-page-role="education" data-content-cluster="florida_hotspots">
   <div class="compliance-banner">
     <strong>Insurance questions?</strong> Call <a href="tel:+18636403102">(863) 640-3102</a> or <a href="/get-help/">start a plan review</a>. FL Health Agent License #W371813
   </div>
@@ -396,23 +541,47 @@
     </nav>
   </header>
 
+  <template id="guide-navigation">
+    <svg class="guide-sun" width="48" height="44" viewBox="0 0 48 44" aria-hidden="true"><g fill="none" stroke="#D4A843" stroke-width="1.85" stroke-linecap="round"><path d="M4 24h40M12 24a12 12 0 1 1 24 0M24 3v4M12.5 6l2 3.3M35.5 6l-2 3.3M4 14l3.6 2M44 14l-3.6 2M8 30q4-2.5 8 0t8 0t8 0t8 0M14 36q3-1.8 6 0t8 0t6 0"/></g></svg>
+    <a class="guide-call" href="tel:+18636403102" aria-label="Call David Huff at (863) 640-3102">
+      <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4l4-1 3.2 5.8-2.4 2c1.2 2.6 3 4.5 5.5 5.6l2.2-2.4 5.7 3.2-1 4C10 22 2 14 3 4Z"/></svg>
+      <span>(863) 640-3102</span>
+    </a>
+  </template>
+  <script>
+    // The shared template replaces the header before DOMContentLoaded.
+    document.addEventListener('DOMContentLoaded', function () {
+      const nav = document.querySelector('header nav');
+      const details = document.getElementById('guide-navigation').content;
+      const call = details.querySelector('.guide-call');
+      nav.querySelector('.brand-name')?.prepend(details.querySelector('.guide-sun'));
+      nav.querySelector('.menu-button')?.before(call);
+      document.querySelector('.click-to-call .phone-icon')?.replaceWith(call.querySelector('svg').cloneNode(true));
+    });
+  </script>
+
   <main>
     <div class="lhi-hero-shell">
 <section class="hero">
   <div class="container hero-grid">
-<div class="lhi-hero-lede-block"><p class="meta">Florida Hospital Network Alert &middot; Updated November 6, 2026</p>
+<div class="lhi-hero-lede-block"><p class="meta">Florida Hospital Network Alert <span>Updated November 6, 2026</span></p>
 <h1>AdventHealth &amp; UnitedHealthcare in Florida (2027): Patient &amp; Directory Guide</h1>
-<p class="lhi-hero-lede">What the December 31, 2026 contract expiration notice between AdventHealth and UnitedHealthcare means for patients across Polk County, Greater Orlando, Tampa Bay, and Volusia/Flagler during 2027 Open Enrollment.</p></div>
+<p class="lhi-hero-lede">What the December 31, 2026 contract expiration notice between AdventHealth and UnitedHealthcare means for patients across Polk County, Greater Orlando, Tampa Bay, and Volusia/Flagler during 2027 Open Enrollment.</p>
+  <div class="guide-byline">
+    <img src="/assets/images/david-huff-blue-polo-480.jpg" width="48" height="48" alt="">
+    <div><strong>David Huff</strong>Licensed Florida health agent &middot; #W371813</div>
+  </div>
+</div>
 <div class="lhi-hero-deferred-block"><div class="cta-row">
-        <a class="cta-button secondary" href="#lhi-lead-hero">Check 2027 Doctors &amp; Plans &darr;</a>
-          <a class="cta-button lhi-hero-gold-primary" href="sms:+18636403102?body=Hi%20David%2C%20can%20you%20help%20me%20check%20which%202027%20plans%20keep%20my%20AdventHealth%20doctors%20and%20hospital%20in%20network%3F">Text David for AdventHealth Check</a>
+        <a class="cta-button lhi-hero-gold-primary" href="#lhi-lead-hero">Check my doctors &amp; plans &darr;</a>
+          <a class="cta-button secondary" href="sms:+18636403102?body=Hi%20David%2C%20can%20you%20help%20me%20check%20which%202027%20plans%20keep%20my%20AdventHealth%20doctors%20and%20hospital%20in%20network%3F">Text David</a>
           <a class="cta-button secondary" href="tel:+18636403102">Call (863) 640-3102</a>
         </div></div>
   </div>
 </section>
 </div>
 
-    <div class="container" style="max-width: 920px; margin: 32px auto; padding: 0 20px;">
+    <div class="container guide-body">
       <section class="card">
         <h2>The December 31, 2026 Contract Deadline Explained</h2>
         <p><strong>AdventHealth</strong> and <strong>UnitedHealthcare</strong> are locked in high-stakes contract negotiations across Florida, with their current provider network agreement scheduled to expire on <strong>December 31, 2026</strong>. Both organizations have published public negotiation updates stating that if a renewed agreement is not reached before the deadline, AdventHealth hospitals, outpatient facilities, urgent care clinics, and employed physician groups in Florida would become out-of-network for UnitedHealthcare plans effective <strong>January 1, 2027</strong>.</p>
@@ -452,12 +621,21 @@
       </section>
 
     <section class="lhi-lead-hero lhi-lead-hero--mid" id="lhi-lead-hero" data-variant="aca" data-form-name="site-aca-lead" data-source-template="blog_post" aria-labelledby="blog_adventhealth_unitedhealthcare_flori-lead-title">
-  <div class="lhi-lead-hero__grid">
+  <div class="lhi-lead-hero__grid" id="lhi-site-lead-form">
     <div class="lhi-lead-hero__intro">
-      <h2 class="lhi-lead-hero__title" id="blog_adventhealth_unitedhealthcare_flori-lead-title">Check your AdventHealth doctors &amp; hospital for 2027</h2>
-      <p class="lhi-lead-hero__note">Enter your Florida ZIP code and the AdventHealth hospitals or clinics you want to keep for a 2027 provider directory lookup with David Huff (Licensed FL Health Agent #W371813 &middot; NPN #18213932). A review is not enrollment.</p>
+      <div class="guide-profile">
+        <img src="/assets/images/david-huff-blue-polo-480.jpg" width="122" height="122" alt="">
+        <div>
+          <strong>David Huff</strong>
+          Licensed health agent &middot; Lakeland, FL
+          <small>FL #W371813 &middot; NPN #18213932</small>
+        </div>
+      </div>
+      <h2 class="lhi-lead-hero__title" id="blog_adventhealth_unitedhealthcare_flori-lead-title">Can you keep your AdventHealth doctor in 2027?</h2>
+      <p class="lhi-lead-hero__note">I’ll look up your doctor and hospital in the plan’s directory. <span class="guide-limit">A review is not enrollment.</span></p>
     </div>
-    <div class="lhi-lead-hero__card" id="lhi-site-lead-form">
+    <div class="lhi-lead-hero__card">
+      <h3 class="guide-form-heading">Request a callback</h3>
       <form class="lhi-lead-hero__form" name="site-aca-lead" method="POST" action="/thanks.html" data-netlify="true" data-netlify-honeypot="bot-field" id="blog_adventhealth_unitedhealthcare_floriForm" data-lhi-site-lead-form data-sitelink-inline-thank-you data-inline-thank-you-message="David reviews requests during business hours." data-funnel-track data-funnel-event="Lead" data-funnel-name="site_blog_aca_lead" aria-label="Get a Marketplace plan comparison">
         <input type="hidden" name="form-name" value="site-aca-lead">
         <input type="hidden" name="source_page" value="/blog/adventhealth-unitedhealthcare-florida-2027.html">
@@ -502,16 +680,16 @@
         <p class="lhi-lead-hero__honeypot" hidden><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="lhi-lead-hero__fields">
           <div class="lhi-lead-hero__field lhi-lead-hero__field--full">
-            <label for="blog_adventhealth_unitedhealthcare_flori_full_name">Your Full Name</label>
-            <input type="text" id="blog_adventhealth_unitedhealthcare_flori_full_name" name="full_name" required autocomplete="name" placeholder="Your first and last name">
+            <label for="blog_adventhealth_unitedhealthcare_flori_full_name">Your name</label>
+            <input type="text" id="blog_adventhealth_unitedhealthcare_flori_full_name" name="full_name" required autocomplete="name" placeholder="First and last name">
           </div>
           <div class="lhi-lead-hero__field">
-            <label for="blog_adventhealth_unitedhealthcare_flori_phone">Your Phone Number</label>
-            <input type="tel" id="blog_adventhealth_unitedhealthcare_flori_phone" name="phone" required autocomplete="tel" placeholder="Your cell or home phone">
+            <label for="blog_adventhealth_unitedhealthcare_flori_phone">Phone number</label>
+            <input type="tel" id="blog_adventhealth_unitedhealthcare_flori_phone" name="phone" required autocomplete="tel" placeholder="Your number">
           </div>
           <div class="lhi-lead-hero__field">
             <label for="blog_adventhealth_unitedhealthcare_flori_zip_code">Florida ZIP code</label>
-            <input type="text" id="blog_adventhealth_unitedhealthcare_flori_zip_code" name="zip_code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="postal-code" placeholder="33837">
+            <input type="text" id="blog_adventhealth_unitedhealthcare_flori_zip_code" name="zip_code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="postal-code" placeholder="5 digits">
           </div>
           <div class="lhi-lead-hero__field lhi-lead-hero__field--full">
             <label for="blog_adventhealth_unitedhealthcare_flori_coverage_status">Coverage type to check</label>
@@ -537,7 +715,7 @@
             </label>
           </div>
           <div class="lhi-lead-hero__field lhi-lead-hero__field--full">
-            <button class="lhi-lead-hero__submit" type="submit">Check My 2027 AdventHealth Options</button>
+            <button class="lhi-lead-hero__submit" type="submit">Request my callback</button>
           </div>
         </div>
         <p class="lhi-lead-hero__status" data-lhi-lead-status role="status" aria-live="polite"></p>
@@ -623,7 +801,7 @@
         <p class="small" style="margin-top:12px;"><strong>More 2027 regional guides:</strong> <a href="/blog/sarasota-memorial-unitedhealthcare-2027-update.html">Sarasota Memorial &amp; UnitedHealthcare 2027 Multi-Year Agreement Update</a> &middot; <a href="/blog/hca-florida-poinciana-vs-adventhealth-heart-of-florida-2027.html">HCA Florida Poinciana vs. AdventHealth Heart of Florida (2027 Plans)</a> &middot; <a href="/blog/zephyrhills-wesley-chapel-florida-medical-clinic-adventhealth-2027.html">Zephyrhills &amp; Wesley Chapel AdventHealth 2027 Insurance Accepted</a> &middot; <a href="/blog/mayo-clinic-jacksonville-aca-medicare-2027.html">Mayo Clinic Jacksonville 2027 ACA &amp; Medicare Network Guide</a></p>
       </section>
 
-      <section class="card" style="background: #F8FAFC; border: 2px solid #D4A843;">
+      <section class="card">
         <h2 style="color: #1B2A4A;">Want a 1-on-1 AdventHealth 2027 Directory Check?</h2>
         <p>David Huff (Licensed Florida Health Agent #W371813 &middot; NPN #18213932) helps Polk County, Central Florida, and Tampa Bay residents check official 2027 provider directories and compare Medicare and Marketplace plans.</p>
         <div class="cta-row">
