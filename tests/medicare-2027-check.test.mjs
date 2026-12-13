@@ -163,7 +163,9 @@ test('medicare-2027-check sitelink submit succeeds when call consent is checked'
     await page.click('.cta-button.m27-submit');
     await page.waitForSelector('.m27-thanks', { timeout: 8000 });
     const thanks = await page.locator('.m27-thanks').textContent();
-    assert.match(String(thanks || ''), /Thanks/i);
+    assert.match(String(thanks || ''), /Request received/i);
+    assert.match(String(thanks || ''), /do not need to submit your request again/i);
+    assert.doesNotMatch(String(thanks || ''), /same day|shortly/i);
     assert.doesNotMatch(String(thanks || ''), /Select at least one contact channel/i);
   } finally {
     await browser.close();

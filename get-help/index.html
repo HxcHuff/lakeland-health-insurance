@@ -512,7 +512,10 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .field { display: grid; gap: 6px; }
+    .field { display: grid; gap: 6px; min-width: 0; }
+    .field select { min-width: 0; }
+    .contact-preferences { margin-top: 16px; }
+    .contact-preferences .field-help { grid-column: 1 / -1; }
     .field.full { grid-column: 1 / -1; }
     .field label, .group-label { color: var(--lhi-navy); font-weight: 800; }
     .field input, .field select, .field textarea {
@@ -741,6 +744,7 @@
     }
   </style>
   <script defer src="/js/analytics.js?v=20261208-spanish"></script>
+  <noscript><style>#leadForm { display: none; }</style></noscript>
 </head>
 <body class="get-help-page">
   <header class="lp-header">
@@ -787,6 +791,10 @@
 
     <section class="form-section" aria-labelledby="form-title">
       <div class="form-shell">
+        <noscript>
+          <h2>Request a call</h2>
+          <p>This form needs JavaScript to continue. You can <a href="tel:+18636403102">call David at (863) 640-3102</a> or leave your name and callback number. Please keep medical details out of voicemail.</p>
+        </noscript>
         <form name="get-help" method="POST" action="/thanks.html" data-netlify="true" data-netlify-honeypot="bot-field" id="leadForm" data-funnel-track data-funnel-event="Lead" data-funnel-name="get_help_default">
           <input type="hidden" name="form-name" value="get-help">
           <div hidden aria-hidden="true">
@@ -860,8 +868,8 @@
             <p class="step-help">Enter your 5-digit ZIP code and choose your coverage type.</p>
             <div class="field step1-zip-row">
               <label for="zipCode">5-digit ZIP code</label>
-              <input id="zipCode" name="zip_code" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="33805" autocomplete="postal-code" aria-describedby="zipCodeHelp" required>
-              <p class="field-help" id="zipCodeHelp">Use the Florida ZIP code where coverage will be used.</p>
+              <input id="zipCode" name="zip_code" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" aria-describedby="zipCodeHelp" required>
+              <p class="field-help" id="zipCodeHelp">Use your home ZIP code for the coverage you want to review.</p>
             </div>
             <fieldset>
               <legend class="visually-hidden">Coverage type</legend>
@@ -875,7 +883,7 @@
 
           <div class="form-step" data-step="2" hidden>
             <div class="step2-summary-bar" id="step2SummaryBar">
-              <span>Reviewing: <strong id="step2SummaryText">Florida Plan Review</strong></span>
+              <span>Reviewing: <strong id="step2SummaryText">Plan Review</strong></span>
               <button class="step2-summary-edit" type="button" data-prev>Edit ZIP / coverage</button>
             </div>
             <h2 tabindex="-1">How should David follow up?</h2>
@@ -918,37 +926,43 @@
             </fieldset>
             <p class="consent-help">Consent is not a condition of purchase. See the <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. Withdrawing one channel does not withdraw another.</p>
 
+            <div class="field-grid contact-preferences">
+              <div class="field">
+                <label for="preferredContact">Preferred contact method</label>
+                <select id="preferredContact" name="preferred_contact_method" aria-describedby="contactPreferenceHelp" required>
+                  <option value="First available" selected>First available</option>
+                  <option value="Phone call">Phone call</option>
+                  <option value="Text message">Text message</option>
+                  <option value="Email">Email</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bestTimeToReach">Best time to call (Eastern, optional)</label>
+                <select id="bestTimeToReach" name="best_time_to_reach" aria-describedby="contactPreferenceHelp">
+                  <option value="" selected>No preference</option>
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                </select>
+              </div>
+              <p class="field-help" id="contactPreferenceHelp">Choose a method you authorized above. Weekday evening calls end at 6:30 PM ET. A preference does not reserve an appointment.</p>
+              <p class="field-help" data-callback-note>David reviews requests during business hours.</p>
+              <div class="field full">
+                <label for="needTiming">When do you need help? (optional)</label>
+                <select id="needTiming" name="need_timing">
+                  <option value="">No preference</option>
+                  <option value="As soon as possible">As soon as possible</option>
+                  <option value="Within 30 days">Within 30 days</option>
+                  <option value="Preparing for a future date">Preparing for a future date</option>
+                  <option value="Just researching">Just researching</option>
+                </select>
+              </div>
+            </div>
+
             <details class="optional-panel">
               <summary id="optionalTitle">Optional details David can review before following up</summary>
               <p class="consent-help" id="optionalPrivacyNote">Do not enter medication names, medical details, policy or member numbers, Medicare numbers, Social Security numbers, or medical records in optional fields.</p>
-              <fieldset style="margin-top:12px;">
-                <legend class="group-label" style="margin-bottom:6px;">When do you need help?</legend>
-                <div class="option-grid">
-                  <label class="choice"><input type="radio" name="need_timing" value="As soon as possible" checked required><span>As soon as possible</span></label>
-                  <label class="choice"><input type="radio" name="need_timing" value="Within 30 days"><span>Within 30 days</span></label>
-                  <label class="choice"><input type="radio" name="need_timing" value="Preparing for a future date"><span>Preparing for a future date</span></label>
-                  <label class="choice"><input type="radio" name="need_timing" value="Just researching"><span>Just researching</span></label>
-                </div>
-              </fieldset>
               <div class="field-grid" style="margin-top:12px;">
-                <div class="field">
-                  <label for="preferredContact">Preferred contact method</label>
-                  <select id="preferredContact" name="preferred_contact_method" required>
-                    <option value="First available" selected>First available</option>
-                    <option value="Phone call">Phone call</option>
-                    <option value="Text message">Text message</option>
-                    <option value="Email">Email</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="bestTimeToReach">Best time to reach you</label>
-                  <select id="bestTimeToReach" name="best_time_to_reach" required>
-                    <option value="Anytime during business hours" selected>Anytime during business hours</option>
-                    <option value="Morning">Morning</option>
-                    <option value="Afternoon">Afternoon</option>
-                    <option value="Evening">Evening</option>
-                  </select>
-                </div>
                 <div class="field full">
                   <label for="currentCoverage">What coverage do you have now?</label>
                   <select id="currentCoverage" name="coverage_status">
@@ -1007,6 +1021,7 @@
     (function () {
       document.getElementById('leadForm').addEventListener('formdata', function (event) {
         if (event.formData.get('coverage_status') === '') event.formData.delete('coverage_status');
+        if (event.formData.get('need_timing') === '') event.formData.delete('need_timing');
       });
 
       // Select the ad introduction before deferred analytics cleans the landing URL.

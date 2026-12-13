@@ -2137,7 +2137,7 @@
 
   function mountMobileSmsStickyDock() {
     if (window.__LHI_TEST || typeof document === 'undefined' || !document.body || !document.querySelector) return;
-    if (document.getElementById('lhiMobileSmsDock')) return;
+    if (document.getElementById('lhiMobileSmsDock') || document.getElementById('thanksTitle')) return;
     if (document.querySelector('.lhi-lead-hero') || document.getElementById('lhi-lead-sticky-bar')) return;
     var existingSmsLink = document.querySelector('a[href^="sms:+18636403102"]');
     if (!existingSmsLink) return;
@@ -2161,7 +2161,7 @@
     dock.setAttribute('role', 'region');
     dock.setAttribute('aria-label', 'Quick text or call David Huff');
     dock.innerHTML =
-      '<a class="lhi-dock-sms" href="' + smsHref.replace(/"/g, '&quot;') + '" data-lhi-sms-cta="mobile_sticky_sms_dock" data-analytics-label="mobile_sticky_sms_dock">&#x1F4AC; Text David Your Doctor</a>' +
+      '<a class="lhi-dock-sms" href="' + smsHref.replace(/"/g, '&quot;') + '" data-lhi-sms-cta="mobile_sticky_sms_dock" data-analytics-label="mobile_sticky_sms_dock">&#x1F4AC; Text David</a>' +
       '<a class="lhi-dock-call" href="tel:+18636403102" data-analytics-label="mobile_sticky_call_dock">&#x1F4DE; (863) 640-3102</a>';
     document.body.appendChild(dock);
   }

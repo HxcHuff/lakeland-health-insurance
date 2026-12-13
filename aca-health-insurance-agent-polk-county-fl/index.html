@@ -246,6 +246,16 @@
               <div class="sitelink-lead-field"><label for="acaPolkLeadPhone">Phone</label><input id="acaPolkLeadPhone" name="phone" type="tel" autocomplete="tel" minlength="7" required></div>
               <div class="sitelink-lead-field"><label for="acaPolkLeadZip">ZIP code</label><input id="acaPolkLeadZip" name="zip_code" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="33805" required></div>
             </div>
+            <div class="sitelink-lead-field">
+              <label for="callbackTime">Best time to call (ET, optional)</label>
+              <select id="callbackTime" name="best_time_to_reach" aria-describedby="callbackNote" style="width:100%;min-height:44px;font-size:1rem">
+                <option value="">No preference</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option value="Evening">Evening (weekdays until 6:30 PM)</option>
+              </select>
+              <small id="callbackNote" data-callback-note>David reviews requests during business hours.</small>
+            </div>
             <fieldset class="sitelink-contact-options">
               <legend>Contact authorization</legend>
               <label class="sitelink-contact-choice"><input type="radio" name="preferred_contact_method" value="Phone call" required checked><span>I authorize a telephone call about this request.</span></label>

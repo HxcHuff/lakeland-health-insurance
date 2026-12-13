@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/css/paid-landing.css?v=20261016-pr337-lp3">
   <script defer src="/js/analytics.js?v=20261112-audit-release-v1"></script>
   <script defer src="/js/funnel.js?v=20261112-audit-release-v1"></script>
+  <script defer src="/js/site-phone.js?v=20261015-v6merge2"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -138,6 +139,16 @@
               <div>
                 <label for="zip_code">ZIP code</label>
                 <input type="text" id="zip_code" name="zip_code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="postal-code">
+              </div>
+              <div class="lp-field-full">
+                <label for="callbackTime">Best time to call (ET, optional)</label>
+                <select id="callbackTime" name="best_time_to_reach" aria-describedby="callbackNote" style="width:100%;min-height:44px;font-size:1rem">
+                  <option value="">No preference</option>
+                  <option>Morning</option>
+                  <option>Afternoon</option>
+                  <option value="Evening">Evening (weekdays until 6:30 PM)</option>
+                </select>
+                <small id="callbackNote" data-callback-note>David reviews requests during business hours.</small>
               </div>
               <div class="lp-field-full">
                 <label for="coverage_status">Coverage type</label>

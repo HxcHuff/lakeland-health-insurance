@@ -1670,9 +1670,12 @@ test('Subscriber form posts through /api/lead and never fires Lead', async () =>
   assert.ok(w.sessionStorage.getItem('lhi_submission_completed'), 'subscriber thank-you marker set');
 });
 
-test('completed lead receipt shows only the short follow-up message', () => {
-  assert.match(THANKS_SRC, /David will reach out shortly\./);
-  assert.match(THANKS_SRC, /\['thanksEyebrow', 'thanksSubtitle', 'nextGrid', 'ctaRow', 'privacyNote'\]\.forEach\(hide\)/);
+test('completed lead receipt keeps review hours visible without promising an immediate response', () => {
+  assert.match(THANKS_SRC, /Your request was received\./);
+  assert.match(THANKS_SRC, /David reviews requests during business hours/);
+  assert.match(THANKS_SRC, /'thanksSubtitle'\)\.setAttribute\('data-callback-receipt'/);
+  assert.doesNotMatch(THANKS_SRC, /reach out shortly|reach David right away|need help immediately/i);
+  assert.match(THANKS_SRC, /\['thanksEyebrow', 'nextGrid', 'ctaRow', 'privacyNote'\]\.forEach\(hide\)/);
   assert.match(THANKS_SRC, /\/js\/analytics\.js\?v=20261112-audit-release-v1/);
 });
 
@@ -2783,6 +2786,8 @@ test('funnel submitLeadViaApi unlocks buttons, shows inline errors without alert
       dispatchEvent(evt) { dispatched.push(evt); },
       dataLayer
     };
+    for (const el of form.elements) form.elements[el.name] = el;
+    sandbox.btoa = btoa;
     sandbox.window = sandbox;
     vm.createContext(sandbox);
     vm.runInContext(FUNNEL_SRC, sandbox, { filename: 'funnel.js' });
@@ -2814,12 +2819,47 @@ test('funnel submitLeadViaApi unlocks buttons, shows inline errors without alert
   assert.equal(retryable.form.__submitted, false);
   const inlineErrors = retryable.errNodes.filter((n) => n.getAttribute('data-lhi-form-error') === '1');
   assert.equal(inlineErrors.length, 1);
-  assert.match(inlineErrors[0].textContent, /wait a moment.*send your request again/i);
+  assert.match(inlineErrors[0].textContent, /review the form.*640-3102/i);
   assert.equal(retryable.dispatched.some((e) => e.type === 'lhi:lead-api-error' && e.detail.status === 422 && e.detail.form === retryable.form), true);
   const apiErrorEvent = retryable.dataLayer.find((entry) => entry && entry[0] === 'event' && entry[1] === 'lead_api_error');
   assert.ok(apiErrorEvent, 'lead_api_error GA4 event emitted');
   assert.equal(JSON.stringify(apiErrorEvent).includes('jane@example.com'), false);
   assert.equal(JSON.stringify(apiErrorEvent).includes('Jane Example'), false);
+
+  const oldStart = String(Date.now() - 5 * 3600000);
+  const stale = runSubmitScenario({
+    pathname: '/blog/houston-methodist-memorial-hermann-aca-medicare-2027.html',
+    formName: 'site-aca-lead',
+    fields: { 'form-name': 'site-aca-lead', full_name: 'Synthetic Example', started_at: oldStart, human_check: btoa(oldStart + ':lakeland-human') },
+    fetchImpl: async () => ({ ok: false, status: 422, json: async () => ({ error: 'stale_submission' }) })
+  });
+  stale.formListeners.submit({ preventDefault() {}, stopImmediatePropagation() {} });
+  await flushPromises(16);
+  const refreshed = stale.form.elements.started_at.value;
+  assert.ok(Number(refreshed) > Number(oldStart));
+  assert.equal(stale.form.elements.human_check.value, btoa(refreshed + ':lakeland-human'));
+  assert.equal(stale.form.elements.full_name.value, 'Synthetic Example');
+  assert.equal(stale.form.__submitted, false);
+  assert.equal(stale.submitBtn.disabled, false);
+  assert.match(stale.dispatched.find(e => e.type === 'lhi:lead-api-error').detail.message, /expired/);
+  assert.doesNotMatch(JSON.stringify(stale.dataLayer), /Synthetic Example|generate_lead/);
+
+  stale.formListeners.submit({ preventDefault() {}, stopImmediatePropagation() {} });
+  await flushPromises(16);
+  assert.match(stale.dispatched.filter(e => e.type === 'lhi:lead-api-error').at(-1).detail.message, /call .*640-3102/);
+
+  const offline = runSubmitScenario({
+    pathname: '/get-help/', formName: 'get-help',
+    fields: { 'form-name': 'get-help', full_name: 'Synthetic Example' },
+    fetchImpl: async () => { throw new Error('Network unavailable'); }
+  });
+  offline.sandbox.window.navigator = { onLine: false };
+  offline.formListeners.submit({ preventDefault() {}, stopImmediatePropagation() {} });
+  await flushPromises(16);
+  assert.equal(offline.form.__submitted, false);
+  assert.equal(offline.submitBtn.disabled, false);
+  assert.equal(offline.form.elements.full_name.value, 'Synthetic Example');
+  assert.match(offline.dispatched.find(e => e.type === 'lhi:lead-api-error').detail.message, /offline/);
 
   // Case 2: AbortError on /lp/aca/ -> timeout & native fallback telemetry + AbortSignal passed
   let seenSignal = null;

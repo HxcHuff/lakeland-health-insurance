@@ -2246,7 +2246,7 @@
 
             <div id="acaSoftGateModalFormMount">
                 <div id="acaSoftGateFormPanel">
-                    <form class="sitelink-lead-form" name="get-help" method="POST" action="/thanks.html" data-netlify="true" data-netlify-honeypot="bot-field" id="acaEstimatorSoftGateForm" data-sitelink-lead-form data-sitelink-v2-consent data-sitelink-inline-thank-you data-funnel-track data-funnel-event="Lead" data-funnel-name="aca_estimator_soft_gate_lead" data-inline-thank-you-message="Thanks — David received your request and will reach out during your selected window." aria-label="Optional 2027 ACA carrier breakdown and appointment request">
+                    <form class="sitelink-lead-form" name="get-help" method="POST" action="/thanks.html" data-netlify="true" data-netlify-honeypot="bot-field" id="acaEstimatorSoftGateForm" data-sitelink-lead-form data-sitelink-v2-consent data-sitelink-inline-thank-you data-funnel-track data-funnel-event="Lead" data-funnel-name="aca_estimator_soft_gate_lead" data-inline-thank-you-message="David reviews requests during business hours and will consider your preferred contact time." aria-label="Optional 2027 ACA carrier breakdown and appointment request">
                         <input type="hidden" name="form-name" value="get-help">
                         <div hidden aria-hidden="true">
                             <label>Do not fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -2319,14 +2319,14 @@
                                 <input id="acaSoftGateZip" name="zip_code" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="5-digit ZIP code" required>
                             </div>
                             <div class="aca-soft-gate-field">
-                                <label for="acaSoftGateTime">How should David send your 2027 options?</label>
-                                <select id="acaSoftGateTime" name="best_time_to_reach">
-                                    <option id="acaSoftGateTimeTextOpt" value="Text me my 2027 Carrier & Doctor Breakdown first" selected>Text me my 2027 Carrier &amp; Doctor Breakdown first</option>
-                                    <option value="10-Min Phone Review - Today / ASAP">10-Min Phone Review &mdash; Today / ASAP</option>
-                                    <option value="10-Min Phone Review - Morning (9am-12pm)">10-Min Phone Review &mdash; Morning (9am&ndash;12pm)</option>
-                                    <option value="10-Min Phone Review - Afternoon (12pm-5pm)">10-Min Phone Review &mdash; Afternoon (12pm&ndash;5pm)</option>
-                                    <option value="10-Min Phone Review - Evening (5pm-7pm)">10-Min Phone Review &mdash; Evening (5pm&ndash;7pm)</option>
+                                <label for="acaSoftGateTime">Best time to call (ET, optional)</label>
+                                <select id="acaSoftGateTime" name="best_time_to_reach" aria-describedby="callbackNote">
+                                    <option value="">No preference</option>
+                                    <option>Morning</option>
+                                    <option>Afternoon</option>
+                                    <option value="Evening">Evening (weekdays until 6:30 PM)</option>
                                 </select>
+                                <small id="callbackNote" data-callback-note>David reviews requests during business hours.</small>
                             </div>
                             <div class="aca-soft-gate-field full-span">
                                 <label for="acaSoftGateDoctors">Doctors, clinic, or current carrier (optional &mdash; do not enter medical conditions)</label>
@@ -3212,13 +3212,6 @@
             var modalSub = document.getElementById('acaSoftGateSub');
             if (modalSub) {
                 modalSub.textContent = 'Optional: Have David Huff (Licensed Agent \u00b7 NPN #18213932) text or call you with the exact 2027 ' + info.name + ' Marketplace plan IDs for your ZIP code and doctors, or view the full breakdown below. Calculator inputs stay in your browser.';
-            }
-
-            var timeTextOpt = document.getElementById('acaSoftGateTimeTextOpt');
-            if (timeTextOpt) {
-                var optLabel = 'Text me my 2027 ' + info.name + ' Carrier & Doctor Breakdown first';
-                timeTextOpt.value = optLabel;
-                timeTextOpt.textContent = optLabel;
             }
 
             var reopenBtn = document.getElementById('reopen-soft-gate-btn');

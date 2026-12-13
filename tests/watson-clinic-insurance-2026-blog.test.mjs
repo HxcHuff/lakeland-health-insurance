@@ -75,16 +75,17 @@ test('Watson blog keeps #318 internal links', () => {
   assert.match(html, /href="\/retiring-and-medicare-lakeland-fl\/"/);
 });
 
-test('Watson blog includes mid-article Text Me Your Doctor SMS CTA', () => {
+test('Watson blog offers a callback without requesting medical information by text', () => {
   const html = source();
   assert.match(html, /lhi-sms-doctor-cta/);
   assert.match(html, /Checking whether your Watson Clinic doctor is in network for 2027\?/);
   assert.match(
     html,
-    /href="sms:\+18636403102\?body=Hi%20David%2C%20can%20you%20check%20if%20my%20Watson%20Clinic%20doctor%20is%20in-network%3F"/
+    /href="sms:\+18636403102\?body=Hi%20David%2C%20could%20you%20call%20me%20about%20a%202027%20network%20check%3F"/
   );
   assert.match(html, /data-lhi-sms-cta="watson_doctor_network_2027"/);
-  assert.match(html, /Text me your doctor:/);
+  assert.match(html, /Text David for a callback/);
+  assert.doesNotMatch(html, /Text me your doctor/i);
   assert.match(html, /\(863\) 640-3102/);
 });
 

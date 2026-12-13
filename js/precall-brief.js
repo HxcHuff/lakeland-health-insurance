@@ -390,33 +390,10 @@
   }
 
   function getLakelandDeskStatus() {
-    try {
-      var fmt = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'short',
-        hour: 'numeric',
-        minute: 'numeric',
-        hour12: false
-      });
-      var parts = fmt.formatToParts(new Date());
-      var map = {};
-      parts.forEach(function (p) { map[p.type] = p.value; });
-      var day = map.weekday || '';
-      var hr = parseInt(map.hour || '12', 10);
-      var min = parseInt(map.minute || '0', 10);
-      var mins = hr * 60 + min;
-      var isWeekdayOpen = (day === 'Mon' || day === 'Tue' || day === 'Wed' || day === 'Thu' || day === 'Fri') && mins >= 510 && mins <= 1110;
-      var isSatOpen = day === 'Sat' && mins >= 570 && mins <= 930;
-      if (isWeekdayOpen || isSatOpen) {
-        return {
-          open: true,
-          label: 'Lakeland Desk Window Open · Call now to run the remaining 2027 checks live in ~5 to 10 minutes'
-        };
-      }
-    } catch (e) {}
+    var desk = window.LHICallbackHours && window.LHICallbackHours.current();
     return {
-      open: false,
-      label: 'Priority Callback Queue · Text your Brief Code below or request a follow-up online'
+      open: Boolean(desk && desk.mode === 'available'),
+      label: desk ? desk.note : 'David reviews requests during business hours.'
     };
   }
 
@@ -428,18 +405,9 @@
     return '"Hi David, I ran the 2027 pre-check on your site (Brief #' + briefCode + ')' + sysPart + planPart + pharmPart + '. Can we run the live 2027 plan-ID and cost cross-check?"';
   }
 
-  function buildPhiSafeSmsHref(state, briefCode, pharmResult, isPostLead) {
-    /* Strictly non-PHI structural routing tags only: never user free-text notes or medications. */
-    var laneLabel = state.lane === 'aca' ? 'Under-65 Marketplace' : state.lane === 'medicare' ? 'Medicare' : '2027 Plan Check';
-    var sysNames = state.systems.map(function (k) { return SYSTEMS[k] ? SYSTEMS[k].shortLabel : ''; }).filter(Boolean);
-    var tags = ['Brief #' + briefCode, laneLabel];
-    if (sysNames.length) tags.push(sysNames.slice(0, 2).join(' + '));
-    if (pharmResult && pharmResult.chain && pharmResult.chain !== 'Selected Pharmacy') tags.push(pharmResult.chain + ' Pharmacy');
-    var intro = isPostLead
-      ? 'Hi David, I just submitted my request and built my 2027 pre-check (' + tags.join(' · ') + '). '
-      : 'Hi David, I built my 2027 pre-check on your site (' + tags.join(' · ') + '). ';
-    var body = intro + 'When you have a few minutes, can we run the live 2027 plan-ID lookup?';
-    return 'sms:' + PHONE_E164 + '?body=' + encodeURIComponent(body);
+  function buildPhiSafeSmsHref() {
+    // Keep the visitor's plan, locations and worksheet selections off SMS.
+    return 'sms:' + PHONE_E164 + '?body=' + encodeURIComponent('Hi David, could we arrange a call about my plan review?');
   }
 
   function buildPendingLiveChecks(state, pharmResult) {
@@ -718,7 +686,7 @@
       }
 
       if (smsBtn) {
-        smsBtn.setAttribute('href', buildPhiSafeSmsHref(state, briefCode, pharmResult, Boolean(postLead)));
+        smsBtn.setAttribute('href', buildPhiSafeSmsHref());
       }
 
       if (secondaryActionBtn) {
@@ -1022,7 +990,7 @@
       }
 
       if (smsBtn) {
-        smsBtn.setAttribute('href', buildPhiSafeSmsHref(state, briefCode, pharmResult, true));
+        smsBtn.setAttribute('href', buildPhiSafeSmsHref());
       }
 
       saveState(state);

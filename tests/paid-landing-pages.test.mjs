@@ -60,7 +60,9 @@ for (const [label, html, canonical, formName] of [
     for (const field of ['full_name', 'phone', 'zip_code', 'coverage_status']) {
       assert.match(form, new RegExp(`name="${field}"[^>]*required`), `${label} requires ${field}`);
     }
-    assert.doesNotMatch(form, /name="(?:email|best_time_to_reach|age_timeline|household_size)"/);
+    assert.doesNotMatch(form, /name="(?:email|age_timeline|household_size)"/);
+    assert.match(form, /<select[^>]*name="best_time_to_reach"[^>]*>\s*<option value="">No preference/);
+    assert.doesNotMatch(form, /<select[^>]*name="best_time_to_reach"[^>]*required/);
     assert.match(form, /Reply STOP to cancel or HELP for help/);
     for (const field of ['utm_source', 'gclid', 'gbraid', 'wbraid', 'gad_campaignid', 'first_gclid', 'first_gbraid', 'first_wbraid', 'first_gad_campaignid']) {
       assert.match(form, new RegExp(`name="${field}"`), `${label} declares ${field}`);

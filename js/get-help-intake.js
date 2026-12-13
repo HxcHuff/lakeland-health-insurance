@@ -810,6 +810,27 @@
     return coverageStateFromReferrer(referrerValue);
   }
 
+  function updateZipHelp(state) {
+    var help = byId('zipCodeHelp');
+    if (!help || (document.documentElement && document.documentElement.lang === 'es')) return;
+    // Only use locally defined names for display. Routing and disclosures use the original state logic.
+    var code = allowlistedCoverageState(state);
+    var slug = code === 'FL' ? 'florida' : Object.keys(STATE_SLUG_TO_CODE).find(function (key) {
+      return STATE_SLUG_TO_CODE[key] === code;
+    });
+    var name = slug && slug.split('-').map(function (word) {
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }).join(' ');
+    var title = byId('form-title');
+    var orlandoShortcut = byId('orlando-plan-shortcut');
+    if (title && (!orlandoShortcut || orlandoShortcut.hidden)) {
+      title.textContent = name ? 'Start your ' + name + ' plan review' : 'Start your plan review';
+    }
+    help.textContent = name
+      ? 'For coverage in ' + name + ', enter your home ZIP code.'
+      : 'Use your home ZIP code for the coverage you want to review.';
+  }
+
   function isOutOfStateMedicareCoverageState(code) {
     if (!code) return false;
     return !hasOwn(LICENSED_MEDICARE_STATES, code);
@@ -1138,7 +1159,7 @@
     var copy = byId('intent-copy');
     if (copy) copy.textContent = cfg.intro;
     var eyebrow = byId('intent-eyebrow');
-    if (eyebrow) eyebrow.textContent = intentKey === 'not-sure' ? 'Licensed Florida Plan Review' : cfg.label;
+    if (eyebrow) eyebrow.textContent = intentKey === 'not-sure' ? 'Plan Review' : cfg.label;
     var privacyNote = byId('optionalPrivacyNote');
     if (privacyNote) privacyNote.hidden = false;
     var healthSherpa = byId('healthSherpaSecondary');
@@ -1440,6 +1461,7 @@
     if (hideMedicare && selected === 'medicare') selected = 'under-65';
     renderIntentOptions(selected, hideMedicare);
     applyIntent(selected);
+    updateZipHelp(zipToUsStateCode(initialZip) || coverageState);
     syncGetHelpMedicareDisclosures(coverageState);
     if (hideMedicare) {
       window.addEventListener('load', function () {
@@ -1455,8 +1477,9 @@
             try { window.lhiTrackFormStart('leadForm'); } catch (e) {}
           }
           var cleaned = String(zipEl.value || '').replace(/\D/g, '').slice(0, 5);
+          var derived = zipToUsStateCode(cleaned);
+          updateZipHelp(cleaned.length === 5 ? derived : coverageState);
           if (cleaned.length === 5) {
-            var derived = zipToUsStateCode(cleaned);
             if (derived) {
               setValue('coverageStateInput', derived);
               setValue('stateInput', derived);
