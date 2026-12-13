@@ -65,7 +65,9 @@
       padding: 36px 28px;
       border-radius: 8px;
     }
-    .thanks-hero .eyebrow { color: var(--gold); }
+    .thanks-hero .eyebrow { color: #fff; }
+    .thanks-hero .subtitle { margin-bottom: 0; }
+    .thanks-wrap [hidden] { display: none !important; }
     .thanks-hero h1 { color: #fff; }
     .thanks-hero .subtitle { color: rgba(255,255,255,0.9); }
     .thanks-wrap {
@@ -343,22 +345,22 @@
 
   <main class="thanks-wrap">
     <section class="hero thanks-hero" aria-labelledby="thanksTitle">
-      <p class="eyebrow" id="thanksEyebrow">Request received</p>
+      <p class="eyebrow" id="thanksEyebrow">Lakeland Health Insurance</p>
       <h1 id="thanksTitle">Your request was received.</h1>
-      <p class="subtitle" id="thanksSubtitle">David reviews each request and will follow up from (863) 640-3102 during normal business hours.</p>
+      <p class="subtitle" id="thanksSubtitle">David reviews requests during business hours. You do not need to submit your request again.</p>
     </section>
     <section class="thanks-panel">
 
       <div class="instant-book-card" id="instantBookCard">
-        <span class="instant-book-badge">Direct Line · Save This Number</span>
-        <h2>Want to reach David right away?</h2>
-        <p>David reviews requests in order and follows up directly from (863) 640-3102. If your issue is time-sensitive, call or text him now.</p>
+        <span class="instant-book-badge">David Huff · Licensed insurance agent</span>
+        <h2>Save David’s number</h2>
+        <p>David Huff follows up from (863) 640-3102. Save this number so you recognize his call.</p>
         <div class="cta-row" style="margin-top: 10px;">
-          <a class="btn btn-book-gold" href="tel:+18636403102" data-analytics-label="thanks_immediate_call">Call David now: (863) 640-3102</a>
+          <a class="btn btn-book-gold" href="tel:+18636403102" data-analytics-label="thanks_immediate_call">Call (863) 640-3102</a>
           <a class="btn btn-secondary" href="sms:+18636403102">Text (863) 640-3102</a>
         </div>
         <div class="instant-book-caller-note">
-          <strong>Important:</strong> Save <strong>(863) 640-3102</strong> in your phone contacts now so your phone&rsquo;s spam filter doesn&rsquo;t silence David&rsquo;s call or text.
+          For your privacy, keep medical details, prescriptions and ID numbers out of text messages.
         </div>
       </div>
 
@@ -384,7 +386,7 @@
       <div class="spot-check-card" id="thanksInteractiveSpotCheck">
         <span class="spot-check-eyebrow">Step 2 While You Wait &middot; Instant 2027 Preview (Stays in Your Browser)</span>
         <h2>Tap your clinics or pharmacy to preview 2027 local network watchouts right now</h2>
-        <p style="margin:0 0 14px; color:var(--muted); font-size:0.95rem; line-height:1.55;">See which 2027 Polk County and Central Florida contract shifts apply to you, plus unlock a Pre-Call Brief Code if you want to skip the callback queue and run the live carrier lookup with David right now.</p>
+        <p style="margin:0 0 14px; color:var(--muted); font-size:0.95rem; line-height:1.55;">Choose the locations you want to discuss with David. Keep the summary for your conversation.</p>
 
         <div style="margin-bottom: 12px;">
           <strong style="display:block; font-size:0.86rem; color:var(--navy);">1. Tap any health systems or hospitals you use:</strong>
@@ -436,13 +438,13 @@
             <strong style="display:block; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em; color:#fde68a;">3 Contract-Level Items Locked for David&rsquo;s Live Carrier Lookup:</strong>
             <ul id="thanksSpotPending"></ul>
             <div style="background:rgba(255,255,255,0.1); border-left:3px solid #D4A843; border-radius:6px; padding:8px 11px; margin-bottom:10px;">
-              <span style="display:block; font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#fde68a; margin-bottom:2px;">Want to skip the wait? Read this when David answers:</span>
+              <span style="display:block; font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#fde68a; margin-bottom:2px;">What to ask David during your call</span>
               <p id="thanksSpotOpener" style="margin:0; font-size:0.88rem; color:#ffffff; font-weight:600; line-height:1.45;"></p>
             </div>
             <p id="thanksSpotDeskStatus" style="margin:0 0 10px; font-size:0.81rem; color:rgba(255,255,255,0.9);"></p>
             <div class="cta-row" style="margin-top:0;">
-              <a class="btn btn-book-gold" href="tel:+18636403102" data-analytics-label="thanks_spotcheck_call">Call David Now (863) 640-3102</a>
-              <a class="btn btn-secondary" id="thanksSpotSmsBtn" href="sms:+18636403102?body=Hi%20David%2C%20I%20just%20submitted%20my%20request%20and%20built%20my%202027%20pre-check.%20Can%20we%20run%20the%20live%202027%20plan-ID%20lookup%3F" data-lhi-sms-cta="thanks_spotcheck_sms" data-analytics-label="thanks_spotcheck_sms">Text My Brief Code to David</a>
+              <a class="btn btn-book-gold" href="tel:+18636403102" data-analytics-label="thanks_spotcheck_call">Call David (863) 640-3102</a>
+              <a class="btn btn-secondary" id="thanksSpotSmsBtn" href="sms:+18636403102?body=Hi%20David%2C%20I%20just%20submitted%20my%20request%20and%20built%20my%202027%20pre-check.%20Can%20we%20run%20the%20live%202027%20plan-ID%20lookup%3F" data-lhi-sms-cta="thanks_spotcheck_sms" data-analytics-label="thanks_spotcheck_sms">Text David about a callback</a>
               <a class="btn btn-secondary" href="/provider-prescription-check/#interactive-verification-worksheet">Open Full Printable Worksheet &rarr;</a>
             </div>
           </div>
@@ -506,8 +508,8 @@
       }
 
       if (isLeadConfirmation) {
-        text('thanksTitle', 'David will reach out shortly.');
-        ['thanksEyebrow', 'thanksSubtitle', 'nextGrid', 'ctaRow', 'privacyNote'].forEach(hide);
+        document.getElementById('thanksSubtitle').setAttribute('data-callback-receipt', '');
+        ['thanksEyebrow', 'nextGrid', 'ctaRow', 'privacyNote'].forEach(hide);
         return;
       }
       if (kind === 'Subscriber') {
@@ -611,7 +613,7 @@
       }
       text('thanksEyebrow', selected.eyebrow);
       text('thanksTitle', selected.title);
-      text('thanksSubtitle', selected.subtitle || 'David personally reviews each request and will call or text during normal business hours. If you need help immediately, call (863) 640-3102.');
+      text('thanksSubtitle', selected.subtitle || 'David reviews requests during business hours. You can also call (863) 640-3102.');
       list('prepareList', selected.prepare);
       list('actionList', selected.actions);
       var ctaRow = document.getElementById('ctaRow');

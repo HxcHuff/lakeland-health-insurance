@@ -90,30 +90,6 @@
     (d.head || d.documentElement).appendChild(script);
   }
 
-  function defaultAutofilledCoverageStatus(form) {
-    if (!form) return;
-    var select = form.querySelector('select[name="coverage_status"]');
-    if (!select || String(select.value || '').trim()) return;
-    var nameInput = form.querySelector('input[name="full_name"]');
-    var phoneInput = form.querySelector('input[name="phone"]');
-    var zipInput = form.querySelector('input[name="zip_code"]');
-    var hasContact = Boolean(
-      (nameInput && String(nameInput.value || '').trim()) ||
-      (phoneInput && String(phoneInput.value || '').trim()) ||
-      (zipInput && String(zipInput.value || '').trim())
-    );
-    if (!hasContact) return;
-    var preferredOrder = ['current_plan_review', 'not_sure', 'medicare_advantage', 'individual_marketplace'];
-    for (var i = 0; i < preferredOrder.length; i += 1) {
-      var candidate = preferredOrder[i];
-      var opt = select.querySelector('option[value="' + candidate + '"]');
-      if (opt) {
-        select.value = candidate;
-        return;
-      }
-    }
-  }
-
   function zipToStateCode(rawZip) {
     var digits = String(rawZip || '').replace(/\D/g, '').slice(0, 5);
     if (digits.length !== 5) return '';
@@ -186,7 +162,8 @@
   }
 
   function syncStep1CoverageToLeadForm(form, rawIntent) {
-    if (!form) return;
+    // A Step 1 coverage category cannot establish a specific plan or overwrite a visitor's choice.
+    if (!form || form.hasAttribute('data-lhi-site-lead-form')) return;
     var intent = String(rawIntent || '').trim().toLowerCase();
     var choiceRadio = form.querySelector('input[name="coverage_choice"][value="' + (intent === 'medicare' ? 'medicare' : 'marketplace') + '"]');
     if (choiceRadio) {
@@ -361,30 +338,55 @@
     });
   }
 
+  function addCallbackPreference(form, fields) {
+    if (form.querySelector('select[name="best_time_to_reach"]')) return;
+    // The canonical ACA and Medicare pages declare this field for Netlify's HTML parser.
+    var declaration = form.querySelector('input[type="hidden"][name="best_time_to_reach"]');
+    var field = d.createElement('div');
+    field.className = 'lhi-lead-hero__field lhi-lead-hero__field--full lhi-lead-hero__callback';
+    var label = d.createElement('label');
+    var time = d.createElement('select');
+    time.name = 'best_time_to_reach';
+    time.id = form.id + '_best_time_to_reach';
+    label.htmlFor = time.id;
+    label.textContent = 'Best time to call (ET, optional)';
+    ['', 'Morning', 'Afternoon', 'Evening'].forEach(function (value) {
+      var option = d.createElement('option');
+      option.value = value;
+      option.textContent = value || 'No preference';
+      time.appendChild(option);
+    });
+    var evening = d.createElement('p');
+    evening.className = 'lhi-lead-hero__quick-note';
+    evening.id = time.id + '_evening';
+    evening.setAttribute('aria-live', 'polite');
+    time.addEventListener('change', function () {
+      evening.textContent = time.value === 'Evening' ? 'Weekday evenings until 6:30 p.m. Eastern.' : '';
+    });
+    var note = d.createElement('p');
+    note.className = 'lhi-lead-hero__quick-note';
+    note.id = time.id + '_note';
+    note.setAttribute('data-callback-note', '');
+    note.setAttribute('aria-live', 'polite');
+    time.setAttribute('aria-describedby', evening.id + ' ' + note.id);
+    field.append(label, time, evening, note);
+    var zip = fields.querySelector('input[name="zip_code"]');
+    var zipField = zip && zip.closest('.lhi-lead-hero__field');
+    fields.insertBefore(field, zipField && zipField.parentNode === fields ? zipField.nextSibling : fields.firstChild);
+    if (declaration) declaration.remove();
+  }
+
   function simplifyLeadHeroForm(form) {
     if (!form || form.__lhiQuickSimplified) return;
     var fieldsWrap = form.querySelector('.lhi-lead-hero__fields');
     if (!fieldsWrap) return;
     form.__lhiQuickSimplified = true;
 
-    // Pre-select a smart default coverage_status so 3-field quick submit (Name, Phone, ZIP) never hits a required blocker
+    addCallbackPreference(form, fieldsWrap);
     var select = form.querySelector('select[name="coverage_status"]');
-    if (select && !String(select.value || '').trim()) {
-      var isMed = isMedicareLeadSurface() || form.getAttribute('name') === 'site-medicare-lead';
-      var path = String(w.location && w.location.pathname || '').toLowerCase();
-      var order = isMed
-        ? ['medicare_advantage', 'current_plan_review', 'not_sure']
-        : (path.indexOf('hospital') !== -1 || path.indexOf('clinic') !== -1 || path.indexOf('moffitt') !== -1 || path.indexOf('adventhealth') !== -1)
-          ? ['current_plan_review', 'not_sure', 'individual_marketplace']
-          : ['not_sure', 'current_plan_review', 'individual_marketplace', 'medicare_advantage'];
-      for (var i = 0; i < order.length; i += 1) {
-        var opt = select.querySelector('option[value="' + order[i] + '"]');
-        if (opt) {
-          select.value = order[i];
-          break;
-        }
-      }
+    if (select) {
       select.removeAttribute('required');
+      if (!select.value && select.querySelector('option[value="not_sure"]')) select.value = 'not_sure';
     }
 
     // Collapse secondary fields (coverage_status + optional providers) behind a 1-click toggle
@@ -409,6 +411,8 @@
 
       var extrasWrap = d.createElement('div');
       extrasWrap.className = 'lhi-lead-hero__extras is-collapsed';
+      extrasWrap.id = form.id + '_extras';
+      toggleBtn.setAttribute('aria-controls', extrasWrap.id);
       firstOpt.parentNode.insertBefore(toggleBtn, firstOpt);
       firstOpt.parentNode.insertBefore(extrasWrap, firstOpt);
       optionalFieldEls.forEach(function (el) {
@@ -422,15 +426,6 @@
           ? '+ Add plan type or doctors (optional)'
           : '− Hide optional details';
       });
-    }
-
-    // Add concise speed & trust reassurance above submit button
-    var submitBtn = form.querySelector('.lhi-lead-hero__submit, button[type="submit"]');
-    if (submitBtn && !form.querySelector('.lhi-lead-hero__quick-note')) {
-      var note = d.createElement('p');
-      note.className = 'lhi-lead-hero__quick-note';
-      note.textContent = '3 quick fields · Takes 20 seconds · Goes directly to David Huff (no call centers)';
-      submitBtn.parentNode.insertBefore(note, submitBtn);
     }
   }
 
@@ -455,25 +450,14 @@
       form.addEventListener('focusin', ensureFunnelScriptLoaded, { capture: true, passive: true });
       form.addEventListener('pointerdown', ensureFunnelScriptLoaded, { capture: true, passive: true });
       form.addEventListener('keydown', function (ev) {
-        if (ev && ev.key === 'Enter') {
-          ensureFunnelScriptLoaded();
-          defaultAutofilledCoverageStatus(form);
-        }
-      }, { capture: true });
-      form.addEventListener('invalid', function (ev) {
-        if (ev && ev.target && ev.target.name === 'coverage_status') {
-          defaultAutofilledCoverageStatus(form);
-        }
+        if (ev && ev.key === 'Enter') ensureFunnelScriptLoaded();
       }, { capture: true });
       var submitBtn = form.querySelector('.lhi-lead-hero__submit, button[type="submit"]');
       if (submitBtn) {
         if (!submitBtn.dataset.lhiOrigLabel) {
           submitBtn.dataset.lhiOrigLabel = submitBtn.textContent || 'Submit';
         }
-        submitBtn.addEventListener('click', function () {
-          ensureFunnelScriptLoaded();
-          defaultAutofilledCoverageStatus(form);
-        }, { capture: true });
+        submitBtn.addEventListener('click', ensureFunnelScriptLoaded, { capture: true });
       }
       var heroFallbackTimer = 0;
       function resetHeroSubmit(detail) {
@@ -493,7 +477,6 @@
         resetHeroSubmit(evt && evt.detail);
       });
       form.addEventListener('submit', function () {
-        defaultAutofilledCoverageStatus(form);
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = 'Sending...';
@@ -519,13 +502,12 @@
     }
   }
 
-  function leadScrollTarget() {
-    return (
-      d.querySelector('.lhi-lead-hero__intro .lhi-lead-hero__title') ||
-      d.querySelector('.lhi-lead-hero__intro') ||
-      d.getElementById('lhi-lead-hero') ||
-      d.getElementById('lhi-site-lead-form')
-    );
+  function focusLeadForm() {
+    var card = d.getElementById('lhi-site-lead-form') || d.querySelector('.lhi-lead-hero__card');
+    if (!card) return;
+    var field = card.querySelector('input[name="full_name"]');
+    if (field) field.focus({ preventScroll: true });
+    scrollToLeadTarget(card);
   }
 
   function leadScrollOffsetPx() {
@@ -537,7 +519,8 @@
   function scrollToLeadTarget(target) {
     if (!target) return;
     var top = target.getBoundingClientRect().top + w.pageYOffset - leadScrollOffsetPx();
-    w.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    var reduceMotion = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    w.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'instant' : 'smooth' });
   }
 
   function setLeadFormInView(inView) {
@@ -820,9 +803,22 @@
     }
     var quote = bar.querySelector('[data-lhi-sticky-quote]');
     if (quote) {
+      function updateAction(state) {
+        var available = state && state.mode === 'available';
+        var label = available ? quoteLabel : 'Request callback';
+        if (quote.textContent !== label) quote.textContent = label;
+        // Keep keyboard and visual order aligned, including changes while the bar has focus.
+        if (quote !== (available ? bar.lastElementChild : bar.firstElementChild)) {
+          var focused = d.activeElement === quote;
+          bar.insertBefore(quote, available ? null : bar.firstElementChild);
+          if (focused) quote.focus({ preventScroll: true });
+        }
+      }
+      updateAction(w.LHICallbackHours && w.LHICallbackHours.current());
+      d.addEventListener('lhi:desk-change', function (event) { updateAction(event.detail); });
       quote.addEventListener('click', function (event) {
-        if (event && typeof event.preventDefault === 'function') event.preventDefault();
-        scrollToLeadTarget(leadScrollTarget());
+        event.preventDefault();
+        focusLeadForm();
       });
     }
     return bar;
@@ -948,6 +944,7 @@
     consolidateBlogHeroCopy();
     wireHeroStep1MicroIntakes();
     wireSiteLeadForms();
+    if (w.LHICallbackHours && typeof w.LHICallbackHours.render === 'function') w.LHICallbackHours.render();
     ensureLeadHeroTrustStrip();
     syncMedicareScopeNotes();
     var bar = ensureStickyBar();

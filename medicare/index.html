@@ -283,6 +283,16 @@
                 <div class="sitelink-lead-field"><label for="medicareLeadPhone">Phone, if choosing call or text</label><input id="medicareLeadPhone" name="phone" type="tel" autocomplete="tel" minlength="7"></div>
                 <div class="sitelink-lead-field"><label for="medicareLeadEmail">Email, if choosing email</label><input id="medicareLeadEmail" name="email" type="email" autocomplete="email"></div>
               </div>
+              <div class="sitelink-lead-field">
+                <label for="callbackTime">Best time to call (ET, optional)</label>
+                <select id="callbackTime" name="best_time_to_reach" aria-describedby="callbackNote" style="width:100%;min-height:44px;font-size:1rem">
+                  <option value="">No preference</option>
+                  <option>Morning</option>
+                  <option>Afternoon</option>
+                  <option value="Evening">Evening (weekdays until 6:30 PM)</option>
+                </select>
+                <small id="callbackNote" data-callback-note>David reviews requests during business hours.</small>
+              </div>
               <fieldset class="sitelink-contact-options">
                 <legend>Choose one way David may respond</legend>
                 <label class="sitelink-contact-choice"><input type="radio" name="preferred_contact_method" value="Phone call" required><span>I authorize a telephone call about this request.</span></label>

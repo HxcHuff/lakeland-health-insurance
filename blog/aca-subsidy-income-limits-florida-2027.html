@@ -402,7 +402,7 @@
 <p class="lhi-hero-lede">How 2027 Advance Premium Tax Credits work in Florida: use the live 2027 calculator below to check your household's exact Federal Poverty Level percentage, Silver Cost-Sharing Reduction tier, and 400% FPL cliff buffer.</p></div>
 <div class="lhi-hero-deferred-block"><div class="cta-row">
         <a class="cta-button secondary" href="#lhi-lead-hero">Check 2027 Doctors &amp; Plans &darr;</a>
-          <a class="cta-button lhi-hero-gold-primary" href="sms:+18636403102?body=Hi%20David%2C%20can%20you%20help%20me%20check%20my%202027%20ACA%20subsidy%20and%20income%20limits%20in%20Florida%3F" data-lhi-sms-cta="aca_subsidy_income_limits_florida_2027_sms">Text David for a 2027 Subsidy Check</a>
+          <a class="cta-button lhi-hero-gold-primary" href="sms:+18636403102?body=Hi%20David%2C%20could%20you%20call%20me%20about%20the%202027%20ACA%20subsidy%20calculator%3F" data-lhi-sms-cta="aca_subsidy_income_limits_florida_2027_sms">Text David for a 2027 Subsidy Check</a>
           <a class="cta-button secondary" href="tel:+18636403102">Call (863) 640-3102</a>
         </div></div>
   </div>
@@ -535,7 +535,7 @@
           <div class="cta-row" style="margin-top: 16px; justify-content: space-between;">
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <a class="cta-button lhi-hero-gold-primary" id="ic-send-to-form-btn" href="#lhi-lead-hero">Verify My 2027 Plan &amp; Doctors with David</a>
-              <a class="cta-button secondary" id="ic-sms-estimate-btn" href="sms:+18636403102?body=Hi%20David%2C%20I%20ran%20the%202027%20ACA%20subsidy%20calculator%20and%20want%20to%20check%20my%20doctors%20and%20plans.">Text David My Estimate</a>
+              <a class="cta-button secondary" id="ic-sms-estimate-btn" href="sms:+18636403102?body=Hi%20David%2C%20could%20you%20call%20me%20about%20the%202027%20ACA%20subsidy%20calculator%3F">Text David for a Callback</a>
             </div>
             <a href="/aca-subsidy-estimator/" style="font-size: 0.88rem; font-weight: 700; color: #2563EB;">Open Full Multi-State Estimator &rarr;</a>
           </div>
@@ -774,7 +774,7 @@
         <h2 style="color: #1B2A4A;">Want a Side-by-Side 2027 Plan &amp; Doctor Check?</h2>
         <p>David Huff (FL License #W371813 &middot; NPN 18213932) helps Lakeland and Polk County households verify 2027 provider directories, prescription formularies, and total annual costs before enrollment deadlines close.</p>
         <div class="cta-row">
-          <a class="cta-button lhi-hero-gold-primary" href="sms:+18636403102?body=Hi%20David%2C%20can%20you%20help%20me%20check%20my%202027%20ACA%20subsidy%20and%20income%20limits%20in%20Florida%3F" data-lhi-sms-cta="aca_subsidy_income_limits_florida_2027_bottom_sms">Text David at (863) 640-3102</a>
+          <a class="cta-button lhi-hero-gold-primary" href="sms:+18636403102?body=Hi%20David%2C%20could%20you%20call%20me%20about%20the%202027%20ACA%20subsidy%20calculator%3F" data-lhi-sms-cta="aca_subsidy_income_limits_florida_2027_bottom_sms">Text David at (863) 640-3102</a>
           <a class="cta-button secondary" href="/get-help/?intent=aca">Request a 2027 Plan Review</a>
         </div>
       </section>
@@ -931,12 +931,6 @@
             csrHint = ' You are <strong>' + fmt(inc - f250) + ' above</strong> the 250% FPL cutoff (' + fmt(f250) + ') for the 73% Silver CSR tier.';
           }
           radarBox.innerHTML = '<strong>Threshold Radar:</strong> You have <strong>' + fmt(buffer) + ' of MAGI buffer</strong> before reaching the 2027 400% FPL subsidy cliff (' + fmt(f400) + ').' + csrHint;
-        }
-
-        var smsBtn = document.getElementById('ic-sms-estimate-btn');
-        if (smsBtn) {
-          var msg = 'Hi David, I ran your 2027 Florida ACA calculator (Household: ' + hh + ', Age: ' + age + ', 2027 MAGI: ' + fmt(inc) + ' = ' + Math.round(fplPct) + '% FPL). Can we check my 2027 Polk County plans and doctors?';
-          smsBtn.setAttribute('href', 'sms:+18636403102?body=' + encodeURIComponent(msg));
         }
       }
 

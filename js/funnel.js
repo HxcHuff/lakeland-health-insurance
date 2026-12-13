@@ -1280,7 +1280,7 @@
 
   function showInlineSitelinkThankYou(form) {
     var panel = form.closest('#m27LeadPanel') || form.parentElement;
-    var message = form.getAttribute('data-inline-thank-you-message') || 'Thanks, David will call you, usually same day.';
+    var message = form.getAttribute('data-inline-thank-you-message') || 'David reviews requests during business hours.';
     if (!panel) return;
     try {
       var fixedIntentEl = form.querySelector && form.querySelector('input[name="normalized_intent"]');
@@ -1295,7 +1295,12 @@
         }));
       }
     } catch (e) {}
-    panel.innerHTML = '<div class="m27-thanks" role="status" aria-live="polite"><h2>Request received</h2><p>' + message + ' Need an immediate answer? Call or text David at <a href="tel:+18636403102"><strong>(863) 640-3102</strong></a>.</p><p style="margin:0.85rem 0 0.55rem;"><a class="cta-button m27-submit-style" href="/provider-prescription-check/#interactive-verification-worksheet">Step 2 (60 sec): Preview 2027 Clinic &amp; Plan-ID Watchouts \u2192</a></p><p style="font-size:0.88rem;opacity:0.92;margin:0.5rem 0 0;">Tip: Save <strong>(863) 640-3102</strong> in your contacts now so your phone doesn\u2019t silence David\u2019s call or text.</p></div>';
+    panel.innerHTML = '<div class="m27-thanks" role="status" aria-live="polite"><h2>Request received</h2><p data-callback-receipt></p><p>David’s direct line is <a href="tel:+18636403102"><strong>(863) 640-3102</strong></a>.</p><p style="margin:0.85rem 0 0.55rem;"><a class="cta-button m27-submit-style" href="/provider-prescription-check/#interactive-verification-worksheet">Step 2 (60 sec): Preview 2027 Clinic &amp; Plan-ID Watchouts \u2192</a></p><p style="font-size:0.88rem;opacity:0.92;margin:0.5rem 0 0;">Tip: Save <strong>(863) 640-3102</strong> in your contacts now so your phone doesn\u2019t silence David\u2019s call or text.</p></div>';
+    var receipt = panel.querySelector && panel.querySelector('[data-callback-receipt]');
+    if (receipt) {
+      receipt.textContent = message + ' You do not need to submit your request again.';
+      if (w.LHICallbackHours) w.LHICallbackHours.render();
+    }
     try {
       track('LeadReceiptView', {
         content_name: 'lead_thank_you',
@@ -1376,6 +1381,8 @@
 
   function applyStep1CoverageToForm(form, rawIntent) {
     if (!form || typeof form.querySelector !== 'function') return;
+    // A broad coverage topic is not a choice of a specific product.
+    if (form.hasAttribute && form.hasAttribute('data-lhi-site-lead-form')) return;
     var intent = String(rawIntent || '').trim().toLowerCase();
     var choiceRadio = form.querySelector('input[name="coverage_choice"][value="' + (intent === 'medicare' ? 'medicare' : 'marketplace') + '"]');
     if (choiceRadio) {
@@ -1721,6 +1728,12 @@
     } catch (e) {}
   }
 
+  function contactNumberForError() {
+    var link = d.querySelector && d.querySelector('.m27-header-tel[href^="tel:"], .lhi-lead-hero a[href^="tel:"]');
+    var number = link && link.getAttribute && /^tel:\+1(\d{3})(\d{3})(\d{4})$/.exec(link.getAttribute('href'));
+    return number ? '(' + number[1] + ') ' + number[2] + '-' + number[3] : '(863) 640-3102';
+  }
+
   function submitLeadViaApi(f, payload, onDelivered) {
     if (f.__lhiApiSubmitting) return;
     f.__lhiApiSubmitting = true;
@@ -1781,6 +1794,17 @@
       var err = new Error('lead api ' + res.status);
       err.status = res.status;
       err.reason = 'http_' + res.status;
+      // Only act on known rejection codes. Never copy a response body to the DOM or analytics.
+      if (res.status === 422 && typeof res.json === 'function') {
+        return Promise.resolve().then(function () { return res.json(); }).catch(function () {
+          return null;
+        }).then(function (body) {
+          if (body && ['stale_submission', 'submitted_too_quickly', 'human_check_failed'].indexOf(body.error) !== -1) {
+            err.reason = body.error;
+          }
+          throw err;
+        });
+      }
       throw err;
     }).catch(function (err) {
       clearTimeoutSafe();
@@ -1791,22 +1815,32 @@
           elapsed_ms: elapsedMs
         });
       }
-      if (err && ((err.status >= 400 && err.status < 500) || err.noNativeFallback)) {
+      var offline = w.navigator && w.navigator.onLine === false;
+      if (err && ((err.status >= 400 && err.status < 500) || err.noNativeFallback || offline)) {
         clearPendingLeadMarker();
         f.__lhiApiSubmitting = false;
         setFormSubmittingState(f, false);
-        var startedEl = f.elements && f.elements.started_at;
-        var startedVal = startedEl && String(startedEl.value || '').trim();
-        if (startedVal) {
-          try {
-            setAttributionField(f, 'human_check', w.btoa(startedVal + ':lakeland-human'));
-          } catch (e) {
-            setAttributionField(f, 'human_check', '');
-          }
-        } else {
-          ensureLeadSpamGuard(f);
+        var phone = contactNumberForError();
+        var errMsg = 'Please review the form and try again. If you need help, call ' + phone + '.';
+        if (err.reason === 'stale_submission' || err.reason === 'human_check_failed') {
+          // Start a new attempt on the same form. Keep the normal minimum wait and require a manual retry.
+          var freshStart = String(Date.now());
+          setAttributionField(f, 'started_at', freshStart);
+          setAttributionField(f, 'human_check', w.btoa(freshStart + ':lakeland-human'));
+          errMsg = 'Your form expired. Your entries are still here. Wait a few seconds, then send your request again.';
+        } else if (err.reason === 'submitted_too_quickly') {
+          errMsg = 'Please wait a few seconds, then send your request again.';
+        } else if (err.status === 429) {
+          errMsg = 'Please wait at least a minute before trying again or call ' + phone + '.';
+        } else if (offline) {
+          errMsg = 'You appear to be offline. Your entries are still here. Reconnect before trying again or call ' + phone + '.';
+        } else if (err.noNativeFallback) {
+          errMsg = 'We could not confirm delivery. Please call ' + phone + ' before resubmitting.';
         }
-        var errMsg = 'Please wait a moment, then send your request again.';
+        f.__lhiRejectedAttempts = (f.__lhiRejectedAttempts || 0) + 1;
+        if (f.__lhiRejectedAttempts > 1 && errMsg.indexOf(phone) === -1) {
+          errMsg += ' You can also call ' + phone + '.';
+        }
         showInlineLeadError(f, errMsg);
         dispatchFormApiError(f, errMsg, err.status || 422, err.reason || 'client_retryable');
         track('lead_api_error', {
@@ -1825,7 +1859,7 @@
       } catch (e) {
         f.__lhiApiSubmitting = false;
         setFormSubmittingState(f, false);
-        var fallbackMsg = 'We could not send your request right now. Please call (863) 640-3102 or try again.';
+        var fallbackMsg = 'We could not send your request right now. Please call ' + contactNumberForError() + ' or try again.';
         showInlineLeadError(f, fallbackMsg);
         dispatchFormApiError(f, fallbackMsg, 500, 'native_submit_failed');
         track('lead_api_error', {

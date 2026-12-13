@@ -670,12 +670,14 @@ test('Orlando Health & Watson Clinic guide Step-1 and Step-2 boxes render styled
       };
     });
     assert.equal(inlineTransition.zipVal, '33805');
-    assert.equal(inlineTransition.coverageVal, 'individual_marketplace');
+    assert.equal(inlineTransition.coverageVal, 'not_sure', 'An under-65 category must not silently pick an individual plan');
     assert.equal(inlineTransition.statusText, 'ZIP 33805 saved. Enter your name and phone in Step 2.');
     assert.equal(inlineTransition.isSuccess, true);
     assert.equal(inlineTransition.activeId, 'blog_orlando_health_watson_clinic_insura_full_name');
 
-    // Complete Step-2 lead card ("Check my doctor's coverage") and submit
+    // Only an explicit choice in Step 2 should arrive as individual Marketplace coverage.
+    await desktopPage.click('.lhi-lead-hero__extras-toggle');
+    await desktopPage.selectOption('#blog_orlando_health_watson_clinic_insura_coverage_status', 'individual_marketplace');
     await desktopPage.fill('#blog_orlando_health_watson_clinic_insura_full_name', 'David Desktop Test');
     await desktopPage.fill('#blog_orlando_health_watson_clinic_insura_phone', '8635550199');
     await desktopPage.check('#blog_orlando_health_watson_clinic_insura_consent');
