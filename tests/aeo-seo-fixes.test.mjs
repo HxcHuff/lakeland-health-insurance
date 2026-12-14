@@ -202,7 +202,7 @@ test('sitemap lastmod is on or after each page dateModified', () => {
     const rel = pathname === '/' ? 'index.html' : pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1);
     if (!existsSync(join(ROOT, rel))) continue;
     const html = source(rel);
-    const modified = [...html.matchAll(/"dateModified"\s*:\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?"/g)].map((match) => match[1]);
+    const modified = [...html.matchAll(/"dateModified"\s*:\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d))?"/g)].map((match) => match[1]);
     for (const date of modified) {
       assert.ok(lastmod >= date, `${rel}: lastmod ${lastmod} < dateModified ${date}`);
     }
