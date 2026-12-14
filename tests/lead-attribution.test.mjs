@@ -1247,3 +1247,31 @@ test('Meta aid_/adid_/adset_ campaign tokens survive sanitizer while lead rate l
   assert.equal(JSON.parse(limitedResponse.body).error, 'rate_limited');
   spamGuard._test.rateLimitBuckets.clear();
 });
+
+test('get-help lead with no reachable phone or email is rejected before Forms or CAPI', async () => {
+  const cases = [
+    { phone: '', email: '' },
+    { phone: '   ', email: '   ', consent_call: 'yes', consent_sms: 'yes', consent_email: 'yes' },
+    { phone: '555', email: 'not-an-email' },
+    { phone: '863-555-1212', email: '', consent_call: '', consent_sms: '', consent_email: '' }
+  ];
+  for (const overrides of cases) {
+    const { response, calls } = await invoke(getHelpPayload(overrides));
+    assert.equal(response.statusCode, 422);
+    assert.equal(JSON.parse(response.body).error, 'contact_required');
+    assert.equal(calls.length, 0);
+  }
+});
+
+test('get-help lead with one authorized, reachable channel is still accepted', async () => {
+  const { response } = await invoke(getHelpPayload({
+    phone: '',
+    email: 'jane@example.com',
+    consent_call: '',
+    consent_sms: '',
+    consent_email: 'yes',
+    preferred_contact_method: 'Email'
+  }));
+  assert.equal(response.statusCode, 200);
+  assert.equal(JSON.parse(response.body).forms, true);
+});
