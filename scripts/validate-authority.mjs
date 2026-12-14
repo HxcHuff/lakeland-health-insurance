@@ -141,7 +141,7 @@ function visibleText(html) {
 }
 
 function hasCurrentDateModified(html) {
-  const dates = [...html.matchAll(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"/g)].map((match) => match[1]);
+  const dates = [...html.matchAll(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})(?:T[^"]*)?"/g)].map((match) => match[1]);
   return dates.some((date) => date >= registry.reviewedDate);
 }
 
