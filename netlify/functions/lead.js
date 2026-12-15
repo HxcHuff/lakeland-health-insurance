@@ -1180,13 +1180,19 @@ function authorizeGetHelpConsent(payload, serverReceivedAt, consentPage) {
     return { ok: false, error: 'request consent is required' };
   }
 
-  const hasPhone = Boolean(String(payload.phone || '').trim());
-  const hasEmail = Boolean(String(payload.email || '').trim());
+  // A request David cannot answer is not a lead. Require at least one
+  // authorized channel with a usable phone number or email address, so a
+  // submission that skipped the browser checks never reaches Forms or CAPI.
+  const hasPhone = String(payload.phone || '').replace(/\D/g, '').length >= 10;
+  const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(payload.email || '').trim());
   const channelConsent = {
     call: payload.consent_call === 'yes' && hasPhone,
     sms: payload.consent_sms === 'yes' && hasPhone,
     email: payload.consent_email === 'yes' && hasEmail
   };
+  if (!channelConsent.call && !channelConsent.sms && !channelConsent.email) {
+    return { ok: false, error: 'contact_required' };
+  }
 
   ['call', 'sms', 'email'].forEach((channel) => {
     const field = `consent_${channel}`;
