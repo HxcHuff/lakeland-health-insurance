@@ -359,14 +359,32 @@ test('APTC, Medicaid-gap, and NC work-requirement copy match the approved verdic
   assert.match(source('health-insurance-tennessee/index.html'), /some adults with very low income may qualify for neither/);
 });
 
-test('hub cites official exchange sources and omits the unverified Maryland deadline', () => {
+test('hub cites official exchange sources and distinguishes federal and state enrollment deadlines', () => {
   const html = source('states/index.html');
   assert.match(html, /marketplace\.virginia\.gov\/how-enroll/);
   assert.match(html, /georgiaaccess\.gov\/wp-content\/uploads/);
   assert.match(html, /nj\.gov\/getcoverednj/);
   assert.match(html, /wahealthplanfinder\.org\/us\/en\/tools-and-resources\/health-care-education\/enrollment-periods\.html/);
-  assert.match(html, /See Maryland Health Connection for 2027 dates/);
-  assert.doesNotMatch(html, /Maryland Health Connection\. 2027 enrollment ends January 15, 2027/);
+  assert.match(html, /marylandhealthconnection\.gov\/faq\/when-can-i-enroll\//);
+  assert.match(html, /Georgia Access extended its deadline to December 22/);
+  assert.match(html, /Maryland, New Jersey, Virginia and Washington allow enrollment through December 31/);
+  assert.match(html, /Select a plan by December 22, 2026 for January 1 coverage/);
+  const rows = [...html.matchAll(/<tr><th scope="row">.*?<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)];
+  const deadlines = new Map([
+    ['HealthCare.gov', 31],
+    ['Georgia Access', 15],
+    ['Maryland Health Connection', 15],
+    ['Get Covered New Jersey', 31],
+    ["Virginia's Insurance Marketplace", 29],
+    ['Washington Healthplanfinder', 15]
+  ]);
+  for (const [exchange, day] of deadlines) {
+    const matches = rows.filter(([, name]) => name === exchange);
+    assert.ok(matches.length, exchange);
+    for (const [, , period] of matches) {
+      assert.equal(period, `November 1, 2026 – January ${day}, 2027`, exchange);
+    }
+  }
   assert.match(html, /I'm licensed in the states listed below\. The plans I can review depend on which insurers I'm appointed with in your state, which may not include every Marketplace insurer\./);
   assert.doesNotMatch(html, /appointed to discuss|appointed in the state where you live|I compare plans from the insurers I'm licensed in the states listed below/);
 });

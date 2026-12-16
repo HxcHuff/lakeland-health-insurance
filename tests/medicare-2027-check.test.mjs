@@ -84,7 +84,15 @@ test('medicare-2027-check mobile-first hero and four-field get-help v2 form', ()
 
 test('aca-2027-check mobile-first hero and four-field get-help v2 form', () => {
   assert.match(ACA_HTML, /Are your doctors &amp; hospital in your 2027 ACA plan\?/);
-  assert.match(ACA_HTML, /ACA Open Enrollment runs November 1 to January 15/);
+  const subheads = [...ACA_HTML.matchAll(/<p class="m27-subhead">([\s\S]*?)<\/p>/g)];
+  assert.equal(subheads.length, 2, 'Florida and Ohio ACA landing variants');
+  for (const [, subhead] of subheads) {
+    assert.match(subhead, /For January 1 coverage, .*enroll by December 22/i);
+    assert.match(subhead, /Open Enrollment ends January 31/);
+  }
+  assert.match(ACA_HTML, /November 1, 2026 through January 31, 2027/);
+  assert.match(ACA_HTML, /December 23 through January 31 generally start February 1/);
+  assert.doesNotMatch(ACA_HTML, /\b(?:Dec(?:ember)? 1[56]|Jan(?:uary)? 15)\b/);
   assert.match(ACA_HTML, /data-page-key="aca-2027-check"/);
   assert.doesNotMatch(ACA_HTML, /site-template\.css/);
   assert.doesNotMatch(ACA_HTML, /m27-mobile-jump/);

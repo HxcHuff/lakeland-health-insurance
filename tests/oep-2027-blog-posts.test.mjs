@@ -33,7 +33,11 @@ test('refund and plan-ending posts are listed, sourced, and carrier-neutral', ()
   assert.match(ending, /https:\/\/www\.healthcare\.gov\/keep-or-change-plan\//);
   assert.match(ending, /https:\/\/www\.healthcare\.gov\/quick-guide\/dates-and-deadlines\//);
   assert.match(ending, /Do your doctors and prescriptions carry over\?/);
-  assert.match(ending, /December 15/);
+  for (const post of [ending, refund]) {
+    assert.match(post, /January 1 coverage[^<.]*December 22, 2026/);
+    assert.match(post, /Open Enrollment ends January 31, 2027/);
+    assert.doesNotMatch(post, /January 1 coverage[^<.]*December 15|Open Enrollment ends January 15/);
+  }
   assert.doesNotMatch(ending, EXCLUDED_CARRIER);
   assert.doesNotMatch(refund, EXCLUDED_CARRIER);
   assert.doesNotMatch(refund, /href="tel:\+(?!18636403102|18636403102)/);

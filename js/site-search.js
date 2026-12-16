@@ -465,7 +465,7 @@ const siteSearchIndex = [
   {
     title: "2027 ACA Open Enrollment: Florida Dates and Checklist",
     url: "/blog/aca-open-enrollment-deadline.html",
-    excerpt: "Prepare for 2027 ACA Open Enrollment in Florida. Confirm current HealthCare.gov dates, then review income, doctors, and prescriptions.",
+    excerpt: "Enroll by December 22, 2026 for January 1 coverage. Florida ACA Open Enrollment ends January 31, 2027. Check effective dates, doctors and prescriptions.",
     tags: ["ACA", "Open Enrollment", "Subsidies"]
   },
   {
@@ -477,7 +477,7 @@ const siteSearchIndex = [
   {
     title: "My Marketplace Plan Is Ending in 2027. What Now?",
     url: "/blog/marketplace-plan-ending-2027-what-now.html",
-    excerpt: "Your 2026 Marketplace plan still runs through December 31. If it will not be offered in 2027, HealthCare.gov can match you with a different plan. December 15 is the last day to choose your own for January 1.",
+    excerpt: "Your 2026 Marketplace plan still runs through December 31. If it will not be offered in 2027, HealthCare.gov can match you with a different plan. Confirm the start date on HealthCare.gov before switching.",
     tags: ["ACA", "Marketplace", "Open Enrollment", "Doctors", "Prescriptions"]
   },
   {
@@ -2368,7 +2368,7 @@ const siteSearchIndex = [
   {
     "title": "Baylor Scott & White & Cigna Exiting Texas ACA (2027)",
     "url": "/blog/baylor-scott-white-cigna-exiting-texas-aca-2027.html",
-    "excerpt": "Baylor Scott & White Health Plan (~100,000 Texans) and Cigna are exiting the Texas ACA Marketplace Dec 31, 2026. Compare 2027 TX replacements by Dec 15.",
+    "excerpt": "Baylor Scott & White Health Plan (~100,000 Texans) and Cigna are exiting the Texas ACA Marketplace Dec 31, 2026. Check Texas replacement plan start dates.",
     "tags": [
       "Texas",
       "Baylor Scott & White",
@@ -2439,7 +2439,7 @@ const siteSearchIndex = [
   {
     "title": "CareSource, Cigna & Molina Exiting OH, IN & WV ACA (2027)",
     "url": "/blog/caresource-cigna-molina-exiting-ohio-indiana-wv-2027.html",
-    "excerpt": "CareSource exits OH, IN & WV ACA Marketplaces; Cigna exits OH & IN; Molina exits OH after Dec 31, 2026. Compare 2027 HealthCare.gov replacements by Dec 15.",
+    "excerpt": "CareSource exits OH, IN & WV ACA Marketplaces; Cigna exits OH & IN; Molina exits OH after Dec 31, 2026. Compare 2027 HealthCare.gov replacements and start dates.",
     "tags": [
       "Ohio",
       "Indiana",
