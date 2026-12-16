@@ -502,8 +502,8 @@
     }
   }
 
-  function focusLeadForm() {
-    var card = d.getElementById('lhi-site-lead-form') || d.querySelector('.lhi-lead-hero__card');
+  function focusLeadForm(target) {
+    var card = target || d.getElementById('lhi-site-lead-form') || d.querySelector('.lhi-lead-hero__card');
     if (!card) return;
     var field = card.querySelector('input[name="full_name"]');
     if (field) field.focus({ preventScroll: true });
@@ -775,7 +775,8 @@
 
   function ensureStickyBar() {
     if (!d.querySelector('.lhi-lead-hero') || d.getElementById('lhi-lead-sticky-bar')) return null;
-    var isMed = isMedicareLeadSurface();
+    var choice = d.getElementById('coverage-choice');
+    var isMed = !choice && isMedicareLeadSurface();
     var quoteLabel = isMed ? 'Review form' : 'Get quote';
     var path = String(w.location && w.location.pathname || '').toLowerCase();
     var smsBody = buildContextSmsBody(path, isMed);
@@ -802,7 +803,10 @@
       });
     }
     var quote = bar.querySelector('[data-lhi-sticky-quote]');
-    if (quote) {
+    if (quote && choice) {
+      quote.setAttribute('href', '#coverage-choice');
+      quote.textContent = 'Choose review';
+    } else if (quote) {
       function updateAction(state) {
         var available = state && state.mode === 'available';
         var label = available ? quoteLabel : 'Request callback';
@@ -825,7 +829,7 @@
   }
 
   function syncStickyVisibility(bar) {
-    if (!bar || leadSubmitted() || d.body.classList.contains(BODY_FORM_IN_VIEW)) {
+    if (!bar || leadSubmitted() || bar.hasAttribute('data-review-in-view') || d.body.classList.contains(BODY_FORM_IN_VIEW)) {
       if (bar) bar.classList.remove('is-visible');
       d.body.classList.remove(BODY_ACTIVE);
       return;
@@ -851,7 +855,7 @@
 
   function wireStickyObserver(bar) {
     if (!bar) return;
-    var heroForm = d.getElementById('lhi-site-lead-form');
+    var heroForm = d.getElementById('coverage-choice') || d.getElementById('lhi-site-lead-form');
     if (!heroForm) heroForm = d.querySelector('.lhi-lead-hero__card');
     if (!heroForm) return;
     if (typeof heroForm.getBoundingClientRect === 'function') {
@@ -862,17 +866,24 @@
       }
     }
     if (!('IntersectionObserver' in w)) return;
+    var review = d.querySelector('.lhi-aca-review');
     var observer = new w.IntersectionObserver(function (entries) {
-      var visible = entries.some(function (entry) {
-        return entry.isIntersecting && entry.intersectionRatio >= 0.08;
+      entries.forEach(function (entry) {
+        var visible = entry.isIntersecting && entry.intersectionRatio >= 0.08;
+        if (entry.target === review) {
+          bar.toggleAttribute('data-review-in-view', visible);
+          syncStickyVisibility(bar);
+        } else {
+          applyLeadFormVisibility(bar, visible);
+        }
       });
-      applyLeadFormVisibility(bar, visible);
     }, {
       root: null,
       rootMargin: '0px 0px -12% 0px',
       threshold: [0, 0.08, 0.2, 0.5]
     });
     observer.observe(heroForm);
+    if (review) observer.observe(review);
   }
 
   function suppressBlogFloatingCall() {
@@ -940,8 +951,35 @@
     isOutOfStateLeadSurface: isOutOfStateLeadSurface
   };
 
+  function wireReviewActions() {
+    var actions = d.querySelector('.lhi-aca-review');
+    if (!actions) return;
+    var call = actions.querySelector('a[href^="tel:"]');
+    var callback = actions.querySelector('a[data-review-callback]');
+    if (!call || !callback) return;
+    var target = callback.hash && d.getElementById(callback.hash.slice(1));
+    if (target) {
+      callback.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        focusLeadForm(target);
+      });
+    }
+    // Keep tab order in sync with the primary action during Eastern business hours.
+    function prioritize(state) {
+      var lead = state && state.mode === 'available' ? call : callback;
+      if (lead === actions.firstElementChild) return;
+      var focused = d.activeElement === lead;
+      actions.insertBefore(lead, actions.firstElementChild);
+      if (focused) lead.focus({ preventScroll: true });
+    }
+    prioritize(w.LHICallbackHours && w.LHICallbackHours.current());
+    d.addEventListener('lhi:desk-change', function (event) { prioritize(event.detail); });
+  }
+
   function init() {
     consolidateBlogHeroCopy();
+    wireReviewActions();
     wireHeroStep1MicroIntakes();
     wireSiteLeadForms();
     if (w.LHICallbackHours && typeof w.LHICallbackHours.render === 'function') w.LHICallbackHours.render();

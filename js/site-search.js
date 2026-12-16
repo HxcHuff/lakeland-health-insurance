@@ -397,9 +397,9 @@ const siteSearchIndex = [
     tags: ["Medicare", "Lakeland", "Local"]
   },
   {
-    title: "Orlando Health and Watson Clinic Insurance Guide",
+    title: "Watson Clinic Insurance Accepted (2026 & 2027) | Lakeland",
     url: "/blog/orlando-health-watson-clinic-insurance-2026.html",
-    excerpt: "Review Orlando Health and Watson Clinic network questions for Lakeland-area ACA and Medicare plan selection before you enroll.",
+    excerpt: "Check which insurance Watson Clinic lists, then verify your 2027 doctor, office and hospital for Medicare Advantage or ACA coverage in Polk County.",
     tags: ["Lakeland", "Local", "Networks", "Orlando Health", "Watson Clinic"]
   },
   {
@@ -463,10 +463,10 @@ const siteSearchIndex = [
     tags: ["Tips", "Insurance Agents", "Humor"]
   },
   {
-    title: "2027 ACA Open Enrollment: Florida Dates and Checklist",
+    title: "Florida ACA Enrollment Extended Through January 31, 2027",
     url: "/blog/aca-open-enrollment-deadline.html",
-    excerpt: "Enroll by December 22, 2026 for January 1 coverage. Florida ACA Open Enrollment ends January 31, 2027. Check effective dates, doctors and prescriptions.",
-    tags: ["ACA", "Open Enrollment", "Subsidies"]
+    excerpt: "December 22 for January 1 coverage. Enrollment ends January 31, 2027. Check Florida ACA start dates, doctors and prescriptions.",
+    tags: ["ACA", "Marketplace", "HealthCare.gov", "Open Enrollment", "Deadline", "Extension", "Subsidies"]
   },
   {
     title: "The $500 HealthCare.gov Refund Checks: Who Gets One in Florida",
@@ -666,7 +666,7 @@ const siteSearchIndex = [
   {
     title: "Orlando Health Watson Clinic Hospital Is Now Open",
     url: "/blog/orlando-health-watson-clinic-doctors-network-2026.html",
-    excerpt: "The South Lakeland hospital is open, but doctor, facility, referral, and exact plan-ID participation still require verification.",
+    excerpt: "Orlando Health Watson Clinic Lakeland Highlands Hospital is open. Polk County residents should still verify doctors, facilities, referrals, and plan IDs.",
     tags: ["Lakeland", "Networks", "Watson Clinic", "Orlando Health"]
   },
 
@@ -895,7 +895,7 @@ const siteSearchIndex = [
   {
     title: "How Should Lakeland Residents Compare Medicare Part D Drug Plans?",
     url: "/medicare-part-d-lakeland-fl/",
-    excerpt: "Florida has 11 stand-alone Part D plans for 2027, none at $0 without Extra Help. Check every drug, dose, and pharmacy on Plan Finder before December 7.",
+    excerpt: "Florida has 11 stand-alone Part D plans for 2027, none at $0 without Extra Help. Check every drug, dose, and pharmacy on Medicare Plan Finder.",
     tags: ["Lakeland","Polk County","Florida","Medicare","2027"]
   },
   {
@@ -907,7 +907,7 @@ const siteSearchIndex = [
   {
     title: "My Medicare Advantage Plan Is Ending. What Do I Do Now?",
     url: "/blog/medicare-advantage-plan-ending-what-now.html",
-    excerpt: "A non-renewal letter ends that Medicare Advantage plan on December 31, not your Medicare. Use October 15–December 7, then the Special Enrollment Period through the last day of February.",
+    excerpt: "A non-renewal letter ends that Medicare Advantage plan on December 31, not your Medicare. Review the dates and options in your plan notice.",
     tags: ["Lakeland","Polk County","Florida","Medicare","2027"]
   },
   {
@@ -943,13 +943,13 @@ const siteSearchIndex = [
   {
     title: "Watson Clinic, Orlando Health & Your 2027 Medicare Plan | David Huff",
     url: "/blog/orlando-health-watson-clinic-2027-plan.html",
-    excerpt: "Lakeland Medicare help for Watson Clinic and Orlando Health patients: verify 2027 doctors and prescriptions during AEP. Text or call David Huff at (863) 640-3102.",
+    excerpt: "Lakeland Medicare help for Watson Clinic and Orlando Health patients: verify your doctors and prescriptions for 2027. Text or call David Huff at (863) 640-3102.",
     tags: ["Lakeland","Polk County","Florida","Medicare","2027","Doctors and Networks","Provider Check"]
   },
   {
     title: "Does Watson Clinic Accept Humana in 2027? | Lakeland Medicare Guide",
     url: "/blog/watson-clinic-humana-2027.html",
-    excerpt: "Watson Clinic announced it will not accept Humana starting January 1, 2027. Review Medicare options and network rules before Open Enrollment ends Dec 7.",
+    excerpt: "Check your 2027 Humana plan, doctor and location with Watson Clinic and your insurer before relying on network coverage.",
     tags: ["Lakeland","Polk County","Florida","Medicare","2027","Doctors and Networks","Provider Check"]
   },
   {
@@ -1105,7 +1105,7 @@ const siteSearchIndex = [
   {
     title: "Lakeland Regional & UnitedHealthcare 2027: How to Check",
     url: "/local-health-insurance-answers/lakeland-regional-unitedhealthcare-2027/",
-    excerpt: "Polk County UnitedHealthcare members: how to verify Lakeland Regional Health doctors and the hospital in your 2027 Medicare Advantage or employer plan before AEP ends Dec 7.",
+    excerpt: "Polk County UnitedHealthcare members: how to verify Lakeland Regional Health doctors and the hospital in your 2027 Medicare Advantage or employer plan.",
     tags: ["Lakeland","Polk County","Florida","Doctors and Networks","Provider Check"]
   },
   {
@@ -1267,7 +1267,7 @@ const siteSearchIndex = [
   {
     title: "Which Medicare Plans Work at Dedicated Senior in Lakeland?",
     url: "/blog/dedicated-senior-medical-center-lakeland.html",
-    excerpt: "Dedicated Senior Medical Center in Lakeland focuses on Medicare patients. Check which Advantage plans list the center before AEP.",
+    excerpt: "Dedicated Senior Medical Center in Lakeland focuses on Medicare patients. Check which Advantage plans list the center for 2027.",
     tags: ["Lakeland","Polk County","Florida","Medicare","2027"]
   },
   {
@@ -1553,9 +1553,9 @@ const siteSearchIndex = [
     tags: ["Lakeland","Polk County","Florida","Doctors and Networks","Provider Check"]
   },
   {
-    title: "Watson Clinic 2027 ACA Marketplace Insurance Guide",
+    title: "Watson Clinic and 2027 ACA Plans in Polk County",
     url: "/blog/watson-clinic-aca-marketplace-insurance-2027.html",
-    excerpt: "Which 2027 Florida HealthCare.gov Marketplace plans cover Watson Clinic doctors and Orlando Health Lakeland Highlands Hospital.",
+    excerpt: "Check your Watson Clinic doctor and office address against the exact 2027 ACA Marketplace plan. Get help comparing networks in Lakeland and Polk County.",
     tags: ["ACA","Marketplace","Watson Clinic","Lakeland","Polk County","2027","Doctors and Networks"]
   },
   {
@@ -1573,8 +1573,8 @@ const siteSearchIndex = [
   {
     title: "Davenport & Haines City 2027 ACA Health Insurance Guide",
     url: "/blog/davenport-haines-city-aca-health-insurance-2027.html",
-    excerpt: "Four Corners and US-27 cross-county network guide for AdventHealth Heart of Florida, HCA Poinciana, and Orlando Health Horizon West.",
-    tags: ["ACA","Marketplace","Davenport","Haines City","Four Corners","Polk County","2027"]
+    excerpt: "Check your doctor and hospital on a 2027 Ambetter plan in Polk County. Compare locations near Davenport, Haines City and Four Corners along US-27.",
+    tags: ["ACA","Marketplace","Davenport","Haines City","Four Corners","Polk County","AdventHealth Heart of Florida","HCA Poinciana","Orlando Health Horizon West","2027"]
   },
   {
     title: "Polk County Self-Employed & 1099 ACA Health Insurance 2027 Guide",
@@ -1669,8 +1669,8 @@ const siteSearchIndex = [
   {
     title: "AdventHealth Orlando vs. Orlando Health 2027: Central Florida ACA & Medicare Guide",
     url: "/blog/adventhealth-orlando-vs-orlando-health-2027.html",
-    excerpt: "Compare 2027 Orange, Seminole, Osceola, and Lake County plans for AdventHealth Orlando, ORMC, Winnie Palmer, Arnold Palmer, and Nemours Children's Hospital.",
-    tags: ["ACA","Medicare","AdventHealth","Orlando Health","ORMC","Winnie Palmer","Orlando","Central Florida","2027"]
+    excerpt: "Compare 2027 hospital networks in Greater Orlando. Request an Orange County Ambetter doctor and hospital check for AdventHealth Orlando or Orlando Health.",
+    tags: ["ACA","Medicare","AdventHealth","Orlando Health","ORMC","Winnie Palmer","Orlando","Central Florida","Orange County","Seminole","Osceola","Lake County","Arnold Palmer","Nemours Children's Hospital","2027"]
   },
   {
     title: "Baptist Health South Florida & Jackson Health 2027: Miami-Dade ACA & Medicare Guide",
@@ -1895,9 +1895,9 @@ const siteSearchIndex = [
     tags: ["ACA","Provider Networks","Lakeland Regional Health","Watson Clinic","Orlando Health","BayCare","AdventHealth","Polk County","2027"]
   },
   {
-    title: "How to Read Your 2027 Medicare ANOC Letter: 6 Changes Lakeland Seniors Should Check",
+    title: "2027 Medicare ANOC Letter Guide | Lakeland, FL",
     url: "/blog/how-to-read-2027-medicare-anoc-letter-lakeland.html",
-    excerpt: "A practical 6-point checklist for Lakeland and Polk County Medicare beneficiaries reviewing their 2027 Annual Notice of Change (ANOC) before the December 7 AEP deadline.",
+    excerpt: "Review your 2027 Medicare Annual Notice of Change (ANOC) in Polk County. Check six cost, prescription and provider items and learn when you can change plans.",
     tags: ["Medicare","ANOC","Annual Notice of Change","AEP","Lakeland","Polk County","2027"]
   },
   {
@@ -1907,9 +1907,9 @@ const siteSearchIndex = [
     tags: ["Medicare","Part D","Prescriptions","Formulary","Lakeland","Polk County","2027"]
   },
   {
-    title: "2027 Medicare Advantage Dental, Vision & OTC Card Changes in Lakeland, FL",
+    title: "2027 Medicare Advantage Dental & OTC Card Changes (Polk FL)",
     url: "/blog/medicare-advantage-dental-otc-changes-lakeland-2027.html",
-    excerpt: "Why 2027 supplemental dental, vision, and OTC allowance cards are shifting in Polk County—and how to verify your dentists, doctors, and prescriptions first.",
+    excerpt: "Check 2027 Medicare Advantage dental networks and over-the-counter benefits in Lakeland and Polk County. Compare your plan’s allowances, limits and costs.",
     tags: ["Medicare","Dental","Vision","OTC","Medicare Advantage","Lakeland","Polk County","2027"]
   },
   {
@@ -1967,9 +1967,9 @@ const siteSearchIndex = [
     tags: ["ACA","Bartow","Auburndale","Lake Wales","Mulberry","BayCare Bartow Regional","AdventHealth Lake Wales","Watson Clinic Bartow","Polk County","2027"]
   },
   {
-    title: "AdventHealth & UnitedHealthcare in Florida (2027): Patient & Directory Guide",
+    title: "AdventHealth & UnitedHealthcare 2027: UHC Contract Status",
     url: "/blog/adventhealth-unitedhealthcare-florida-2027.html",
-    excerpt: "What the December 31, 2026 AdventHealth and UnitedHealthcare Florida contract deadline means for AdventHealth Heart of Florida, Lake Wales, Bond Clinic, Orlando, Tampa, and Centra Care patients in 2027.",
+    excerpt: "Review the AdventHealth and UnitedHealthcare contract notices for Florida. Check your 2027 plan, doctor and hospital in Polk County or Greater Orlando.",
     tags: ["AdventHealth","UnitedHealthcare","UHC","Heart of Florida","Bond Clinic","AdventHealth Lake Wales","AdventHealth Orlando","AdventHealth Tampa","Centra Care","Medicare","ACA","Polk County","Florida","2027"]
   }  ,
   {
@@ -2100,13 +2100,15 @@ const siteSearchIndex = [
   {
     "title": "Clermont & Leesburg Hospital Insurance Accepted (2027)",
     "url": "/blog/clermont-leesburg-lake-county-hospital-insurance-2027.html",
-    "excerpt": "What insurance do Orlando Health South Lake (Clermont), AdventHealth Waterman & UF Health Leesburg accept in 2027? Compare ACA & Medicare. (863) 640-3102",
+    "excerpt": "Check your doctor and hospital on a 2027 Ambetter Marketplace plan in Lake County. Compare hospital networks in Clermont, Leesburg and Tavares.",
     "tags": [
       "Clermont",
       "Leesburg",
       "Mount Dora",
       "Tavares",
       "Lake County",
+      "ACA",
+      "Medicare",
       "Orlando Health South Lake",
       "AdventHealth Waterman",
       "UF Health Leesburg",
@@ -2131,7 +2133,7 @@ const siteSearchIndex = [
   {
     "title": "Kissimmee, Celebration & St. Cloud Insurance List (2027)",
     "url": "/blog/kissimmee-celebration-st-cloud-hospital-insurance-2027.html",
-    "excerpt": "What insurance do AdventHealth Celebration, AdventHealth Kissimmee, Orlando Health St. Cloud & HCA Osceola accept in 2027? Call David at (863) 640-3102.",
+    "excerpt": "Request a 2027 Ambetter doctor and hospital check for Kissimmee, Celebration or St. Cloud. Verify your Osceola County doctor’s office and hospital campus.",
     "tags": [
       "Kissimmee",
       "Celebration",
@@ -2140,6 +2142,9 @@ const siteSearchIndex = [
       "AdventHealth Celebration",
       "Orlando Health St. Cloud",
       "HCA Florida Osceola",
+      "AdventHealth Kissimmee",
+      "ACA",
+      "Medicare",
       "2027"
     ]
   }  ,
@@ -2881,6 +2886,14 @@ const siteSearchIndex = [
   }
 ];
 
+const enrollmentSearchWords = new Set([
+  'aca', 'marketplace', 'obamacare', 'healthcare', 'gov', 'health', 'care', 'insurance',
+  'florida', 'fl', 'polk', 'lakeland', 'orlando', 'orange', 'osceola', 'lake', 'county',
+  'open', 'enrollment', 'deadline', 'deadlines', 'extension', 'extended', 'date', 'dates',
+  'dec', 'december', 'jan', 'january', '22nd', '31st', '22', '31', '12', '01', '1', '2026', '2027', '26', '27',
+  'when', 'what', 'is', 'was', 'does', 'end', 'ends', 'the', 'for', 'in', 'to', 'new'
+]);
+
 // Search functionality
 class SiteSearch {
   constructor() {
@@ -2993,15 +3006,53 @@ class SiteSearch {
     }
   }
 
+  preferredGuide(query) {
+    const terms = query.replace(/[^a-z0-9]+/g, ' ').trim();
+    if (/\b(medicare|medigap|aep|part [abcd])\b/.test(terms)) {
+      return /\b(deadlines?|dates?|extension|open enrollment)\b/.test(terms)
+        ? '/blog/when-can-i-switch-medicare-plans-florida.html' : null;
+    }
+
+    // "Orlando Health" appears across several counties. Prefer a specific
+    // county or city over the hospital system's name.
+    if (/\bambetter\b/.test(terms)) {
+      if (/\b(polk|lakeland|davenport|haines city|winter haven|lake wales)\b/.test(terms)) {
+        return '/blog/davenport-haines-city-aca-health-insurance-2027.html';
+      }
+      if (/\b(osceola|kissimmee|celebration|st cloud)\b/.test(terms)) {
+        return '/blog/kissimmee-celebration-st-cloud-hospital-insurance-2027.html';
+      }
+      if (/\b(lake|clermont|leesburg|tavares|mount dora)\b/.test(terms)) {
+        return '/blog/clermont-leesburg-lake-county-hospital-insurance-2027.html';
+      }
+      if (/\b(orange|orlando)\b/.test(terms)) {
+        return '/blog/adventhealth-orlando-vs-orlando-health-2027.html';
+      }
+    }
+
+    // Keep other exchanges, special enrollment and unrelated deadlines on
+    // their own results. Match the two extension dates in words or numbers.
+    const timing = /\b(deadlines?|extension|extended|open enrollment|enrollment dates?|dec(?:ember)? 22(?:nd)?|jan(?:uary)? 31(?:st)?|12 22|0?1 31)\b/.test(terms);
+    const product = /\b(aca|obamacare|marketplace|healthcare gov)\b/.test(terms);
+    if ((timing || (product && /\b(enrollment|dates?)\b/.test(terms))) &&
+        terms.split(' ').every(word => enrollmentSearchWords.has(word))) {
+      return '/blog/aca-open-enrollment-deadline.html';
+    }
+    return null;
+  }
+
   search(query) {
+    query = query.trim().toLowerCase();
+    const preferred = this.preferredGuide(query);
+    const tokens = query.split(/\s+/).filter(Boolean);
     return siteSearchIndex.map((page, index) => {
       const title = page.title.toLowerCase();
       const excerpt = page.excerpt.toLowerCase();
       const tags = page.tags.map(tag => tag.toLowerCase());
-      const tokens = query.split(/\s+/).filter(Boolean);
       const searchable = [title, excerpt].concat(tags).join(' ');
       var score = 0;
-      if (title.includes(query)) score = 4;
+      if (page.url === preferred) score = 5;
+      else if (title.includes(query)) score = 4;
       else if (tags.some(tag => tag === query)) score = 3;
       else if (tags.some(tag => tag.includes(query))) score = 2;
       else if (excerpt.includes(query)) score = 1;
