@@ -66,7 +66,9 @@ test('blog index (/blog/) uses knowledge hub H1, single topic filter bar, 2027 p
   assert.doesNotMatch(html, /<div class="search-suggestions"/);
   assert.match(html, /<h2 id="featured-under65-heading">2027 Priority Guides<\/h2>/);
   assert.match(html, /Watson Clinic &amp; Orlando Health 2027 Network Guide/);
-  assert.match(html, /2027 Florida ACA Auto-Renewal 5-Point Checklist \(Dec 15 Deadline\)/);
+  assert.match(html, /Dec 22 for Jan 1 coverage<\/span>\s*<h3>2027 Florida ACA Auto-Renewal 5-Point Checklist<\/h3>/);
+  assert.match(html, /HealthCare\.gov Open Enrollment ends January 31, 2027/);
+  assert.doesNotMatch(html, /Dec 15 (?:ACA )?Deadline|through Jan 15\b/i);
   assert.match(html, /Medicare Part D \$2,400 Cap &amp; ANOC Audit Checklist/);
   assert.match(html, /Need your doctor, clinic, or prescriptions verified for 2027\?/);
   assert.match(html, /<a href="\/get-help\/" class="cta-button">Request a Plan Review<\/a>/);

@@ -1,11 +1,11 @@
 {
-  "reviewedAt": "2026-12-08",
+  "reviewedAt": "2026-12-15",
   "claims": [
     {
       "id": "marketplace-oep-federal-platform-py2027",
-      "claim": "For plan year 2027, HealthCare.gov Open Enrollment starts November 1. December 15 is the last day to enroll or change for coverage that starts January 1. Open Enrollment ends January 15; enrollments from December 16 through January 15 generally start February 1.",
+      "claim": "HealthCare.gov Open Enrollment for 2027 runs November 1, 2026 through January 31, 2027. Choose a plan by December 22, 2026 for January 1 coverage. Plans selected December 23 through January 31 generally start February 1. Confirm your effective date and pay any required first premium.",
       "sourceUrl": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-      "accessDate": "2026-10-18",
+      "accessDate": "2026-12-15",
       "applicableYear": 2027,
       "state": "Florida",
       "productLine": "ACA Marketplace",
@@ -14,6 +14,7 @@
       "usedBy": [
         "aca-health-insurance-lakeland-fl/index.html",
         "index.html",
+        "blog/aca-open-enrollment-deadline.html",
         "blog/healthcare-gov-500-refund-checks-florida.html",
         "blog/marketplace-plan-ending-2027-what-now.html"
       ]

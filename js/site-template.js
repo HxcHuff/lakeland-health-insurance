@@ -465,7 +465,7 @@
     banner.setAttribute('aria-label', 'Medicare Annual Enrollment reminder');
     var bannerText = intent === 'medicare'
       ? 'Medicare Annual Enrollment is <strong>Oct 15–Dec 7</strong>. A review is not enrollment. <a href="/medicare/">See Medicare enrollment dates</a>'
-      : 'Medicare Annual Enrollment is <strong>Oct 15–Dec 7</strong> · 2027 ACA Open Enrollment is <strong>Nov 1–Jan 15</strong>. A review is not enrollment. <a href="/medicare/">See Medicare enrollment dates</a>';
+      : 'Medicare Annual Enrollment is <strong>Oct 15–Dec 7</strong>. <a href="/states/">Check ACA dates by state</a>. A review is not enrollment. <a href="/medicare/">See Medicare enrollment dates</a>';
     banner.innerHTML = `
       <div class="seasonal-banner-inner">
         <p>${bannerText}</p>
