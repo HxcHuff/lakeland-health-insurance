@@ -1720,6 +1720,10 @@
       page_title: document.title
     });
     ga4PageViewSent = true;
+    window.__LHI_GA4_PAGE_VIEW_SENT__ = true;
+    if (typeof window.dispatchEvent === 'function' && typeof window.Event === 'function') {
+      window.dispatchEvent(new window.Event('lhi:ga4-page-view'));
+    }
     flushAnalyticsDiagnostics();
   }
 
