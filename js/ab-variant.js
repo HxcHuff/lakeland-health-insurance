@@ -127,6 +127,16 @@
   function boot() {
     var id = getVariant();
     applyHomeHeroPrimary(id);
+    // Keep variant propagation for forms, but count only the homepage experiment.
+    if (w.location.pathname !== '/' && w.location.pathname !== '/index.html') return;
+    if (typeof d.querySelector === 'function' && !d.querySelector('[data-lhi-ab-home-primary]')) return;
+    // The deferred homepage script can run before analytics.js has initialized.
+    if (typeof w.addEventListener === 'function' && !w.__LHI_GA4_PAGE_VIEW_SENT__) {
+      w.addEventListener('lhi:ga4-page-view', function () {
+        if (w.__LHI_GA4_PAGE_VIEW_SENT__) trackExposure(id);
+      }, { once: true });
+      return;
+    }
     trackExposure(id);
   }
 
