@@ -1570,7 +1570,7 @@ body.lhi-lead-sticky-active {
   }
 
   .lhi-hero-shell:has(.lhi-hero-lede-block) .lhi-hero-lede-block,
-  .lhi-hero-shell:has(.lhi-hero-lede-block) .lhi-hero-lede-block > div:not(.container),
+  .lhi-hero-shell:has(.lhi-hero-lede-block) .lhi-hero-lede-block > div:not(.container, .lhi-aca-review, .lhi-aca-dates),
   .lhi-hero-shell:has(.lhi-hero-lede-block) .lhi-hero-lede-block > .container:not(.crumb) {
     display: flex;
     flex-direction: column;
@@ -4377,5 +4377,196 @@ section.lhi-lead-hero.lhi-lead-hero--mid label.lhi-lead-hero__consent a {
 
   body.blog-post section.lhi-lead-hero.lhi-lead-hero--mid .lhi-lead-hero__card {
     padding-inline: 8px !important;
+  }
+}
+
+/* Marketplace review actions stay with the answer, even on mobile templates
+   that collapse secondary guide links. */
+.lhi-hero-shell .lhi-aca-dates,
+.lhi-hero-shell .lhi-aca-review,
+.lhi-hero-shell .lhi-coverage-choice {
+  color: #1b2a4a;
+  -webkit-text-fill-color: currentColor;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.lhi-hero-shell .lhi-aca-dates {
+  order: 2;
+  max-width: 40rem;
+  font-size: .94rem;
+  background: #eef4fb;
+  border-inline-start: 3px solid #35639b;
+  text-align: left;
+  padding: .65rem .85rem;
+  border-radius: 0 8px 8px 0;
+  margin-block: .75rem .25rem;
+}
+.lhi-hero-shell .lhi-aca-dates a, .lhi-county-links a {
+  color: #184979 !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.lhi-hero-shell .lhi-aca-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  max-width: 32rem;
+  margin-block: .8rem;
+  order: 3;
+}
+.lhi-hero-shell .lhi-aca-review > a,
+.lhi-coverage-choice > a, .lhi-medicare-option > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  text-align: center;
+  padding: .65rem .45rem;
+  font-size: .93rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none !important;
+  color: #172b48 !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: white;
+  border: 1px solid #8b9bb1;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.lhi-hero-shell .lhi-aca-review > a[href^="tel:"] { flex-wrap: wrap; column-gap: .25em; align-content: center; }
+.lhi-hero-shell .lhi-aca-review > a[href^="tel:"] span { white-space: nowrap; }
+.lhi-hero-shell .lhi-aca-review > a:first-child, .lhi-coverage-choice > a.lhi-aca-option {
+  border-color: #d4a843;
+  background: #dfb452;
+  color: #0f1a2e !important;
+}
+.lhi-hero-shell :is(.lhi-aca-review, .lhi-coverage-choice) :is(a, summary):hover {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+.lhi-hero-shell :is(.lhi-aca-review, .lhi-coverage-choice, .lhi-aca-dates) :focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+.lhi-hero-shell :is(.lhi-aca-review, .lhi-coverage-choice) small {
+  display: block;
+  grid-column: 1 / -1;
+  font-size: .84rem;
+  color: #475569;
+  text-align: center;
+}
+.lhi-coverage-choice {
+  display: grid;
+  gap: .85rem;
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+  background: #fff;
+  border: 1px solid #d6e0ea;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(15,26,46,.06);
+  scroll-margin-top: calc(var(--lhi-site-header-height, 88px) + 16px);
+}
+.lhi-coverage-choice h2 { font: 700 1.22rem/1.3 'DM Sans', system-ui, sans-serif; margin: 0; }
+.lhi-coverage-choice .lhi-choice-phone { border: 0; text-decoration: underline !important; }
+.lhi-medicare-option > summary::after { content: '+'; margin-left: .75rem; }
+.lhi-medicare-option[open] > summary::after { content: '−'; }
+.lhi-coverage-choice .lhi-medicare-option .lhi-lead-hero__card { padding-inline: 0; border: 0; box-shadow: none; }
+.lhi-hero-shell .lhi-hero-lede-block:has(.lhi-aca-dates) > p.lhi-hero-lede {
+  -webkit-line-clamp: unset !important;
+  max-height: none !important;
+}
+.lhi-county-links { font-size: .9rem; line-height: 1.65; margin: .8rem 0; }
+body.blog-post .lhi-hero-shell .lhi-aca-text a[href^="sms:"] {
+  color: #1b2a4a !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  border: 0 !important;
+  text-decoration: underline !important;
+  box-shadow: none !important;
+  font-size: .9rem;
+  padding: .65rem !important;
+}
+body.home-page .lhi-hero-shell .lhi-hero-lede-block > .hero-intent-lanes { order: 4; }
+@media (max-width: 900px) {
+  /* Once the shared contact bar loads, keep the legacy homepage bar out of its way. */
+  body.home-page:has(.lhi-aca-review):has(.lhi-lead-sticky) .home-sticky-cta { display: none; }
+  body.home-page .lhi-hero-shell .lhi-hero-lede-block .lhi-hero-lede { margin-bottom: 0 !important; }
+  body.home-page .lhi-hero-shell .lhi-aca-review { margin-block: .35rem; }
+  body.lhi-page-hero.blog-post .lhi-hero-shell:has(.lhi-aca-review):not(:has(.lhi-lead-hero)) > .hero,
+  body.lhi-page-hero.blog-post .lhi-hero-shell:has(.lhi-aca-review):not(:has(.lhi-lead-hero)) .container.hero-grid {
+    padding-inline: 0 !important;
+  }
+  /* The theme injects this duplicate number behind the fixed header. */
+  body.blog-post:has(.lhi-aca-review) > .lhi-topbar { display: none; }
+  .lhi-county-links a { display: inline-block; padding-block: .25rem; }
+  .lhi-hero-shell .lhi-aca-review > a {
+    font-size: .88rem;
+    text-wrap: balance;
+    min-width: 0;
+  }
+  .lhi-hero-shell .lhi-hero-lede-block:has(.lhi-aca-review) > :is(#county-checks, .lhi-polk-aca-quickbar, .btn, .lhi-step1-micro, .last-reviewed:not(.lhi-hero-lede)) {
+    order: 4;
+  }
+  body.lhi-page-hero main.container .lhi-hero-shell:has(#county-checks) { padding-top: 1rem !important; }
+  .lhi-hero-shell #county-checks { scroll-margin-top: 6rem; }
+  .lhi-hero-shell #county-checks h2 { font-size: 1.12rem; line-height: 1.3; }
+  .lhi-hero-shell #county-checks .cta { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; }
+  .lhi-hero-shell #county-checks .cta .btn { padding: .65rem .4rem; font-size: .9rem; }
+  body.lhi-meta-notice-visible:has(.lhi-aca-review) #lhiMobileSmsDock,
+  body.lhi-meta-notice-visible:has(.lhi-aca-review) .lhi-lead-sticky.is-visible {
+    display: none !important;
+  }
+  body.home-page .hero-intent-lane__sub { display: none; }
+  body.home-page .lhi-hero-shell .home-hero .hero-intent-lanes { margin-block: .3rem; }
+  .lhi-hero-shell :is(.lhi-aca-review, .lhi-aca-dates) { margin-inline: auto; }
+  html:has(.lhi-meta-notice-visible) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+  body.lhi-meta-notice-visible:has(.lhi-aca-review) .meta-audience-notice {
+    max-height: none;
+    padding-block: .25rem calc(.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  body.lhi-meta-notice-visible:has(.lhi-aca-review) .meta-audience-notice p { white-space: normal; }
+  body.lhi-meta-notice-visible:has(.lhi-aca-review) .meta-audience-notice button { min-height: 40px; min-width: 44px; }
+}
+@media (max-width: 360px) {
+  .lhi-hero-shell .lhi-coverage-choice { gap: .35rem; padding: .65rem; }
+  .lhi-hero-shell .lhi-coverage-choice h2 { font-size: 1.06rem; }
+  .lhi-hero-shell .lhi-aca-dates { padding: .5rem .6rem; margin-block: .25rem; }
+  .lhi-hero-shell .lhi-aca-review { margin-block: .35rem; }
+  .lhi-hero-shell .lhi-aca-review > a { font-size: .83rem; padding-inline: .25rem; }
+}
+
+@media (min-width: 901px) {
+  body.lhi-meta-notice-visible:has(.lhi-aca-review) .meta-audience-notice {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: max-content;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    bottom: .65rem;
+    padding: .2rem .9rem;
+  }
+  body.lhi-meta-notice-visible:has(.lhi-aca-review) .meta-audience-notice-actions { margin-top: 0; }
+  body.lhi-meta-notice-visible:has(.lhi-aca-review) .meta-audience-notice button { min-height: 36px; min-width: 44px; }
+  html:has(.lhi-meta-notice-visible .lhi-aca-review) { scroll-padding-bottom: 4.5rem; }
+}
+
+/* Some article templates clip every span except the legacy call-widget icon. */
+@media (min-width: 1280px) {
+  body:has(.lhi-aca-review, .lhi-coverage-choice) .floating-actions .click-to-call > .phone-icon {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    clip: auto !important;
+    line-height: 1;
+    filter: brightness(0) invert(1);
   }
 }

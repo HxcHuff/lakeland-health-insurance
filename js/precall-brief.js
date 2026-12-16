@@ -693,7 +693,7 @@
         if (postLead) {
           secondaryActionBtn.setAttribute('href', 'tel:+18636403102');
           secondaryActionBtn.textContent = 'Or Call (863) 640-3102 Directly';
-        } else if (state.lane === 'aca') {
+        } else if (state.lane !== 'medicare') {
           secondaryActionBtn.setAttribute('href', '/get-help/?intent=provider-check');
           secondaryActionBtn.textContent = 'Or Request Callback Online';
         } else {

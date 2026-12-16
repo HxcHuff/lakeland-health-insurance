@@ -262,14 +262,14 @@ test('coverage center is a two-lane 2027 plan-review hub wired into get-help', (
   assert.match(HOME, /href="\/coverage-center\/">Coverage Center<\/a>/);
   assert.match(QUOTE, /href="\/coverage-center\/">Coverage Center<\/a>/);
   assert.match(SITE_SEARCH, /url: "\/coverage-center\/"/);
-  assert.match(SITEMAP, /<loc>https:\/\/lakelandhealthinsurance\.com\/coverage-center\/<\/loc>\s*<lastmod>2026-10-10<\/lastmod>/);
+  assert.match(SITEMAP, /<loc>https:\/\/lakelandhealthinsurance\.com\/coverage-center\/<\/loc>\s*<lastmod>2026-12-15<\/lastmod>/);
 });
 
 test('ACA pricing CTA reaches the quote actions without legacy router language', () => {
   assert.match(ACA, /href="\/quote\/">Get pricing or start a review<\/a>/);
   assert.doesNotMatch(ACA, /coverage router/i);
-  assert.match(ACA, /"dateModified": "2026-11-12"/);
-  assert.match(SITEMAP, /<loc>https:\/\/lakelandhealthinsurance\.com\/aca-health-insurance-lakeland-fl\/<\/loc>\s*<lastmod>2026-11-12<\/lastmod>/);
+  assert.match(ACA, /"dateModified": "2026-12-15"/);
+  assert.match(SITEMAP, /<loc>https:\/\/lakelandhealthinsurance\.com\/aca-health-insurance-lakeland-fl\/<\/loc>\s*<lastmod>2026-12-15<\/lastmod>/);
 });
 
 test('private medical insurance route separates product categories and keeps intake privacy-minimized', () => {

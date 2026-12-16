@@ -83,14 +83,22 @@ test('mobile callback action follows Eastern hours, preserves tracking links and
   await page.goto(origin + '/blog/adventhealth-unitedhealthcare-florida-2027.html');
   const bar = page.locator('#lhi-lead-sticky-bar');
   const quote = bar.locator('[data-lhi-sticky-quote]');
-  await quote.waitFor({ state: 'visible' });
   await page.waitForFunction(() => window.LHICallbackHours?.current().mode === 'offline', null, { timeout: 4000 });
+  const review = page.locator('.lhi-aca-review');
+  await page.waitForSelector('#lhi-lead-sticky-bar[data-review-in-view]', { state: 'attached' });
+  assert.ok(await quote.isHidden(), 'no duplicate sticky actions above the fold');
+  assert.ok(await review.locator('a').first().evaluate(a => a.hasAttribute('data-review-callback')));
+  assert.equal(await review.locator('a').last().getAttribute('href'), 'tel:+18636403102');
+  await review.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().bottom + 80));
+  await quote.waitFor({ state: 'visible' });
   assert.match(await page.locator('form[data-lhi-site-lead-form] [data-callback-note]').textContent(), /Saturday at 9:30 AM ET/);
   const links = () => bar.locator('a').evaluateAll(actions => actions.map(a => a.href).sort());
   const routes = await links();
   await quote.focus();
   for (const mode of ['available', 'unknown', 'offline']) {
     await page.evaluate(mode => document.dispatchEvent(new CustomEvent('lhi:desk-change', { detail: { mode } })), mode);
+    assert.equal(await review.locator('a').first().getAttribute('href'),
+      mode === 'available' ? 'tel:+18636403102' : '#lhi-site-lead-form');
     assert.equal(await quote.innerText(), mode === 'available' ? 'Get quote' : 'Request callback');
     assert.equal(await bar.locator('a').first().innerText(), mode === 'available' ? 'Call David' : 'Request callback');
     assert.ok(await quote.evaluate(el => document.activeElement === el));
