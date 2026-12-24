@@ -1357,7 +1357,8 @@
     var form = byId('leadForm');
     var status = byId('formStatus');
     var button = byId('submitButton');
-    if (!form) return;
+    if (!form || form.__lhiSubmitGuardWired) return;
+    form.__lhiSubmitGuardWired = true;
     var prefSelect = byId('preferredContact');
     if (prefSelect) {
       prefSelect.addEventListener('change', function () {
@@ -1444,6 +1445,14 @@
         resetGetHelpSubmitUi(evt && evt.detail);
       }
     });
+  }
+
+  // Wire the contact check as soon as this deferred script runs, so it is
+  // registered before funnel.js adds the listener that sends the lead. The
+  // check must run first in every browser, not only where capture listeners
+  // at the form happen to fire before bubble ones.
+  if (document.readyState === 'interactive' || document.readyState === 'complete') {
+    initSubmitState();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
